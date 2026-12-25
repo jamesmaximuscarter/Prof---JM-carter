@@ -1,2 +1,2 @@
-# Prof---JM-carter
+# Prof. JM-Carter
 Lezioni interattive di Astronoma e Scienze
