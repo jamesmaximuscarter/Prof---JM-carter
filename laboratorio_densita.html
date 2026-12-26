@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio virtuale – Massa, volume e densità</title>
+<style>
+:root{--navy:#102b46;--blue:#174e78;--cyan:#73c9df;--ink:#183247;--muted:#607789;--paper:#f4f8fb;--line:#d6e2eb;--gold:#e5b95c;--green:#25845d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(135deg,#dcecf6,#f5f8fc 48%,#d8e8f4);min-height:100vh}
+header{background:linear-gradient(115deg,#102b46,#1b5b83 58%,#4c91b4);color:white;padding:22px clamp(16px,4vw,48px);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff25;border-radius:50%;right:-70px;top:-190px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#b9e8f5;font-weight:bold}
+h1{font-size:clamp(25px,4vw,39px);margin:7px 0 5px}header p{margin:0;color:#e0eff6;max-width:760px;line-height:1.5}
+main{max-width:1180px;margin:22px auto;padding:0 16px 40px}
+.progress{height:7px;background:#d3e2ec;border-radius:20px;overflow:hidden;margin:0 0 18px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2386a8,#4ebc9d);transition:.3s}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:18px}
+.card{background:#ffffffed;border:1px solid #d5e2eb;border-radius:18px;padding:20px;box-shadow:0 8px 26px #173e5810}
+h2{font-size:19px;margin:0 0 12px;color:#143d5b}h3{font-size:15px;margin:0 0 9px;color:#1b5276}
+p{line-height:1.55}.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid #c8d9e5;background:#f4f8fb;color:#28536f;border-radius:999px;padding:9px 13px;font-weight:bold;cursor:pointer}.tab.active{background:#174e78;color:white;border-color:#174e78}
+.stage{display:none}.stage.active{display:block}
+.objects{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.obj{border:2px solid #d6e2eb;background:#f7fafc;border-radius:13px;padding:10px 6px;text-align:center;cursor:pointer;min-height:112px;color:#24465d}.obj.selected{border-color:#1684a4;background:#e8f6fa;box-shadow:0 0 0 3px #1684a41c}.obj .emoji{font-size:29px;display:block;margin-bottom:5px}.obj b{display:block;font-size:13px}.obj small{font-size:11px;color:#698092}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.instrument{background:linear-gradient(180deg,#f3f8fb,#e9f1f6);border:1px solid #d7e4ed;border-radius:14px;padding:14px;min-height:190px}
+ .scale{height:165px;background:linear-gradient(180deg,#f8fbfd,#e3edf3);border:2px solid #b8cad7;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;margin:10px 0}.scale:before{content:"";position:absolute;top:10px;left:12%;right:12%;height:4px;background:#b8cbd8;border-radius:5px}.scale .read{font-size:26px;font-weight:bold;color:#174e78}.scale .unit{font-size:12px;color:#607789}
+.scale .platform{position:absolute;bottom:25px;left:18%;right:18%;height:9px;border-radius:8px;background:linear-gradient(#a9bdca,#6f8fa3);box-shadow:0 4px 0 #b8cbd7}
+.scale .sample-on-scale{position:absolute;bottom:37px;font-size:34px;opacity:0;transform:translateY(-42px) scale(.8);transition:transform .65s cubic-bezier(.2,.8,.25,1),opacity .3s}
+.scale.loaded .sample-on-scale{opacity:1;transform:translateY(0) scale(1);animation:softLand .65s ease-out}
+.scale .readout{position:absolute;bottom:4px;font-size:12px;font-weight:bold;color:#174e78;background:#d7e9ef;border-radius:5px;padding:2px 9px}
+@keyframes softLand{0%{transform:translateY(-55px) scale(.75)}65%{transform:translateY(4px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+.cylinder{z-index:1}
+.cylinder .sample-in-water{position:absolute;z-index:3;left:50%;bottom:8px;transform:translate(-50%, -125px) scale(.75);font-size:29px;opacity:0;transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .35s}
+.cylinder.immersed .sample-in-water{opacity:1;transform:translate(-50%,0) scale(1);animation:sinkIn .9s ease-in}
+@keyframes sinkIn{0%{transform:translate(-50%,-125px) scale(.75);opacity:0}55%{opacity:1}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+.cylinder.immersed .water{filter:saturate(1.2)}
+
+.cylinder-wrap{display:flex;justify-content:center;align-items:flex-end;height:130px;padding-bottom:5px}.cylinder{height:116px;width:78px;border:3px solid #8aa8b9;border-top:0;border-radius:0 0 12px 12px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0 17px,#8aa8b933 18px 19px);overflow:hidden}.water{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(#8bd8e8aa,#43a9cebb);transition:height .6s}.water:after{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid #d8f8ff}.level-label{font-size:12px;color:#315d77;text-align:center;margin-top:5px}
+button{border:0;border-radius:10px;padding:11px 15px;background:#17618a;color:white;font-weight:bold;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#e8f1f6;color:#24516d;border:1px solid #c9dbe6}.green{background:#25845d}.gold{background:#a87517}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.field label{display:block;font-size:12px;font-weight:bold;color:#49687d;margin-bottom:5px}.field input{width:100%;padding:11px;border:1px solid #bfd0dc;border-radius:9px;font-size:16px;color:#163b54;background:white}
+.result{padding:13px;border-radius:12px;background:#edf6f8;border:1px solid #c9e2e8;margin-top:12px;line-height:1.5}.formula{font-size:23px;text-align:center;font-weight:bold;color:#155477;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{padding:9px 7px;border-bottom:1px solid #e0e9ef;text-align:left}th{color:#315b75;background:#f0f6f9}
+.side-stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e5edf2;font-size:13px}.side-stat b{color:#174e78}
+.feedback{font-weight:bold;margin-top:9px;min-height:22px}.ok{color:#21815b}.bad{color:#b45b36}
+.note{font-size:12px;color:#617b8d;background:#f4f8fa;border-radius:10px;padding:10px;line-height:1.45}
+footer{text-align:center;color:#6b8292;font-size:11px;padding:16px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.objects{grid-template-columns:repeat(2,1fr)}.lab{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.lab,.fieldrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="kicker">Prof. Carter Science Academy · Laboratorio virtuale</div><h1>Quanto è denso questo oggetto?</h1><p>Misura la massa, determina il volume con il metodo dello spostamento dell'acqua e calcola la densità di quattro materiali.</p></header>
+<main>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="layout">
+<section class="card">
+<div class="tabs">
+<button class="tab active" data-stage="1">1 · Scegli</button><button class="tab" data-stage="2">2 · Massa</button><button class="tab" data-stage="3">3 · Volume</button><button class="tab" data-stage="4">4 · Densità</button>
+</div>
+<div class="stage active" id="stage1">
+<h2>1. Scegli il campione</h2><p>Seleziona un oggetto da analizzare. Ogni campione ha massa e volume differenti. Non conosci ancora il materiale: lo scoprirai confrontando la densità misurata.</p>
+<div class="objects" id="objectChoices">
+<div class="obj selected" data-id="rock"><span class="emoji">🪨</span><b>Sasso</b><small>Campione A</small></div>
+<div class="obj" data-id="iron"><span class="emoji">⬛</span><b>Ferro</b><small>Campione B</small></div>
+<div class="obj" data-id="gold"><span class="emoji">🟨</span><b>Oro</b><small>Campione C</small></div>
+<div class="obj" data-id="aluminum"><span class="emoji">⬜</span><b>Alluminio</b><small>Campione D</small></div>
+</div>
+<div class="result" id="objectIntro">Hai scelto il <b>sasso</b>. Per prima cosa misura la sua massa con la bilancia.</div>
+<div class="actions"><button onclick="go(2)">Vai alla bilancia →</button></div>
+</div>
+<div class="stage" id="stage2">
+<h2>2. Misura la massa</h2><p>Appoggia il campione sulla bilancia elettronica. Leggi il valore in grammi e riportalo nel quaderno di laboratorio.</p>
+<div class="instrument"><h3>Bilancia elettronica</h3><div class="scale" id="balanceVisual"><div class="sample-on-scale" id="balanceSample">🪨</div><div class="platform"></div><div class="readout"><span id="scaleRead">92,8</span> g</div></div><div class="muted">Campione selezionato: <b id="scaleObject">Sasso</b></div></div>
+<div class="fieldrow"><div class="field"><label for="massInput">La massa misurata (g)</label><input id="massInput" type="number" min="0.01" step="0.1" placeholder="Es. 92,8"></div></div>
+<div class="actions"><button class="secondary" onclick="showMass()">Mostra la lettura della bilancia</button><button onclick="go(3)">Procedi al volume →</button></div><div class="feedback" id="massFeedback"></div>
+</div>
+<div class="stage" id="stage3">
+<h2>3. Determina il volume per immersione</h2><p>Leggi il volume iniziale dell'acqua. Immergi completamente il campione e osserva il nuovo livello. La differenza tra i due valori è il volume dell'oggetto.</p>
+<div class="lab">
+<div class="instrument"><h3>Prima dell'immersione</h3><div class="cylinder-wrap"><div class="cylinder"><div class="water" id="waterBefore" style="height:40%"></div></div></div><div class="level-label">Volume iniziale: <b id="beforeLabel">100 mL</b></div></div>
+<div class="instrument"><h3>Dopo l'immersione</h3><div class="cylinder-wrap"><div class="cylinder" id="afterCylinder"><div class="water" id="waterAfter" style="height:40%"></div><div class="sample-in-water" id="waterSample">🪨</div></div></div><div class="level-label">Volume finale: <b id="afterLabel">—</b></div></div>
+</div>
+<div class="actions"><button class="gold" id="immerseBtn" onclick="immerse()">↓ Immergi il campione</button><button class="secondary" onclick="resetCylinder()">Ricomincia</button></div>
+<div class="fieldrow"><div class="field"><label for="initialInput">Volume iniziale (mL)</label><input id="initialInput" type="number" step="1" value="100"></div><div class="field"><label for="finalInput">Volume finale (mL)</label><input id="finalInput" type="number" step="1" placeholder="Dopo immersione"></div></div>
+<div class="note">Ricorda: 1 mL corrisponde a 1 cm³. Quindi la variazione del livello dell'acqua fornisce direttamente il volume in cm³.</div>
+<div class="actions"><button onclick="go(4)">Calcola la densità →</button></div><div class="feedback" id="volumeFeedback"></div>
+</div>
+<div class="stage" id="stage4">
+<h2>4. Calcola la densità</h2><p>Inserisci i valori che hai misurato. Il laboratorio calcolerà la densità e ti aiuterà a riconoscere il materiale.</p>
+<div class="formula">densità = massa ÷ volume</div>
+<div class="fieldrow"><div class="field"><label for="calcMass">Massa (g)</label><input id="calcMass" type="number" step="0.1" placeholder="Massa"></div><div class="field"><label for="calcVolume">Volume (cm³)</label><input id="calcVolume" type="number" step="0.1" placeholder="Volume"></div></div>
+<div class="actions"><button class="green" onclick="calculate()">Calcola densità</button></div>
+<div class="result" id="densityResult">Inserisci massa e volume, poi premi “Calcola densità”.</div>
+<div class="actions"><button class="secondary" onclick="saveResult()">Registra nel quaderno</button><button onclick="nextObject()">Analizza un altro oggetto →</button></div>
+<div class="feedback" id="calcFeedback"></div>
+</div>
+</section>
+<aside class="card">
+<h2>Quaderno di laboratorio</h2><p class="muted">Registra qui i risultati ottenuti per confrontare i campioni.</p>
+<div class="side-stat"><span>Campione attivo</span><b id="activeName">Sasso</b></div>
+<div class="side-stat"><span>Massa</span><b id="sideMass">— g</b></div>
+<div class="side-stat"><span>Volume</span><b id="sideVolume">— cm³</b></div>
+<div class="side-stat"><span>Densità</span><b id="sideDensity">— g/cm³</b></div>
+<h3 style="margin-top:20px">Risultati registrati</h3>
+<table><thead><tr><th>Materiale</th><th>Massa (g)</th><th>Volume (cm³)</th><th>Densità</th></tr></thead><tbody id="resultsBody"><tr><td colspan="4" class="muted">Nessun campione registrato.</td></tr></tbody></table>
+<div class="note" style="margin-top:15px"><b>Domanda per riflettere</b><br>Un oggetto molto pesante è sempre più denso di uno leggero? Confronta i risultati e prova a spiegarlo.</div>
+<div class="actions"><button class="secondary" onclick="resetAll()">Azzera laboratorio</button></div>
+</aside>
+</div>
+</main>
+<footer>Scienze · Materia, proprietà e misure · SCORM 1.2</footer>
+<script>
+const samples={
+ rock:{name:"Sasso",mass:92.75,volume:35,initial:100,emoji:"🪨",rho:2.65},
+ iron:{name:"Ferro",mass:157.4,volume:20,initial:100,emoji:"⬛",rho:7.87},
+ gold:{name:"Oro",mass:154.56,volume:8,initial:100,emoji:"🟨",rho:19.32},
+ aluminum:{name:"Alluminio",mass:135,volume:50,initial:100,emoji:"⬜",rho:2.70}
+};
+let current="rock", immersed=false, saved={}, lastDensity=null;
+const $=id=>document.getElementById(id);
+function fmt(n,d=1){return Number(n).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function go(n){document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));$('stage'+n).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',Number(x.dataset.stage)===n));$('progressBar').style.width=((n-1)/3*100)+'%';if(n===2)updateMass();if(n===3)resetCylinder();if(n===4){
+  $('calcMass').value=$('massInput').value;
+  let vi=parseFloat($('initialInput').value), vf=parseFloat($('finalInput').value);
+  $('calcVolume').value=(Number.isFinite(vi)&&Number.isFinite(vf)&&vf>vi)?(vf-vi):'';
+}}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.stage))));
+document.querySelectorAll('.obj').forEach(el=>el.addEventListener('click',()=>selectObject(el.dataset.id)));
+function selectObject(id){current=id;immersed=false;document.querySelectorAll('.obj').forEach(x=>x.classList.toggle('selected',x.dataset.id===id));$('objectIntro').innerHTML='Hai scelto il <b>'+samples[id].name.toLowerCase()+'</b>. Per prima cosa misura la sua massa con la bilancia.';$('activeName').textContent=samples[id].name;$('scaleObject').textContent=samples[id].name;$('massInput').value='';$('finalInput').value='';$('calcMass').value='';$('calcVolume').value='';$('sideMass').textContent='— g';$('sideVolume').textContent='— cm³';$('sideDensity').textContent='— g/cm³';$('densityResult').textContent='Inserisci massa e volume, poi premi “Calcola densità”.';$('massFeedback').textContent='';$('volumeFeedback').textContent='';$('calcFeedback').textContent='';updateMass();resetCylinder();}
+function updateMass(){$('scaleRead').textContent=fmt(samples[current].mass,1);$('balanceSample').textContent=samples[current].emoji;$('balanceVisual').classList.remove('loaded');requestAnimationFrame(()=>$('balanceVisual').classList.add('loaded'));$('waterSample').textContent=samples[current].emoji;}
+function showMass(){$('balanceVisual').classList.remove('loaded');void $('balanceVisual').offsetWidth;$('balanceVisual').classList.add('loaded');$('massInput').value=fmt(samples[current].mass,1).replace('.','').replace(',','.');$('massFeedback').textContent='Lettura della bilancia riportata nel campo.';$('massFeedback').className='feedback ok';$('sideMass').textContent=fmt(samples[current].mass,1)+' g';}
+function resetCylinder(){immersed=false;$('afterCylinder').classList.remove('immersed');$('waterBefore').style.height='40%';$('waterAfter').style.height='40%';$('beforeLabel').textContent='100 mL';$('afterLabel').textContent='—';$('initialInput').value=100;$('finalInput').value='';$('immerseBtn').disabled=false;$('volumeFeedback').textContent='';}
+function immerse(){let s=samples[current];immersed=true;$('waterSample').textContent=s.emoji;$('afterCylinder').classList.remove('immersed');void $('afterCylinder').offsetWidth;$('afterCylinder').classList.add('immersed');let after=s.initial+s.volume;$('waterBefore').style.height='40%';$('waterAfter').style.height=(40+s.volume/100*55)+'%';$('beforeLabel').textContent=s.initial+' mL';$('afterLabel').textContent=after+' mL';$('initialInput').value=s.initial;$('finalInput').value=after;$('immerseBtn').disabled=true;$('volumeFeedback').textContent='Ottimo! Il livello è salito di '+s.volume+' mL: questo è il volume del campione.';$('volumeFeedback').className='feedback ok';$('sideVolume').textContent=s.volume+' cm³';}
+function calculate(){let m=parseFloat($('calcMass').value),v=parseFloat($('calcVolume').value);if(!(m>0&&v>0)){$('densityResult').textContent='Controlla i dati: massa e volume devono essere maggiori di zero.';return}lastDensity=m/v;$('sideMass').textContent=fmt(m,1)+' g';$('sideVolume').textContent=fmt(v,1)+' cm³';$('sideDensity').textContent=fmt(lastDensity,2)+' g/cm³';let closest=Object.entries(samples).sort((a,b)=>Math.abs(a[1].rho-lastDensity)-Math.abs(b[1].rho-lastDensity))[0];let exact=Math.abs(closest[1].rho-lastDensity)<0.35;let label=exact?'Il valore è compatibile con: <b>'+closest[1].name+'</b>.':'Il valore non coincide esattamente con uno dei materiali campione. Verifica le misure.';$('densityResult').innerHTML='<b>Risultato:</b> '+fmt(m,1)+' ÷ '+fmt(v,1)+' = <b>'+fmt(lastDensity,2)+' g/cm³</b><br>'+label;$('calcFeedback').textContent='Densità calcolata. Puoi registrare il risultato nel quaderno.';$('calcFeedback').className='feedback ok';}
+function saveResult(){if(lastDensity===null){$('calcFeedback').textContent='Prima calcola la densità.';$('calcFeedback').className='feedback bad';return}let m=parseFloat($('calcMass').value),v=parseFloat($('calcVolume').value);saved[current]={m,v,r:lastDensity};renderTable();$('calcFeedback').textContent='Risultato registrato nel quaderno!';$('calcFeedback').className='feedback ok';let done=Object.keys(saved).length;scormSet('cmi.core.score.raw',Math.round(done/4*100));scormSet('cmi.core.lesson_status',done===4?'completed':'incomplete');scormCommit();}
+function renderTable(){let keys=Object.keys(saved);$('resultsBody').innerHTML=keys.length?keys.map(k=>'<tr><td>'+samples[k].name+'</td><td>'+fmt(saved[k].m,1)+'</td><td>'+fmt(saved[k].v,1)+'</td><td><b>'+fmt(saved[k].r,2)+'</b></td></tr>').join(''):'<tr><td colspan="4" class="muted">Nessun campione registrato.</td></tr>';scormSet('cmi.suspend_data',JSON.stringify(saved));}
+function nextObject(){let ids=['rock','iron','gold','aluminum'],i=ids.indexOf(current);selectObject(ids[(i+1)%4]);go(1);lastDensity=null;}
+function resetAll(){if(!confirm('Vuoi cancellare tutte le misure e ricominciare?'))return;saved={};lastDensity=null;renderTable();selectObject('rock');go(1);scormSet('cmi.core.score.raw',0);scormSet('cmi.core.lesson_status','incomplete');scormCommit();}
+function scormAPI(){let w=window;while(w){if(w.API)return w.API;if(w.parent&&w.parent!==w)w=w.parent;else break}return null}
+let API=scormAPI(),scormStarted=false;
+function scormSet(k,v){try{if(API&&scormStarted)API.LMSSetValue(k,String(v))}catch(e){}}
+function scormCommit(){try{if(API&&scormStarted)API.LMSCommit('')}catch(e){}}
+function scormInit(){try{if(API){API.LMSInitialize('');scormStarted=true;let raw=API.LMSGetValue('cmi.suspend_data');if(raw){let x=JSON.parse(raw);saved=x;renderTable();}API.LMSSetValue('cmi.core.lesson_status','incomplete');}}catch(e){}}
+function scormFinish(){try{if(API&&scormStarted){scormCommit();API.LMSFinish('');scormStarted=false}}catch(e){}}
+window.addEventListener('load',scormInit);window.addEventListener('beforeunload',scormFinish);
+</script>
+</body></html>
