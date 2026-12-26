@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio – La tensione superficiale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#19384d;background:linear-gradient(135deg,#dcecf6,#f7fafc 55%,#dce9f2)}
+header{padding:24px clamp(16px,4vw,44px);color:white;background:linear-gradient(115deg,#102b46,#1c5b82 65%,#4c91b4)}
+.kicker{font-size:11px;letter-spacing:2px;color:#bce8f4;font-weight:bold}h1{font-size:clamp(25px,4vw,37px);margin:8px 0}header p{max-width:820px;line-height:1.5;color:#e3f0f7;margin:0}
+main{max-width:1120px;margin:22px auto;padding:0 15px 35px}.grid{display:grid;grid-template-columns:1.45fr .8fr;gap:17px}.card{background:#ffffffed;border:1px solid #d5e2eb;border-radius:17px;padding:20px;box-shadow:0 8px 24px #173e5810}
+h2{font-size:19px;color:#174e78;margin:0 0 10px}h3{font-size:15px;color:#205675;margin:0 0 8px}.muted{font-size:13px;color:#60798b;line-height:1.5}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid #c8d9e5;background:#f3f8fb;color:#28536f;border-radius:999px;padding:8px 12px;font-weight:bold;cursor:pointer}.tab.active{background:#174e78;color:white}
+.panel{display:none}.panel.active{display:block}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.well{background:linear-gradient(#f4f9fb,#eaf2f6);border:1px solid #d6e4ec;border-radius:14px;padding:14px;text-align:center;min-height:220px}
+.dropper{height:92px;width:32px;margin:8px auto 0;position:relative;background:linear-gradient(90deg,#9cb5c3,#edf5f8,#9cb5c3);border:2px solid #88a4b4;border-radius:7px 7px 12px 12px}
+.dropper:before{content:"";position:absolute;top:-18px;left:6px;width:16px;height:20px;background:#a7bdc9;border-radius:5px 5px 2px 2px;border:1px solid #7896a8}
+.tip{position:absolute;bottom:-12px;left:10px;width:8px;height:15px;background:#9eb8c7;border-radius:0 0 5px 5px}
+.drop{width:24px;height:31px;background:radial-gradient(circle at 35% 25%,#e8fbff,#73cde8 65%,#328db5);border-radius:55% 55% 60% 60%;transform:rotate(0deg);margin:0 auto;opacity:0;filter:drop-shadow(0 3px 2px #3c789533)}
+.drop.show{animation:fall .85s ease-out forwards}
+@keyframes fall{0%{opacity:0;transform:translateY(-45px) scale(.5)}35%{opacity:1}100%{opacity:1;transform:translateY(4px) scale(1)}}
+.drop.big{width:38px;height:48px}.drop.small{width:20px;height:25px}
+.puddle{height:15px;width:110px;margin:7px auto 0;background:radial-gradient(ellipse,#80d4ecaa,#4da8c988);border-radius:50%;opacity:.6}
+.measure{font-size:26px;font-weight:bold;color:#17618a;margin-top:8px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+button{border:0;border-radius:10px;padding:11px 14px;background:#17618a;color:white;font-weight:bold;cursor:pointer}button.alt{background:#e8f1f6;color:#24516d;border:1px solid #c9dbe6}button.green{background:#25845d}
+button:disabled{opacity:.45;cursor:not-allowed}
+.result{background:#edf6f8;border:1px solid #cfe2e9;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-top:10px}
+.formula{font-size:20px;text-align:center;color:#155477;font-weight:bold;padding:10px}
+input[type=number]{padding:10px;border:1px solid #bfd0dc;border-radius:9px;font-size:16px;width:120px}
+.syringe-area{height:142px;position:relative;display:flex;justify-content:center;align-items:center;margin:2px auto 8px}
+.syringe{height:128px;width:54px;position:relative}
+.plunger{position:absolute;top:0;left:18px;width:18px;height:20px;background:linear-gradient(90deg,#7895a5,#dce8ee,#7895a5);border:1px solid #7895a5;border-radius:4px 4px 0 0}
+.plunger:before{content:"";position:absolute;top:-5px;left:-9px;width:36px;height:6px;border-radius:4px;background:#91a9b7}
+.barrel{position:absolute;top:18px;left:8px;width:38px;height:92px;border:2px solid #7e9aaa;border-radius:5px 5px 3px 3px;background:#ffffffb8;overflow:hidden}
+.syringe-liquid{position:absolute;bottom:0;left:0;right:0;height:100%;background:linear-gradient(90deg,#70c5e0aa,#a6e5f2dd,#5eb4d2aa);transition:height .35s ease}
+.ml{position:absolute;z-index:2;right:2px;font-size:8px;color:#315b75;background:#ffffffa8;padding:0 2px}
+.ml2{top:2px}.ml1{top:43px}.ml0{bottom:2px}
+.syringe-tip{position:absolute;bottom:0;left:21px;width:12px;height:18px;background:linear-gradient(90deg,#8ca6b5,#dbe6eb,#8ca6b5);clip-path:polygon(0 0,100% 0,65% 100%,35% 100%)}
+.fall-drop{position:absolute;bottom:1px;left:calc(50% + 24px);width:10px;height:14px;background:linear-gradient(#b8f0fb,#3ba8d1);border-radius:60% 60% 65% 65%;opacity:0;z-index:5}
+.fall-drop.go{animation:dropFall .55s ease-in}
+@keyframes dropFall{0%{opacity:0;transform:translateY(-42px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translateY(17px) scale(1)}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}td,th{padding:9px 7px;border-bottom:1px solid #e0e9ef;text-align:center}th{background:#eff6f9;color:#315b75}
+.progress{height:8px;background:#d6e4ec;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;width:0;background:#43a88e;transition:width .3s}
+.note{font-size:12px;line-height:1.5;background:#f3f7fa;border-radius:10px;padding:11px;color:#60798b}
+.feedback{font-size:13px;font-weight:bold;min-height:20px;margin-top:8px}.ok{color:#21815b}.bad{color:#b45b36}
+ul{font-size:13px;line-height:1.7;padding-left:19px}footer{text-align:center;color:#708695;font-size:11px;padding:18px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}@media(max-width:520px){.demo{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO VIRTUALE</div><h1>La tensione superficiale dell'acqua</h1><p>Osserva come il sapone modifica il comportamento dell'acqua. Confronta la dimensione delle gocce e conta quante ne servono per raggiungere 2 mL.</p></header>
+<main><div class="grid"><section class="card">
+<div class="tabs"><button class="tab active" onclick="showPanel(0)">1 · La goccia</button><button class="tab" onclick="showPanel(1)">2 · Conta le gocce</button><button class="tab" onclick="showPanel(2)">3 · Conclusione</button></div>
+<div class="panel active" id="p0"><h2>Esperimento 1 · Una goccia d'acqua e una goccia con sapone</h2><p class="muted">Usiamo lo stesso contagocce. Prima preleviamo una goccia di acqua pura; poi aggiungiamo sapone all'acqua e preleviamo una seconda goccia.</p>
+<div class="demo">
+<div class="well"><h3>Acqua pura</h3><div class="dropper"><div class="tip"></div></div><div style="height:25px;margin-top:12px"><div class="drop big" id="dropWater"></div></div><div class="puddle"></div><div class="measure">Goccia grande</div><div class="muted">Maggiore tensione superficiale</div></div>
+<div class="well"><h3>Acqua + sapone</h3><div class="dropper"><div class="tip"></div></div><div style="height:25px;margin-top:12px"><div class="drop small" id="dropSoap"></div></div><div class="puddle"></div><div class="measure">Goccia più piccola</div><div class="muted">Tensione superficiale ridotta</div></div>
+</div>
+<div class="controls"><button onclick="takeDrop('water')">💧 Preleva una goccia d'acqua</button><button class="green" onclick="addSoap()">＋ Aggiungi sapone</button><button onclick="takeDrop('soap')" id="soapBtn" disabled>🧼 Preleva una goccia con sapone</button><button class="alt" onclick="resetDrops()">Ricomincia</button></div>
+<div class="result" id="dropMessage">Inizia prelevando una goccia di acqua pura. Poi aggiungi sapone e confronta le dimensioni.</div>
+<div class="note">Il sapone contiene tensioattivi: queste sostanze riducono la tensione superficiale dell'acqua. Con lo stesso contagocce, la goccia di soluzione saponata può staccarsi con un volume minore. La dimensione effettiva dipende anche dal contagocce e da come viene usato.</div>
+</div>
+<div class="panel" id="p1"><h2>Esperimento 2 · Quante gocce in 2 mL?</h2><p class="muted">Ogni siringa parte da 2 mL. Premi i pulsanti per far cadere le gocce: vedrai il liquido diminuire nella siringa, fino a svuotarsi.</p>
+<div class="demo">
+<div class="well"><h3>Acqua pura</h3><div class="syringe-area"><div class="syringe"><div class="plunger"></div><div class="barrel"><div class="syringe-liquid" id="syringeWater"></div><span class="ml ml2">2 mL</span><span class="ml ml1">1 mL</span><span class="ml ml0">0</span></div><div class="syringe-tip"></div></div><div class="fall-drop" id="fallWater"></div></div><div class="measure" id="countWater">0 gocce</div><div class="progress"><span id="barWater"></span></div><div class="muted">Siringa iniziale: 2 mL · circa 40 gocce</div><div class="controls" style="justify-content:center"><button onclick="addDrops('water',1)">＋ 1 goccia</button><button class="alt" onclick="addDrops('water',10)">＋ 10 gocce</button></div><div class="muted" id="volWater">Liquido rimasto: 2,00 mL</div></div>
+<div class="well"><h3>Acqua + sapone</h3><div class="syringe-area"><div class="syringe"><div class="plunger"></div><div class="barrel"><div class="syringe-liquid" id="syringeSoap"></div><span class="ml ml2">2 mL</span><span class="ml ml1">1 mL</span><span class="ml ml0">0</span></div><div class="syringe-tip"></div></div><div class="fall-drop" id="fallSoap"></div></div><div class="measure" id="countSoap">0 gocce</div><div class="progress"><span id="barSoap"></span></div><div class="muted">Siringa iniziale: 2 mL · circa 70 gocce</div><div class="controls" style="justify-content:center"><button onclick="addDrops('soap',1)">＋ 1 goccia</button><button class="alt" onclick="addDrops('soap',10)">＋ 10 gocce</button></div><div class="muted" id="volSoap">Liquido rimasto: 2,00 mL</div></div>
+</div>
+<div class="controls"><button class="green" onclick="completeCounts()">⏩ Completa il conteggio simulato</button><button class="alt" onclick="resetCounts()">Azzera conteggi</button></div>
+<table><thead><tr><th>Liquido</th><th>Gocce per 2 mL</th><th>Volume medio di una goccia</th></tr></thead><tbody><tr><td>Acqua pura</td><td id="tableWater">—</td><td id="avgWater">—</td></tr><tr><td>Acqua + sapone</td><td id="tableSoap">—</td><td id="avgSoap">—</td></tr></tbody></table>
+<div class="result" id="countMessage">Conta le gocce fino a raggiungere 2 mL in ciascun contenitore. I valori attesi sono circa 40 e 70 gocce.</div>
+</div>
+<div class="panel" id="p2"><h2>Che cosa abbiamo scoperto?</h2><div class="formula">Tensione superficiale ↓ con il sapone</div>
+<p>Le molecole d'acqua si attraggono tra loro. Alla superficie questa attrazione produce un effetto simile a una sottile pellicola elastica: è la <b>tensione superficiale</b>.</p>
+<p>Il sapone si comporta da <b>tensioattivo</b>: si inserisce tra le molecole d'acqua e riduce le forze di coesione alla superficie. Per questo la superficie dell'acqua saponata oppone meno resistenza alla deformazione.</p>
+<div class="result"><b>I nostri dati:</b><br>Con acqua pura: circa 40 gocce in 2 mL.<br>Con acqua e sapone: circa 70 gocce in 2 mL.<br>Se servono più gocce per ottenere lo stesso volume, ogni goccia ha volume medio minore.</div>
+<h3 style="margin-top:16px">Verifica quello che hai capito</h3><p class="muted">Perché nel campione con sapone servono più gocce per arrivare a 2 mL?</p>
+<label><input type="radio" name="quiz" value="a"> Perché le gocce sono mediamente più piccole.</label><br><label><input type="radio" name="quiz" value="b"> Perché il sapone aumenta la tensione superficiale.</label><br><label><input type="radio" name="quiz" value="c"> Perché il volume di 2 mL cambia.</label><br><button class="green" onclick="checkQuiz()">Verifica risposta</button><div class="feedback" id="quizFeedback"></div>
+</div>
+</section>
+<aside class="card"><h2>Diario dell'esperimento</h2><button class="alt" id="diaryBtn" onclick="toggleDiary()">📓 Diario di laboratorio</button><div id="diary" hidden><h3 style="margin-top:14px">Che cos'è la tensione superficiale?</h3><p class="muted">È una proprietà dei liquidi dovuta alle forze di attrazione tra le molecole. Le molecole in superficie subiscono una risultante delle forze diretta verso l'interno del liquido: la superficie tende quindi a ridurre la propria area.</p><h3>Perché agisce il sapone?</h3><p class="muted">Le molecole dei tensioattivi si dispongono all'interfaccia tra acqua e aria e riducono la tensione superficiale. La goccia può staccarsi dal contagocce quando è più piccola.</p><h3>Attenzione al metodo</h3><p class="muted">Per un confronto corretto bisogna mantenere uguali contagocce, inclinazione, ritmo, altezza di caduta e temperatura. I valori 40 e 70 sono valori didattici indicativi, non costanti universali.</p></div><h3 style="margin-top:18px">Riepilogo</h3><ul><li>Acqua pura: circa 40 gocce in 2 mL.</li><li>Acqua saponata: circa 70 gocce in 2 mL.</li><li>Il sapone riduce la tensione superficiale.</li></ul><div class="note">Attività simulata: i pulsanti rappresentano il prelievo e il conteggio delle gocce. In laboratorio reale, i risultati possono variare in base al contagocce e alla concentrazione di sapone.</div></aside>
+</div></main><footer>Scienze · Proprietà dei liquidi · Tensione superficiale · SCORM 1.2</footer>
+<script>
+let soapAdded=false,waterDone=false,soapDone=false,w=0,s=0;
+function $(id){return document.getElementById(id)}
+function showPanel(n){document.querySelectorAll('.panel').forEach((x,i)=>x.classList.toggle('active',i===n));document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('active',i===n));}
+function takeDrop(kind){if(kind==='soap'&&!soapAdded)return;let el=$(kind==='water'?'dropWater':'dropSoap');el.classList.remove('show');void el.offsetWidth;el.classList.add('show');if(kind==='water'){waterDone=true;$('dropMessage').textContent='Hai prelevato una goccia di acqua pura. Ora aggiungi il sapone alla seconda porzione.'}else{$('dropMessage').textContent='Osserva: la goccia della soluzione saponata è più piccola. Il sapone riduce la tensione superficiale.'}}
+function addSoap(){soapAdded=true;$('soapBtn').disabled=false;$('dropMessage').textContent='Hai aggiunto sapone all’acqua. Mescola delicatamente, poi preleva una goccia con lo stesso contagocce.'}
+function resetDrops(){soapAdded=false;waterDone=false;soapDone=false;$('dropWater').classList.remove('show');$('dropSoap').classList.remove('show');$('soapBtn').disabled=true;$('dropMessage').textContent='Inizia prelevando una goccia di acqua pura.'}
+function addDrops(kind,n){if(kind==='soap'&&!soapAdded){$('countMessage').textContent='Prima aggiungi il sapone nell’esperimento 1.';return}if(kind==='water')w=Math.min(40,w+n);else s=Math.min(70,s+n);animateDrop(kind);renderCounts()}
+function animateDrop(kind){let el=$(kind==='water'?'fallWater':'fallSoap');el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}
+function renderCounts(){
+ $('countWater').textContent=w+' gocce';$('countSoap').textContent=s+' gocce';
+ $('barWater').style.width=w/40*100+'%';$('barSoap').style.width=s/70*100+'%';
+ let remW=Math.max(0,2-w*.05),remS=Math.max(0,2-s*(2/70));
+ $('syringeWater').style.height=(remW/2*100)+'%';$('syringeSoap').style.height=(remS/2*100)+'%';
+ $('volWater').textContent='Liquido rimasto: '+remW.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' mL';
+ $('volSoap').textContent='Liquido rimasto: '+remS.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' mL';
+ $('tableWater').textContent=w===40?'40':'Conteggio in corso';$('tableSoap').textContent=s===70?'70':'Conteggio in corso';
+ $('avgWater').textContent=w===40?'0,050 mL':'—';$('avgSoap').textContent=s===70?'0,029 mL':'—';
+ if(w===40&&s===70){$('countMessage').textContent='Hai completato entrambi i conteggi: 40 gocce di acqua pura e 70 gocce di acqua saponata per 2 mL.'}
+ scSet('cmi.suspend_data',JSON.stringify({w,s,soapAdded}));scSet('cmi.core.score.raw',Math.round((w/40+s/70)*50));commit()
+}
+function completeCounts(){w=40;s=70;renderCounts()}
+function resetCounts(){w=0;s=0;renderCounts();$('countMessage').textContent='Conteggi azzerati. Riparti contando le gocce.'}
+function toggleDiary(){let d=$('diary'),b=$('diaryBtn');d.hidden=!d.hidden;b.textContent=d.hidden?'📓 Diario di laboratorio':'✕ Nascondi diario'}
+function checkQuiz(){let v=document.querySelector('input[name=quiz]:checked');if(!v){$('quizFeedback').textContent='Seleziona una risposta.';return}let ok=v.value==='a';$('quizFeedback').textContent=ok?'Esatto! A parità di volume, più gocce significa gocce mediamente più piccole.':'Riprova: confronta il numero di gocce necessario per raggiungere lo stesso volume.';$('quizFeedback').className='feedback '+(ok?'ok':'bad');scSet('cmi.core.lesson_status',ok?'passed':'incomplete');scSet('cmi.core.score.raw',ok?100:50);commit()}
+function findAPI(){let x=window;while(x){if(x.API)return x.API;if(x.parent&&x.parent!==x)x=x.parent;else break}return null}let API=findAPI(),started=false;function scSet(k,v){try{if(API&&started)API.LMSSetValue(k,String(v))}catch(e){}}function commit(){try{if(API&&started)API.LMSCommit('')}catch(e){}}function init(){try{if(API){API.LMSInitialize('');started=true;let raw=API.LMSGetValue('cmi.suspend_data');if(raw){let x=JSON.parse(raw);w=x.w||0;s=x.s||0;soapAdded=!!x.soapAdded;renderCounts();$('soapBtn').disabled=!soapAdded}}}catch(e){}}function finish(){try{if(API&&started){commit();API.LMSFinish('');started=false}}catch(e){}}window.addEventListener('load',init);window.addEventListener('beforeunload',finish);
+</script></body></html>
