@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La macchinina in movimento – Prof. Carter Science Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#19384d;background:linear-gradient(135deg,#dcecf6,#f7fafc 55%,#dce9f2)}
+header{padding:24px clamp(16px,4vw,44px);color:white;background:linear-gradient(115deg,#102b46,#1c5b82 65%,#4c91b4)}
+.kicker{font-size:11px;letter-spacing:2px;color:#bce8f4;font-weight:bold}
+h1{font-size:clamp(25px,4vw,37px);margin:8px 0}
+header p{max-width:900px;line-height:1.5;color:#e3f0f7;margin:0}
+main{max-width:1180px;margin:22px auto;padding:0 15px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.card{background:white;border:1px solid #d5e2ea;border-radius:17px;padding:18px;box-shadow:0 5px 16px #163b5410;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px;color:#17496b}
+p{line-height:1.5}
+.small{font-size:13px;color:#587184}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:bold;font-size:14px;cursor:pointer;background:#075985;color:#ffffff;border:2px solid #075985;transition:background .15s,border-color .15s}
+button.secondary{background:#ffffff;color:#12415a;border:2px solid #39718d}
+button:hover:not(:disabled){background:#0c4a6e;color:#ffffff;border-color:#0c4a6e}
+button.secondary:hover:not(:disabled){background:#e4f2f8;color:#0b344b;border-color:#124f70}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+button:disabled{opacity:1;cursor:not-allowed;background:#dce7ed;color:#405967;border-color:#9aafb9}
+.speed-choice{display:flex;gap:10px;flex-wrap:wrap}
+.speed-choice button.active{background:#12415a;color:#ffffff;border:2px solid #12415a;outline:3px solid #9bd5ed;outline-offset:1px}
+.track-wrap{background:linear-gradient(180deg,#f6fafc,#e9f2f7);border:1px solid #dce8ee;border-radius:14px;padding:12px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.readout{background:#f0f6f9;border-radius:11px;padding:10px}
+.readout span{display:block;color:#607b8b;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.readout strong{font-size:21px;color:#17496b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 7px;text-align:center;border-bottom:1px solid #e4edf2}
+th{background:#edf5f8;color:#24546e}
+td.done{font-weight:bold;color:#14734f}
+.table-scroll{overflow-x:auto}
+.notice{padding:10px 12px;background:#fff8e8;border:1px solid #f0dfb8;border-radius:10px;color:#70572a;font-size:13px}
+#diary{display:none}
+#graph{width:100%;height:auto;background:#fbfdfe;border:1px solid #e1ebf0;border-radius:12px}
+footer{text-align:center;color:#6b8493;font-size:12px;padding:10px 15px 25px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.readouts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.readout strong{font-size:17px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO VIRTUALE</div>
+ <h1>La macchinina in movimento</h1>
+ <p>Studiamo il moto rettilineo uniforme: la macchinina percorre una linea retta di un metro. A ogni intervallo di 10 cm registriamo lo spazio percorso e il tempo impiegato.</p>
+</header>
+<main>
+ <div class="grid">
+  <section>
+   <div class="card">
+    <h2>1. Scegli l'andatura</h2>
+    <p>Puoi scegliere tra due andature. La velocità non viene mostrata: osserva i tempi registrati e confronta i risultati.</p>
+    <div class="speed-choice">
+     <button id="slow" class="secondary active" type="button" aria-pressed="true">Andatura lenta</button>
+     <button id="fast" class="secondary" type="button" aria-pressed="false">Andatura rapida</button>
+    </div>
+    <div class="controls">
+     <button id="start" type="button">Avvia prova</button>
+     <button id="reset" class="secondary" type="button">Azzera laboratorio</button>
+    </div>
+    <div class="track-wrap">
+     <svg id="scene" viewBox="0 0 760 230" role="img" aria-label="Macchinina su una pista rettilinea lunga un metro con tacche ogni dieci centimetri">
+      <defs>
+       <linearGradient id="carBody" x1="0" x2="1"><stop offset="0" stop-color="#e95d42"/><stop offset="1" stop-color="#a92d28"/></linearGradient>
+       <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".22"/></filter>
+      </defs>
+      <text x="50" y="24" fill="#42677d" font-size="13" font-weight="bold">PERCORSO RETTILINEO · 1 m</text>
+      <line x1="60" y1="150" x2="700" y2="150" stroke="#718b99" stroke-width="8" stroke-linecap="round"/>
+      <line x1="60" y1="150" x2="700" y2="150" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/>
+      <g id="ticks"></g>
+      <g id="car" transform="translate(60 0)" filter="url(#shadow)">
+       <ellipse cx="0" cy="139" rx="27" ry="5" fill="#476171" opacity=".22"/>
+       <path d="M-25 128 L-20 112 Q-17 105 -8 104 L8 104 Q17 106 22 116 L27 120 L29 132 L-27 132 Z" fill="url(#carBody)" stroke="#812d2a" stroke-width="1.5"/>
+       <path d="M-11 106 L7 106 Q14 107 18 116 L-17 116 Z" fill="#bde3ee" stroke="#587b8b"/>
+       <circle cx="-16" cy="133" r="7" fill="#263d4a"/><circle cx="-16" cy="133" r="3" fill="#c7d4da"/>
+       <circle cx="17" cy="133" r="7" fill="#263d4a"/><circle cx="17" cy="133" r="3" fill="#c7d4da"/>
+      </g>
+      <text x="60" y="190" fill="#42677d" font-size="12" text-anchor="middle">0 cm</text>
+      <text x="700" y="190" fill="#42677d" font-size="12" text-anchor="middle">100 cm</text>
+      <text x="380" y="218" fill="#6b8493" font-size="11" text-anchor="middle">Ogni tacca corrisponde a 10 cm</text>
+     </svg>
+    </div>
+    <div class="readouts">
+     <div class="readout"><span>Cronometro</span><strong id="clock">0,00 s</strong></div>
+     <div class="readout"><span>Spazio percorso</span><strong id="distance">0 cm</strong></div>
+     <div class="readout"><span>Ultimo passaggio</span><strong id="last">—</strong></div>
+    </div>
+    <p class="small" id="status" aria-live="polite">Scegli l'andatura e premi “Avvia prova”.</p>
+   </div>
+   <div class="card">
+    <h2>2. Tabella delle misure</h2>
+    <p class="small">I valori si registrano automaticamente quando la macchinina raggiunge ogni tacca.</p>
+    <div class="table-scroll">
+     <table>
+      <thead><tr><th>Misura</th><th>Spazio percorso (cm)</th><th>Tempo (s)</th></tr></thead>
+      <tbody id="rows"></tbody>
+     </table>
+    </div>
+   </div>
+  </section>
+  <aside>
+   <div class="card">
+    <h2>Come svolgere l'esperienza</h2>
+    <ol>
+     <li>Seleziona un'andatura.</li>
+     <li>Avvia la macchinina e osserva il suo movimento.</li>
+     <li>Leggi i tempi registrati ogni 10 cm.</li>
+     <li>Ripeti la prova scegliendo l'altra andatura e confronta le tabelle.</li>
+    </ol>
+    <div class="notice">La macchinina mantiene un'andatura costante durante ciascuna prova. La velocità non è visualizzata: dovrai ricavare le caratteristiche del moto osservando spazio e tempo.</div>
+   </div>
+   <div class="card">
+    <h2>Diario di laboratorio</h2>
+    <p>Il diario con le osservazioni e il grafico spazio-tempo resta nascosto durante l'esperimento.</p>
+    <button id="showDiary" class="secondary" type="button">Mostra diario e grafico</button>
+   </div>
+  </aside>
+ </div>
+ <section class="card" id="diary">
+  <h2>Diario di laboratorio · Il moto rettilineo uniforme</h2>
+  <h3>Obiettivo</h3>
+  <p>Osservare il movimento di un corpo lungo una traiettoria rettilinea e verificare come cambia lo spazio percorso al trascorrere del tempo quando il moto è uniforme.</p>
+  <h3>Materiali e procedura</h3>
+  <p>Una macchinina, una pista rettilinea lunga 1 m, riferimenti distanziati di 10 cm e un cronometro. Avvia la prova e registra il tempo corrispondente al passaggio davanti a ciascun riferimento. Ripeti scegliendo l'altra andatura.</p>
+  <h3>Che cosa osserviamo?</h3>
+  <p>Nel moto rettilineo uniforme la macchinina percorre spazi uguali in intervalli di tempo uguali. Per ogni prova, i punti del grafico spazio-tempo si dispongono lungo una retta: la pendenza della retta è maggiore quando l'andatura è più rapida.</p>
+  <h3>Grafico spazio-tempo</h3>
+  <p class="small">Il grafico utilizza i tempi e gli spazi registrati nella prova selezionata. L'asse orizzontale rappresenta il tempo, quello verticale lo spazio percorso.</p>
+  <canvas id="graph" width="760" height="420" aria-label="Grafico spazio-tempo dei dati registrati"></canvas>
+  <p id="graphCaption" class="small">Completa una prova per visualizzare i punti nel grafico.</p>
+  <h3>Conclusione</h3>
+  <p>Confrontando le due prove possiamo osservare che, a parità di spazio percorso, l'andatura più rapida richiede meno tempo. Nel moto rettilineo uniforme il grafico spazio-tempo è una retta.</p>
+ </section>
+</main>
+<footer>Prof. Carter Science Academy · Laboratorio virtuale</footer>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const positions=Array.from({length:10},(_,i)=>(i+1)*10);
+ const startX=60,endX=700,trackLength=endX-startX;
+ // Valori interni per l'animazione: non vengono mostrati nell'interfaccia.
+ const hiddenSpeeds={slow:0.20,fast:0.40}; // m/s
+ let mode='slow',running=false,finished=false,startAt=0,elapsed=0,raf=0,records=[];
+ const ticks=$('ticks');
+ positions.forEach((cm,i)=>{
+  const x=startX+trackLength*cm/100;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',x);line.setAttribute('x2',x);line.setAttribute('y1','137');line.setAttribute('y2','164');
+  line.setAttribute('stroke','#315c72');line.setAttribute('stroke-width','2');
+  const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+  label.setAttribute('x',x);label.setAttribute('y','181');label.setAttribute('text-anchor','middle');label.setAttribute('font-size','10');label.setAttribute('fill','#42677d');label.textContent=cm;
+  g.append(line,label);ticks.append(g);
+ });
+ function fmt(n){return n.toFixed(2).replace('.',',')}
+ function renderRows(){
+  $('rows').innerHTML=positions.map((cm,i)=>{
+   const r=records[i];
+   return `<tr><td>${i+1}</td><td>${cm}</td><td class="${r?'done':''}">${r?fmt(r.t)+' s':'—'}</td></tr>`;
+  }).join('');
+ }
+ function setCar(cm){
+  const x=startX+trackLength*Math.max(0,Math.min(1,cm/100));
+  $('car').setAttribute('transform',`translate(${x} 0)`);
+ }
+ function setMode(next){
+  if(running||finished)return;
+  mode=next;
+  $('slow').classList.toggle('active',mode==='slow');
+  $('fast').classList.toggle('active',mode==='fast');
+  $('slow').setAttribute('aria-pressed',String(mode==='slow'));
+  $('fast').setAttribute('aria-pressed',String(mode==='fast'));
+ }
+ function updateGraph(){
+  const c=$('graph'),ctx=c.getContext('2d'),W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  const L=72,R=25,T=25,B=58,pw=W-L-R,ph=H-T-B;
+  const maxT=records.length?Math.max(records[records.length-1].t*1.12,1):5;
+  ctx.strokeStyle='#d9e5eb';ctx.lineWidth=1;ctx.fillStyle='#547184';ctx.font='13px Arial';
+  for(let i=0;i<=5;i++){
+   const y=T+ph-i*ph/5;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();
+   ctx.fillText(String(i*20),25,y+4);
+  }
+  for(let i=0;i<=5;i++){
+   const x=L+i*pw/5;ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();
+   ctx.fillText(fmt(maxT*i/5),x-14,H-B+22);
+  }
+  ctx.strokeStyle='#345d73';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,H-B);ctx.lineTo(W-R,H-B);ctx.stroke();
+  ctx.fillStyle='#244e67';ctx.font='bold 14px Arial';ctx.fillText('Spazio (cm)',L,H-13);
+  ctx.save();ctx.translate(18,T+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText('Spazio (cm)',0,0);ctx.restore();
+  ctx.fillText('Tempo (s)',W-R-72,H-13);
+  if(records.length){
+   ctx.strokeStyle='#e36a4e';ctx.lineWidth=3;ctx.beginPath();
+   records.forEach((p,i)=>{const x=L+(p.t/maxT)*pw,y=T+ph-(p.cm/100)*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+   ctx.stroke();
+   records.forEach(p=>{const x=L+(p.t/maxT)*pw,y=T+ph-(p.cm/100)*ph;ctx.fillStyle='#e36a4e';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()});
+  }
+ }
+ function updateDiaryGraph(){
+  updateGraph();
+  $('graphCaption').textContent=records.length===10?'Grafico della prova completata: i punti seguono un andamento rettilineo.':'Grafico aggiornato con i dati registrati finora.';
+ }
+ function tick(now){
+  if(!running)return;
+  elapsed=(now-startAt)/1000;
+  const cm=Math.min(100,hiddenSpeeds[mode]*elapsed*100);
+  setCar(cm);$('clock').textContent=fmt(elapsed)+' s';$('distance').textContent=Math.floor(cm)+' cm';
+  while(records.length<10 && cm>=positions[records.length]){
+   const marker=positions[records.length];
+   const t=(marker/100)/hiddenSpeeds[mode];
+   records.push({cm:marker,t});
+   $('last').textContent=marker+' cm';
+   renderRows();
+   if($('diary').style.display==='block')updateDiaryGraph();
+  }
+  if(cm>=100){
+   running=false;finished=true;elapsed=(1/hiddenSpeeds[mode]);
+   $('clock').textContent=fmt(elapsed)+' s';$('distance').textContent='100 cm';$('last').textContent='100 cm';
+   $('status').textContent='Prova completata! Puoi mostrare il diario o azzerare il laboratorio per una nuova prova.';
+   $('start').disabled=true; $('slow').disabled=true;$('fast').disabled=true;
+   commitScorm(true);return;
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ function start(){
+  if(running||finished)return;
+  running=true;startAt=performance.now();$('start').disabled=true;
+  $('slow').disabled=true;$('fast').disabled=true;
+  $('status').textContent='La macchinina è in movimento: osserva i passaggi e la tabella.';
+  raf=requestAnimationFrame(tick);
+ }
+ function reset(){
+  cancelAnimationFrame(raf);running=false;finished=false;elapsed=0;records=[];
+  setCar(0);$('clock').textContent='0,00 s';$('distance').textContent='0 cm';$('last').textContent='—';
+  $('status').textContent='Scegli l’andatura e premi “Avvia prova”.';
+  $('start').disabled=false;$('slow').disabled=false;$('fast').disabled=false;
+  $('diary').style.display='none';$('showDiary').textContent='Mostra diario e grafico';
+  $('showDiary').disabled=false;renderRows();updateGraph();commitScorm(false);
+ }
+ $('slow').addEventListener('click',()=>setMode('slow'));
+ $('fast').addEventListener('click',()=>setMode('fast'));
+ $('start').addEventListener('click',start);
+ $('reset').addEventListener('click',reset);
+ $('showDiary').addEventListener('click',()=>{
+  const visible=$('diary').style.display==='block';
+  $('diary').style.display=visible?'none':'block';
+  $('showDiary').textContent=visible?'Mostra diario e grafico':'Nascondi diario e grafico';
+  if(!visible)updateDiaryGraph();
+ });
+ renderRows();updateGraph();
+
+ // SCORM 1.2: il completamento viene registrato al termine della prova.
+ let api=null;
+ function findAPI(w){let n=0;while(w&&n<8){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++}return null}
+ try{api=findAPI(window);if(!api&&window.opener)api=findAPI(window.opener);if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','incomplete');api.LMSCommit('')}}catch(e){}
+ function commitScorm(done){try{if(api){api.LMSSetValue('cmi.core.lesson_status',done?'completed':'incomplete');api.LMSCommit('')}}catch(e){}}
+ window.addEventListener('beforeunload',()=>{try{if(api)api.LMSFinish('')}catch(e){}});
+})();
+</script>
+</body></html>
