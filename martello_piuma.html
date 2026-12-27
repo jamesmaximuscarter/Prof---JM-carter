@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Martello e piuma – La caduta libera | Prof. Carter Science Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#19384d;background:linear-gradient(135deg,#dcecf6,#f7fafc 55%,#dce9f2)}
+header{padding:24px clamp(16px,4vw,44px);color:white;background:linear-gradient(115deg,#102b46,#1c5b82 65%,#4c91b4)}
+.kicker{font-size:11px;letter-spacing:2px;color:#bce8f4;font-weight:bold}h1{font-size:clamp(25px,4vw,37px);margin:8px 0}header p{max-width:900px;line-height:1.5;color:#e3f0f7;margin:0}
+main{max-width:1120px;margin:22px auto;padding:0 15px}.card{background:white;border:1px solid #d5e2ea;border-radius:17px;padding:18px;box-shadow:0 5px 16px #163b5410;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 12px;color:#17496b}h3{color:#24546e;margin-bottom:6px}p,li{line-height:1.5}
+.small{font-size:13px;color:#587184}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:bold;font-size:14px;cursor:pointer;background:#075985;color:#fff;border:2px solid #075985}
+button.secondary{background:#fff;color:#12415a;border:2px solid #39718d}
+button:hover:not(:disabled){background:#0c4a6e;color:#fff}
+button.secondary:hover:not(:disabled){background:#e4f2f8;color:#0b344b}
+button:disabled{opacity:1;cursor:not-allowed;background:#dce7ed;color:#405967;border-color:#9aafb9}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+button.active{background:#12415a;color:#fff;border-color:#12415a;outline:3px solid #9bd5ed;outline-offset:1px}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.scene{background:linear-gradient(#f4f9fc,#e8f1f6);border:1px solid #dce8ee;border-radius:14px;padding:12px}
+svg{display:block;width:100%;height:auto}.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.readout{background:#f0f6f9;border-radius:11px;padding:10px}.readout span{display:block;color:#607b8b;font-size:11px;text-transform:uppercase;letter-spacing:.7px}.readout strong{font-size:20px;color:#17496b}
+.notice{padding:11px 13px;background:#fff8e8;border:1px solid #f0dfb8;border-radius:10px;color:#70572a;font-size:13px}
+#diary{display:none}#diary a{color:#075985;font-weight:bold}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare div{padding:12px;border-radius:12px;background:#f1f6f9}
+footer{text-align:center;color:#6b8493;font-size:12px;padding:10px 15px 25px}
+@media(max-width:650px){.readouts{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO VIRTUALE</div>
+ <h1>Martello e piuma: chi cade prima?</h1>
+ <p>Un esperimento per capire il ruolo dell'aria nella caduta dei corpi. Confronta la caduta in presenza di aria con quella nel vuoto, all'interno di un tubo.</p>
+</header>
+<main>
+ <section class="card">
+  <h2>1. Scegli le condizioni dell'esperimento</h2>
+  <div class="modes">
+   <button id="air" class="secondary active" type="button" aria-pressed="true">Tubo con aria</button>
+   <button id="vacuum" class="secondary" type="button" aria-pressed="false">Tubo senza aria (vuoto)</button>
+  </div>
+  <p class="small" id="modeText">Nel tubo è presente aria: la piuma risente molto della resistenza dell'aria, mentre il martello ne risente pochissimo.</p>
+  <div class="actions">
+   <button id="drop" type="button">Lascia cadere gli oggetti</button>
+   <button id="reset" class="secondary" type="button">Azzera esperimento</button>
+  </div>
+  <div class="scene">
+   <svg viewBox="0 0 760 430" role="img" aria-label="Tubo trasparente verticale con martello e piuma che cadono">
+    <defs>
+     <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#b9dbe8" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#9bc5d7" stop-opacity=".25"/></linearGradient>
+     <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#566c79"/><stop offset=".5" stop-color="#d8e1e6"/><stop offset="1" stop-color="#526775"/></linearGradient>
+     <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".2"/></filter>
+    </defs>
+    <text x="380" y="26" text-anchor="middle" fill="#42677d" font-size="14" font-weight="bold">TUBO DI CADUTA</text>
+    <rect x="215" y="48" width="330" height="330" rx="34" fill="url(#glass)" stroke="#6e9db2" stroke-width="5"/>
+    <rect x="230" y="60" width="300" height="306" rx="23" fill="#d9edf5" opacity=".23"/>
+    <path d="M225 63 Q380 45 535 63" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/>
+    <rect x="198" y="366" width="364" height="24" rx="8" fill="#496d80"/>
+    <rect x="218" y="371" width="324" height="8" rx="4" fill="#a9c5d2"/>
+    <g id="airParticles" fill="#79aabd" opacity=".7">
+     <circle cx="270" cy="105" r="3"/><circle cx="330" cy="145" r="2.5"/><circle cx="470" cy="110" r="3"/><circle cx="500" cy="220" r="2.5"/><circle cx="290" cy="260" r="2.5"/><circle cx="440" cy="310" r="3"/><circle cx="350" cy="330" r="2"/>
+    </g>
+    <g id="hammer" transform="translate(310 85)" filter="url(#shadow)">
+     <rect x="-7" y="-2" width="14" height="53" rx="5" fill="#8b5a35" stroke="#684127" stroke-width="2"/>
+     <rect x="-27" y="-10" width="54" height="17" rx="5" fill="url(#metal)" stroke="#536875" stroke-width="2"/>
+     <path d="M-22 -8 H22" stroke="#fff" stroke-width="2" opacity=".7"/>
+    </g>
+    <g id="feather" transform="translate(450 85)" filter="url(#shadow)">
+     <path d="M0 48 C-28 25 -25 -12 7 -39 C29 -5 22 28 0 48Z" fill="#f3f7fa" stroke="#8ba9b8" stroke-width="2"/>
+     <path d="M0 48 Q2 5 7 -39 M0 20 L-17 4 M2 9 L18 -5 M3 -5 L-12 -17 M5 -17 L17 -25" fill="none" stroke="#91aab6" stroke-width="1.5"/>
+    </g>
+    <text x="310" y="414" text-anchor="middle" fill="#42677d" font-size="13" font-weight="bold">MARTELLO</text>
+    <text x="450" y="414" text-anchor="middle" fill="#42677d" font-size="13" font-weight="bold">PIUMA</text>
+   </svg>
+  </div>
+  <div class="readouts">
+   <div class="readout"><span>Stato</span><strong id="state">Pronto</strong></div>
+   <div class="readout"><span>Martello</span><strong id="hammerState">In alto</strong></div>
+   <div class="readout"><span>Piuma</span><strong id="featherState">In alto</strong></div>
+  </div>
+  <p id="result" class="small" aria-live="polite">Seleziona le condizioni e premi “Lascia cadere gli oggetti”.</p>
+ </section>
+ <section class="card">
+  <h2>2. Osserva e confronta</h2>
+  <div class="compare">
+   <div><strong>Con aria</strong><p>Il martello arriva prima. La piuma viene frenata dalla resistenza dell'aria e scende più lentamente.</p></div>
+   <div><strong>Senza aria (vuoto)</strong><p>Martello e piuma cadono insieme: in assenza di resistenza dell'aria hanno la stessa accelerazione di gravità.</p></div>
+  </div>
+  <div class="notice">Attenzione: non è la massa a far cadere prima il martello. Nella situazione quotidiana è soprattutto la resistenza dell'aria a rallentare la piuma.</div>
+ </section>
+ <section class="card">
+  <h2>Diario di laboratorio</h2>
+  <p>Il diario e il collegamento al filmato storico restano nascosti durante la prova.</p>
+  <button id="showDiary" class="secondary" type="button">Mostra diario e collegamento al filmato</button>
+ </section>
+ <section class="card" id="diary">
+  <h2>Diario di laboratorio · La caduta dei corpi</h2>
+  <h3>Obiettivo</h3>
+  <p>Comprendere che, in assenza di aria, tutti i corpi lasciati cadere dalla stessa altezza nello stesso istante cadono con la stessa accelerazione, indipendentemente dalla loro massa.</p>
+  <h3>Che cosa succede nel tubo?</h3>
+  <p><strong>Con aria:</strong> il martello raggiunge il fondo prima della piuma. La piuma ha una grande superficie rispetto alla sua massa e subisce una notevole resistenza dell'aria.</p>
+  <p><strong>Senza aria:</strong> eliminando l'aria dal tubo, viene eliminata anche la resistenza aerodinamica. Martello e piuma cadono insieme e raggiungono il fondo nello stesso istante.</p>
+  <h3>Il collegamento con Galileo</h3>
+  <p>L'esperimento mostra che non è la massa, da sola, a determinare il tempo di caduta. In un ambiente privo di aria, corpi diversi lasciati cadere insieme hanno lo stesso moto di caduta libera. Sulla Terra, la resistenza dell'aria può invece produrre differenze evidenti.</p>
+  <h3>L'esperimento degli astronauti di Apollo 15</h3>
+  <p>Il 2 agosto 1971, durante l'ultima attività extraveicolare della missione Apollo 15 sulla Luna, l'astronauta David Scott lasciò cadere contemporaneamente un martello geologico e una piuma. Poiché la Luna è praticamente priva di atmosfera, i due oggetti raggiunsero il suolo insieme. Fu una dimostrazione spettacolare dell'idea anticipata da Galileo.</p>
+  <p><a href="https://www.youtube.com/watch?v=oYEgdZ3iEKA" target="_blank" rel="noopener">Guarda su YouTube il filmato originale NASA: Apollo 15 Hammer-Feather Drop</a>.</p>
+  <p class="small">Fonte storica: <a href="https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop-2/" target="_blank" rel="noopener">NASA – The Apollo 15 Hammer-Feather Drop</a>.</p>
+  <h3>Conclusione</h3>
+  <p>La piuma non cade più lentamente perché è leggera, ma perché l'aria la frena molto. Nel vuoto, dove la resistenza dell'aria è assente, martello e piuma cadono nello stesso modo.</p>
+ </section>
+</main>
+<footer>Prof. Carter Science Academy · Laboratorio virtuale</footer>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ let mode='air',running=false,raf=0,startTime=0;
+ const duration=2.7;
+ function choose(m){
+  if(running)return;mode=m;
+  $('air').classList.toggle('active',m==='air');$('vacuum').classList.toggle('active',m==='vacuum');
+  $('air').setAttribute('aria-pressed',String(m==='air'));$('vacuum').setAttribute('aria-pressed',String(m==='vacuum'));
+  $('modeText').textContent=m==='air'?'Nel tubo è presente aria: la piuma risente molto della resistenza dell’aria, mentre il martello ne risente pochissimo.':'Nel tubo è stato tolto quasi tutto il gas: la resistenza dell’aria è praticamente assente.';
+  $('airParticles').style.display=m==='air'?'':'none';
+ }
+ function reset(){
+  cancelAnimationFrame(raf);running=false;
+  $('hammer').setAttribute('transform','translate(310 85)');$('feather').setAttribute('transform','translate(450 85)');
+  $('state').textContent='Pronto';$('hammerState').textContent='In alto';$('featherState').textContent='In alto';
+  $('result').textContent='Seleziona le condizioni e premi “Lascia cadere gli oggetti”.';
+  $('drop').disabled=false;$('air').disabled=false;$('vacuum').disabled=false;
+ }
+ function animate(now){
+  if(!running)return;
+  const t=Math.min((now-startTime)/1000/duration,1);
+  // Con aria il martello raggiunge il fondo molto prima; la piuma è fortemente rallentata. Nel vuoto i due movimenti coincidono.
+  const hammerP=mode==='air'?Math.min(1,t*4.2):t;
+  const featherP=t;
+  const yH=85+245*hammerP,yF=85+245*featherP;
+  $('hammer').setAttribute('transform',`translate(310 ${yH})`);
+  $('feather').setAttribute('transform',`translate(450 ${yF})`);
+  $('state').textContent='In caduta';
+  $('hammerState').textContent=hammerP>=1?'Arrivato':'In caduta';
+  $('featherState').textContent=featherP>=1?'Arrivata':'In caduta';
+  if(t>=1){
+   running=false;$('state').textContent='Concluso';
+   $('hammerState').textContent='Arrivato';$('featherState').textContent='Arrivata';
+   $('result').textContent=mode==='air'?'Il martello è arrivato prima: la piuma è stata rallentata dalla resistenza dell’aria.':'I due oggetti sono arrivati insieme: senza aria cadono allo stesso istante.';
+   $('drop').disabled=true;return;
+  }
+  raf=requestAnimationFrame(animate);
+ }
+ function drop(){
+  if(running)return;reset();running=true;startTime=performance.now();
+  $('drop').disabled=true;$('air').disabled=true;$('vacuum').disabled=true;
+  $('result').textContent='Osserva la caduta dei due oggetti…';
+  raf=requestAnimationFrame(animate);
+ }
+ $('air').addEventListener('click',()=>choose('air'));
+ $('vacuum').addEventListener('click',()=>choose('vacuum'));
+ $('drop').addEventListener('click',drop);
+ $('reset').addEventListener('click',reset);
+ $('showDiary').addEventListener('click',()=>{
+  const visible=$('diary').style.display==='block';$('diary').style.display=visible?'none':'block';
+  $('showDiary').textContent=visible?'Mostra diario e collegamento al filmato':'Nascondi diario';
+ });
+ reset();choose('air');
+ // SCORM 1.2
+ let api=null;function findAPI(w){let n=0;while(w&&n<8){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++}return null}
+ try{api=findAPI(window);if(!api&&window.opener)api=findAPI(window.opener);if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','incomplete');api.LMSCommit('')}}catch(e){}
+ window.addEventListener('beforeunload',()=>{try{if(api)api.LMSFinish('')}catch(e){}});
+})();
+</script>
+</body></html>
