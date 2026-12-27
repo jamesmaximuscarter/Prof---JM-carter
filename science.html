@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scienze | Prof. James Maximus Carter Science Academy</title>
+
+<style>
+:root {
+  --black: #080B12;
+  --night: #101827;
+  --blue: #17283C;
+  --gold: #D6AD61;
+  --ochre: #A87535;
+  --cream: #EEE1C5;
+  --muted: #B8B2A5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(39,70,100,.48), transparent 55%),
+    linear-gradient(180deg, #17283C 0%, #101827 42%, #090B12 100%);
+}
+
+header {
+  text-align: center;
+  padding: 55px 20px 30px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--gold);
+  font-size: clamp(36px, 5vw, 52px);
+  margin: 18px 0;
+  font-weight: normal;
+}
+
+.subtitle {
+  max-width: 720px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto 70px;
+  padding: 0 25px;
+}
+
+.section-title {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: normal;
+  margin: 35px 0 22px;
+}
+
+.disciplines {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: linear-gradient(145deg, #17283C, #0C111B);
+  border: 1px solid rgba(168,117,53,.55);
+  padding: 30px;
+  min-height: 190px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.number {
+  color: var(--ochre);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.symbol {
+  color: var(--gold);
+  font-size: 32px;
+  margin: 20px 0 10px;
+}
+
+.card h2 {
+  color: var(--gold);
+  font-size: 26px;
+  font-weight: normal;
+  margin: 8px 0 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--cream);
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.card a:hover { color: var(--gold); }
+
+.physics {
+  margin-top: 65px;
+  padding-top: 35px;
+  border-top: 1px solid rgba(168,117,53,.45);
+}
+
+.physics-intro {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.area {
+  background: rgba(23,40,60,.75);
+  border: 1px solid rgba(168,117,53,.45);
+  padding: 22px 18px;
+  min-height: 125px;
+}
+
+.area span {
+  color: var(--ochre);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.area h3 {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 45px;
+  color: var(--gold);
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid rgba(168,117,53,.3);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .disciplines { grid-template-columns: 1fr; }
+  .areas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 450px) {
+  .areas { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Esplora le discipline scientifiche</div>
+  <h1>Scienze</h1>
+  <p class="subtitle">
+    Un viaggio alla scoperta delle leggi della natura attraverso
+    osservazioni, esperimenti, lezioni e laboratori interattivi.
+  </p>
+</header>
+
+<main class="container">
+
+  <h2 class="section-title">Le quattro discipline</h2>
+
+  <div class="disciplines">
+
+    <article class="card">
+      <div class="number">01 / FISICA</div>
+      <div class="symbol">⚛</div>
+      <h2>Fisica</h2>
+      <p>
+        La materia, l'energia, il movimento e le forze
+        che regolano il mondo naturale.
+      </p>
+      <a href="#fisica">ESPLORA LA FISICA →</a>
+    </article>
+
+    <article class="card">
+      <div class="number">02 / CHIMICA</div>
+      <div class="symbol">⚗</div>
+      <h2>Chimica</h2>
+      <p>
+        La composizione della materia, le sostanze
+        e le loro trasformazioni.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="number">03 / BIOLOGIA</div>
+      <div class="symbol">✺</div>
+      <h2>Biologia</h2>
+      <p>
+        La vita, gli organismi, le cellule e le relazioni
+        tra gli esseri viventi.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="number">04 / SCIENZE DELLA TERRA</div>
+      <div class="symbol">◎</div>
+      <h2>Scienze della Terra</h2>
+      <p>
+        Il nostro pianeta, le rocce, i fenomeni geologici
+        e l'ambiente.
+      </p>
+    </article>
+
+  </div>
+
+  <section class="physics" id="fisica">
+
+    <div class="eyebrow">Disciplina 01</div>
+    <h2 class="section-title">Fisica – Le aree di studio</h2>
+
+    <p class="physics-intro">
+      Esplora i principali argomenti della fisica.
+      Ogni area raccoglierà lezioni, schede didattiche,
+      esperimenti e laboratori interattivi.
+    </p>
+
+    <div class="areas">
+
+      <article class="area">
+        <span>01</span>
+        <h3>Materia</h3>
+      </article>
+
+      <article class="area">
+        <span>02</span>
+        <h3>Calore</h3>
+      </article>
+
+      <article class="area">
+        <span>03</span>
+        <h3>Moti</h3>
+      </article>
+
+      <article class="area">
+        <span>04</span>
+        <h3>Forze</h3>
+      </article>
+
+      <article class="area">
+        <span>05</span>
+        <h3>Fluidi</h3>
+      </article>
+
+      <article class="area">
+        <span>06</span>
+        <h3>Elettricità e magnetismo</h3>
+      </article>
+
+      <article class="area">
+        <span>07</span>
+        <h3>Suono</h3>
+      </article>
+
+      <article class="area">
+        <span>08</span>
+        <h3>Luce</h3>
+      </article>
+
+    </div>
+
+  </section>
+
+  <a class="back" href="index.html">← TORNA ALLA HOMEPAGE</a>
+
+</main>
+
+<footer>
+  PROF. JAMES MAXIMUS CARTER SCIENCE ACADEMY
+  <br><br>
+  Esplorare · Osservare · Comprendere
+</footer>
+
+</body>
+</html>
