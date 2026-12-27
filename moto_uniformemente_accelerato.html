@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La biglia sulla rampa – Prof. Carter Science Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#19384d;background:linear-gradient(135deg,#dcecf6,#f7fafc 55%,#dce9f2)}
+header{padding:24px clamp(16px,4vw,44px);color:white;background:linear-gradient(115deg,#102b46,#1c5b82 65%,#4c91b4)}
+.kicker{font-size:11px;letter-spacing:2px;color:#bce8f4;font-weight:bold}h1{font-size:clamp(25px,4vw,37px);margin:8px 0}header p{max-width:900px;line-height:1.5;color:#e3f0f7;margin:0}
+main{max-width:1180px;margin:22px auto;padding:0 15px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}.card{background:white;border:1px solid #d5e2ea;border-radius:17px;padding:18px;box-shadow:0 5px 16px #163c5610;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 12px;color:#173c5b}h3{color:#1d5878}.muted{color:#5e7484;line-height:1.5}
+.scene{width:100%;border:1px solid #c8dce8;border-radius:14px;background:linear-gradient(#d9f2ff,#f8fcff);display:block;margin:12px 0}
+button{border:0;border-radius:10px;padding:11px 15px;background:#17618a;color:white;font-weight:bold;font-size:14px;cursor:pointer;margin:5px 5px 5px 0}button.alt{background:#547b91}button:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:24px;font-weight:bold;color:#17618a;margin:8px 0}.note{background:#fff8df;border-left:4px solid #edc94c;border-radius:7px;padding:11px;line-height:1.45;margin:12px 0}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.read{background:#f2f8fc;border:1px solid #c8dce8;border-radius:11px;padding:10px;text-align:center}.read small{display:block;font-size:11px;color:#587184;font-weight:bold}.read strong{font-size:23px;color:#123e60;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums}th,td{border:1px solid #d1dce7;padding:8px;text-align:center}th{background:#e8f2f8;color:#234d68}td{font-weight:bold}.avg{background:#fff5ce}.tablewrap{overflow-x:auto}
+#diaryContent[hidden]{display:none}#diaryContent{margin-top:14px;padding-top:14px;border-top:1px solid #d7e3eb}.graphbox{background:#f8fbfd;border:1px solid #d3e2ec;border-radius:12px;padding:10px;margin-top:12px}.graphbox svg{width:100%;height:auto;display:block}.graph-title{font-weight:bold;color:#173c5b;margin:3px 0 8px}.axis{stroke:#234b68;stroke-width:2}.gridline{stroke:#dbe5ed;stroke-width:1}.curve{fill:none;stroke:#e08b26;stroke-width:4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900}.point{fill:#17618a;stroke:white;stroke-width:2;opacity:0}.draw .curve{animation:drawcurve 2.2s ease forwards}.draw .point{animation:appear .25s ease forwards}.draw .point:nth-of-type(1){animation-delay:.15s}.draw .point:nth-of-type(2){animation-delay:.3s}.draw .point:nth-of-type(3){animation-delay:.45s}.draw .point:nth-of-type(4){animation-delay:.6s}.draw .point:nth-of-type(5){animation-delay:.75s}.draw .point:nth-of-type(6){animation-delay:.9s}.draw .point:nth-of-type(7){animation-delay:1.05s}.draw .point:nth-of-type(8){animation-delay:1.2s}.draw .point:nth-of-type(9){animation-delay:1.35s}.draw .point:nth-of-type(10){animation-delay:1.5s}@keyframes drawcurve{to{stroke-dashoffset:0}}@keyframes appear{to{opacity:1}}
+.footer{text-align:center;color:#708695;font-size:11px;padding:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:520px){th,td{padding:6px;font-size:12px}.card{padding:13px}}
+</style></head>
+<body>
+<header><div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO VIRTUALE</div><h1>La biglia sulla rampa: il moto uniformemente accelerato</h1><p>Una rampa lunga 2 metri, inclinata di 45°. Registra il tempo a ogni intervallo di 20 cm e costruisci la legge oraria del moto sul piano cartesiano.</p></header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>1 · Prepara ed esegui la misura</h2>
+<p class="muted">La biglia parte da ferma e rotola lungo una rampa di <b>200 cm</b>, inclinata di <b>45°</b>. Sono presenti 10 riferimenti, uno ogni 20 cm. Premi Avvia prova: il cronometro registra il tempo totale al passaggio di ogni riferimento.</p>
+<svg class="scene" id="rampScene" viewBox="0 0 500 360" role="img" aria-label="Rampa inclinata di 45 gradi con dieci riferimenti ogni 20 centimetri">
+<defs><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#d99137"/></linearGradient><radialGradient id="marbleGradient" cx="30%" cy="25%"><stop stop-color="#fff"/><stop offset=".2" stop-color="#a7edff"/><stop offset=".65" stop-color="#2199df"/><stop offset="1" stop-color="#07519d"/></radialGradient></defs>
+<path d="M25 333 H480" stroke="#b48b69" stroke-width="24"/><path d="M25 320 H480" stroke="#896344" stroke-width="5"/>
+<line x1="62" y1="45" x2="352" y2="335" stroke="#a76b27" stroke-width="24" stroke-linecap="round"/><line x1="62" y1="39" x2="352" y2="329" stroke="url(#wood)" stroke-width="19" stroke-linecap="round"/>
+<g id="markers"></g><text x="35" y="24" font-size="13" fill="#173c5b" font-weight="bold">PARTENZA · 0 cm</text><text x="350" y="355" font-size="13" fill="#173c5b" font-weight="bold">ARRIVO · 200 cm</text>
+<circle id="marble" cx="49.5" cy="26.5" r="11" fill="url(#marbleGradient)" stroke="#07519d" stroke-width="2"/>
+</svg>
+<button id="start">▶ Avvia prova</button><button class="alt" id="reset">↺ Azzera laboratorio</button>
+<div class="status" id="status" aria-live="polite">Pronto: una sola prova, 10 passaggi da registrare.</div>
+<div class="note"><b>Misura:</b> i tempi riportati sono cumulativi dalla partenza. Per esempio, il tempo a 80 cm è il tempo trascorso da 0 a 80 cm, non il tempo del solo intervallo 60–80 cm.</div>
+</section>
+<aside>
+<section class="card"><h2>2 · Cronometro e misure</h2>
+<div class="readouts"><div class="read"><small>CRONOMETRO</small><strong id="clock">0,000 s</strong></div><div class="read"><small>POSIZIONE</small><strong id="position">0 cm</strong></div><div class="read"><small>ULTIMO PASSAGGIO</small><strong id="lastTime">—</strong></div></div>
+<p class="muted">Quando la biglia raggiunge ciascun segno, il tempo viene registrato automaticamente nella tabella.</p>
+</section>
+<section class="card"><h2>3 · Diario e grafico</h2><p class="muted">Il diario e il grafico restano nascosti. Lo studente può prima usare la tabella per costruire autonomamente il grafico; il docente può poi aprire il diario per mostrare la curva teorica.</p>
+<button class="alt" id="diaryToggle" type="button" aria-expanded="false" aria-controls="diaryContent">📓 Mostra diario e grafico</button>
+<div id="diaryContent" hidden>
+<h3>Obiettivo</h3><p class="muted">Verificare la relazione tra spazio percorso e tempo nel moto uniformemente accelerato.</p>
+<h3>Modello fisico adottato</h3><p class="muted">Si considera una sfera piena che rotola senza slittare su un piano inclinato di 45°, partendo da ferma. Trascuriamo le resistenze al rotolamento e dell'aria. In queste condizioni l'accelerazione teorica è costante.</p>
+<div class="note"><b>Attenzione:</b> i tempi di questo laboratorio sono calcolati con un modello fisico ideale, non sono misure raccolte da un sensore reale. In un esperimento in classe possono cambiare per attrito, irregolarità della rampa, diametro e materiale della biglia e precisione del cronometro.</div>
+<h3>Procedimento</h3><ol class="muted"><li>Osserva la rampa e i riferimenti ogni 20 cm.</li><li>Avvia la prova e registra i dieci tempi cumulativi.</li><li>Riporta sul piano cartesiano il tempo sull'asse orizzontale e lo spazio sull'asse verticale.</li><li>Osserva la forma della curva e confrontala con la legge oraria.</li></ol>
+<h3>Legge oraria</h3><p class="muted">Poiché la biglia parte da ferma, lo spazio percorso cresce con il quadrato del tempo: s = ½ · a · t².</p>
+<div class="graphbox" id="graphBox"><div class="graph-title">Grafico spazio-tempo · curva teorica</div><svg id="graph" viewBox="0 0 620 390" role="img" aria-label="Grafico spazio-tempo con andamento parabolico">
+<g id="graphGrid"></g><line class="axis" x1="68" y1="325" x2="585" y2="325"/><line class="axis" x1="68" y1="325" x2="68" y2="28"/>
+<text x="325" y="375" text-anchor="middle" fill="#234b68" font-size="14">Tempo t (s)</text><text x="18" y="175" text-anchor="middle" transform="rotate(-90 18 175)" fill="#234b68" font-size="14">Spazio s (m)</text>
+<path id="curve" class="curve" d=""/><g id="graphPoints"></g>
+</svg><p class="muted">La curva arancione è una parabola: la pendenza aumenta con il tempo, perché la velocità cresce.</p></div>
+</div></section>
+</aside></div>
+<section class="card"><h2>4 · Registra i dieci dati</h2><p class="muted">Una sola prova. La tabella si completa a ogni passaggio della biglia. Le posizioni sono misurate lungo la rampa.</p>
+<div class="tablewrap"><table><thead><tr><th>Misura</th><th>Spazio s (cm)</th><th>Tempo t (s)</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+<div class="status" id="progress">Passaggi registrati: 0 di 10.</div>
+<div class="note"><b>Attività dello studente:</b> prima di aprire il diario, disegna il grafico spazio-tempo usando i dati della tabella. Metti il tempo sull'asse x e lo spazio sull'asse y. Solo dopo confronta il tuo grafico con quello teorico nel diario.</div>
+</section>
+<div class="footer">Prof. Carter Science Academy · Laboratorio virtuale di scienze · SCORM 1.2</div>
+</main>
+<script>
+(()=> {
+const samples=[{"s": 0.2, "t": 0.284}, {"s": 0.4, "t": 0.402}, {"s": 0.6, "t": 0.492}, {"s": 0.8, "t": 0.568}, {"s": 1.0, "t": 0.635}, {"s": 1.2, "t": 0.696}, {"s": 1.4, "t": 0.752}, {"s": 1.6, "t": 0.804}, {"s": 1.8, "t": 0.852}, {"s": 2.0, "t": 0.898}],acc=4.954798231028594,scale=6.2;
+let running=false,raf=0,recorded=0,startAt=0,diaryOpen=false;
+const $=id=>document.getElementById(id),fmt=(n,d=3)=>n.toFixed(d).replace('.',',');
+const start={x:62,y:39},end={x:352,y:329},dx=end.x-start.x,dy=end.y-start.y;
+const markers=$('markers'),rows=$('dataRows');
+samples.forEach((v,i)=>{
+ const p=(i+1)/10,x=start.x+dx*p,y=start.y+dy*p;
+ const nx=.707,ny=-.707;
+ const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+ line.setAttribute('x1',x+nx*1);line.setAttribute('y1',y+ny*1);line.setAttribute('x2',x-nx*20);line.setAttribute('y2',y-ny*20);line.setAttribute('stroke','#164c75');line.setAttribute('stroke-width','2.2');markers.appendChild(line);
+ const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('x',x+10);label.setAttribute('y',y-12);label.setAttribute('font-size','10');label.setAttribute('font-weight','bold');label.setAttribute('fill','#173c5b');label.textContent=`${v.s*100} cm`;markers.appendChild(label);
+ rows.insertAdjacentHTML('beforeend',`<tr><td>${i+1}</td><td>${Math.round(v.s*100)}</td><td id="time${i}">—</td></tr>`);
+});
+const ballStart={x:49.5,y:26.5},ballEnd={x:339.5,y:316.5};
+function placeBall(p){
+ p=Math.max(0,Math.min(1,p));
+ const x=ballStart.x+(ballEnd.x-ballStart.x)*p;
+ const y=ballStart.y+(ballEnd.y-ballStart.y)*p;
+ $('marble').setAttribute('cx',x.toFixed(2));
+ $('marble').setAttribute('cy',y.toFixed(2));
+}
+function record(i){
+ if(i<recorded)return;
+ recorded=i+1;
+ const v=samples[i];
+ $('time'+i).textContent=fmt(v.t);
+ $('lastTime').textContent=fmt(v.t)+' s';
+ $('position').textContent=Math.round(v.s*100)+' cm';
+ $('progress').textContent=`Passaggi registrati: ${recorded} di 10.`;
+ $('status').textContent=`Passaggio ${recorded}/10: la biglia ha raggiunto ${Math.round(v.s*100)} cm. Tempo ${fmt(v.t)} s.`;
+}
+const REAL_ANIMATION_MS=5200;
+function tick(now){
+ if(!running)return;
+ const realElapsed=Math.max(0,now-startAt);
+ const fraction=Math.min(1,realElapsed/REAL_ANIMATION_MS);
+ // Moto uniformemente accelerato: s/S = (t/T)^2.
+ const modelTime=samples[9].t*fraction;
+ const p=fraction*fraction;
+ placeBall(p);
+ $('clock').textContent=fmt(modelTime)+' s';
+ $('position').textContent=Math.round(200*p)+' cm';
+ while(recorded<10 && modelTime>=samples[recorded].t) record(recorded);
+ if(fraction>=1){
+   running=false;
+   placeBall(1);
+   $('clock').textContent=fmt(samples[9].t)+' s';
+   $('position').textContent='200 cm';
+   $('status').textContent='Prova completata: la biglia è arrivata in fondo e tutti i 10 passaggi sono stati registrati.';
+   $('start').disabled=true;
+   $('start').textContent='✓ Prova completata';
+   return;
+ }
+ raf=requestAnimationFrame(tick);
+}
+$('start').addEventListener('click',()=>{
+ if(running||recorded===10)return;
+ running=true;
+ startAt=performance.now();
+ placeBall(0);
+ $('clock').textContent='0,000 s';
+ $('position').textContent='0 cm';
+ $('status').textContent='Partenza! La biglia sta rotolando lungo la rampa verso il primo riferimento.';
+ $('start').disabled=true;
+ raf=requestAnimationFrame(tick);
+});
+$('reset').addEventListener('click',()=>{running=false;cancelAnimationFrame(raf);recorded=0;placeBall(0);$('clock').textContent='0,000 s';$('position').textContent='0 cm';$('lastTime').textContent='—';$('progress').textContent='Passaggi registrati: 0 di 10.';$('status').textContent='Laboratorio azzerato. Pronto per una nuova prova.';$('start').disabled=false;$('start').textContent='▶ Avvia prova';samples.forEach((v,i)=>{$('time'+i).textContent='—';})});
+function buildGraph(){const g=$('graphGrid'),pts=$('graphPoints'),curve=$('curve');g.innerHTML='';pts.innerHTML='';const left=68,bottom=325,w=500,h=280,maxT=1,maxS=2;
+for(let i=0;i<=5;i++){let y=bottom-h*i/5;let l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',left);l.setAttribute('x2',left+w);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('class','gridline');g.appendChild(l);let tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',left-10);tx.setAttribute('y',y+5);tx.setAttribute('text-anchor','end');tx.setAttribute('font-size','11');tx.setAttribute('fill','#587184');tx.textContent=(i*.4).toFixed(1).replace('.',',');g.appendChild(tx)}
+for(let i=0;i<=5;i++){let x=left+w*i/5;let l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',bottom-h);l.setAttribute('y2',bottom);l.setAttribute('class','gridline');g.appendChild(l);let tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',x);tx.setAttribute('y',bottom+18);tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','11');tx.setAttribute('fill','#587184');tx.textContent=(i*.2).toFixed(1).replace('.',',');g.appendChild(tx)}
+let d='';for(let j=0;j<=100;j++){let t=j/100,ss=.5*acc*t*t,x=left+w*t/maxT,y=bottom-h*ss/maxS;d+=(j?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)+' '}
+curve.setAttribute('d',d);
+samples.forEach(v=>{let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',left+w*v.t/maxT);c.setAttribute('cy',bottom-h*v.s/maxS);c.setAttribute('r','5');c.setAttribute('class','point');pts.appendChild(c)});
+}
+buildGraph();
+$('diaryToggle').addEventListener('click',()=>{diaryOpen=!diaryOpen;$('diaryContent').hidden=!diaryOpen;$('diaryToggle').setAttribute('aria-expanded',String(diaryOpen));$('diaryToggle').textContent=diaryOpen?'📓 Nascondi diario e grafico':'📓 Mostra diario e grafico';$('graphBox').classList.remove('draw');if(diaryOpen){requestAnimationFrame(()=>$('graphBox').classList.add('draw'))}});
+let api=null;function findAPI(w){let n=0;while(w&&n<8){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++}return null}
+try{api=findAPI(window)||findAPI(window.opener);if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','incomplete');const ob=new MutationObserver(()=>{if(recorded===10){api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSSetValue('cmi.core.score.raw','100');api.LMSCommit('')}});ob.observe($('progress'),{childList:true,subtree:true,characterData:true});window.addEventListener('beforeunload',()=>{api.LMSCommit('');api.LMSFinish('')})}}catch(e){}
+})();
+</script></body></html>

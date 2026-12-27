@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La biglia in discesa – Prof. Carter Science Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#19384d;background:linear-gradient(135deg,#dcecf6,#f7fafc 55%,#dce9f2)}
+header{padding:24px clamp(16px,4vw,44px);color:white;background:linear-gradient(115deg,#102b46,#1c5b82 65%,#4c91b4)}
+.kicker{font-size:11px;letter-spacing:2px;color:#bce8f4;font-weight:bold}h1{font-size:clamp(25px,4vw,37px);margin:8px 0}header p{max-width:850px;line-height:1.5;color:#e3f0f7;margin:0}
+main{max-width:1120px;margin:22px auto;padding:0 15px}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;align-items:start}.card{background:white;border:1px solid #d5e2ea;border-radius:17px;padding:18px;box-shadow:0 5px 16px #163c5610;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 12px;color:#173c5b}h3{color:#1d5878}.muted{color:#5e7484;line-height:1.5}
+.scene{height:310px;position:relative;overflow:hidden;border:1px solid #c8dce8;border-radius:14px;background:linear-gradient(#d9f2ff 0%,#f8fcff 75%);margin:12px 0}
+.tabletop{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#d9b18a,#a97852);border-top:5px solid #906442}
+.ramp{position:absolute;left:7%;top:47%;width:84%;height:22px;border:2px solid #a76b27;border-radius:5px;background:linear-gradient(#ffe29a,#e8a94e);transform:rotate(5deg);transform-origin:left center;box-shadow:0 7px 8px #31516a38;z-index:2}
+.ball{position:absolute;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 10%,#a7edff 18%,#2199df 62%,#07519d);border:2px solid #07519d;z-index:5;left:7%;top:43%;box-shadow:0 3px 6px #173a5c55}
+.mark{position:absolute;width:3px;height:46px;background:#1a4775;z-index:3;transform:rotate(5deg)}.mark span{position:absolute;top:-25px;left:-20px;background:white;border:1px solid #5281a0;border-radius:7px;padding:3px 7px;font-weight:bold;white-space:nowrap;font-size:13px}
+.m50{left:49%;top:58%}.m100{left:91%;top:70%}.startlabel{position:absolute;left:4%;top:37%;z-index:4;background:white;border:1px solid #5281a0;border-radius:7px;padding:4px 7px;font-size:13px;font-weight:bold}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.read{background:#f2f8fc;border:1px solid #c8dce8;border-radius:11px;padding:10px;text-align:center}.read small{display:block;font-size:11px;color:#587184;font-weight:bold}.read strong{font-size:23px;color:#123e60;font-variant-numeric:tabular-nums}
+button{border:0;border-radius:10px;padding:11px 15px;background:#17618a;color:white;font-weight:bold;font-size:14px;cursor:pointer;margin:5px 5px 5px 0}button.alt{background:#547b91}button:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:24px;font-weight:bold;color:#17618a;margin:8px 0}.note{background:#fff8df;border-left:4px solid #edc94c;border-radius:7px;padding:11px;line-height:1.45;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums}th,td{border:1px solid #d1dce7;padding:9px;text-align:center}th{background:#e8f2f8;color:#234d68}td{font-weight:bold}.avg{background:#fff5ce}
+#diaryContent{margin-top:13px;padding-top:12px;border-top:1px solid #d7e3eb}#diaryContent[hidden]{display:none}.question{font-weight:bold}.footer{text-align:center;color:#708695;font-size:11px;padding:18px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}@media(max-width:520px){.scene{height:260px}th,td{padding:6px;font-size:13px}}
+</style></head>
+<body>
+<header><div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO VIRTUALE</div><h1>La biglia in discesa: il moto accelerato</h1><p>Una biglia scende lungo una rampa lunga 100 cm. Misura il tempo impiegato nei primi 50 cm e negli ultimi 50 cm: i due intervalli permettono di capire come cambia la velocità.</p></header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>1 · Prepara ed esegui la misura</h2>
+<p class="muted">La rampa è lunga <b>100 cm</b>. Il segno intermedio si trova a <b>50 cm</b> dalla partenza. Premi Avvia prova: la biglia rotola lungo la discesa e il cronometro registra i due intervalli.</p>
+<div class="scene" id="scene"><div class="tabletop"></div><div class="startlabel">PARTENZA · 0 cm</div><div class="ramp"></div><div class="mark m50"><span>50 cm</span></div><div class="mark m100"><span>100 cm</span></div><div class="ball" id="ball"></div></div>
+<button id="start">▶ Avvia prova</button><button class="alt" id="reset">↺ Azzera laboratorio</button><div class="status" id="status" aria-live="polite">Pronto per la prima prova.</div>
+<div class="note"><b>Attenzione:</b> il tempo del secondo tratto è misurato dal passaggio a 50 cm fino all'arrivo a 100 cm, non è il tempo totale.</div>
+</section>
+<aside>
+<section class="card"><h2>2 · Cronometro e misure</h2>
+<div class="readouts"><div class="read"><small>CRONOMETRO</small><strong id="clock">0,00 s</strong></div><div class="read"><small>TRATTO</small><strong id="segment">—</strong></div><div class="read"><small>Tempo 0–50 cm</small><strong id="t1">—</strong></div><div class="read"><small>Tempo 50–100 cm</small><strong id="t2">—</strong></div></div>
+<p class="muted">Osserva il passaggio della biglia sul riferimento dei 50 cm: in quel momento il primo intervallo viene registrato.</p></section>
+<section class="card"><h2>3 · Diario dell'esperimento</h2><button class="alt" id="diaryToggle" type="button" aria-expanded="false" aria-controls="diaryContent">📓 Mostra diario dell'esperimento</button>
+<div id="diaryContent" hidden>
+<h3>Obiettivo</h3><p class="muted">Verificare se una biglia che rotola lungo una rampa percorre due tratti uguali impiegando lo stesso tempo.</p>
+<h3>Materiali</h3><p class="muted">Biglia, tavola inclinata lunga 100 cm, supporti per sollevare un'estremità, metro, nastro adesivo per segnare 50 cm, cronometro.</p>
+<h3>Procedimento</h3><ol class="muted"><li>Segna sulla rampa la partenza (0 cm), il punto intermedio (50 cm) e l'arrivo (100 cm).</li><li>Lascia partire la biglia senza spingerla e avvia il cronometro.</li><li>Registra il tempo al passaggio dei 50 cm e quello all'arrivo a 100 cm.</li><li>Ripeti la misura tre volte e calcola la media dei due intervalli.</li></ol>
+<h3>Che cosa osservare</h3><p class="muted">I due tratti hanno la stessa lunghezza. Se il secondo tempo è più breve, la biglia percorre gli ultimi 50 cm più rapidamente: la sua velocità aumenta durante la discesa.</p>
+</div></section>
+</aside></div>
+<section class="card"><h2>4 · Registra i dati e calcola la media</h2><p class="muted">Completa tre prove. I tempi simulati sono simili ma non identici, per rappresentare le piccole variazioni che si possono avere nelle misure.</p>
+<table><thead><tr><th>Prova</th><th>t (0–50 cm) · s</th><th>t (50–100 cm) · s</th></tr></thead><tbody id="rows"><tr><td>1</td><td>—</td><td>—</td></tr><tr><td>2</td><td>—</td><td>—</td></tr><tr><td>3</td><td>—</td><td>—</td></tr><tr class="avg"><td>Media</td><td id="avg1">—</td><td id="avg2">—</td></tr></tbody></table><div class="status" id="tableStatus">Prove completate: 0 di 3.</div>
+<div class="note"><b>Conclusione:</b> confronta le due medie. Quale tratto viene percorso in meno tempo? Che cosa puoi dedurre sulla velocità della biglia?</div>
+<p id="conclusion" class="muted">Dopo la terza prova apparirà qui il confronto tra i tempi medi.</p>
+</section>
+<div class="footer">Prof. Carter Science Academy · Laboratorio virtuale di scienze · SCORM 1.2</div>
+</main>
+<script>
+(()=>{const data=[{a:.52,b:.22},{a:.51,b:.21},{a:.53,b:.23}];let done=0,busy=false,raf=0,split=false;const $=id=>document.getElementById(id),fmt=n=>n.toFixed(2).replace('.',',');
+function setBall(p){
+ const scene=$('scene'),w=scene.clientWidth,h=scene.clientHeight,r=13.5,angle=5*Math.PI/180;
+ const rampLeft=.07*w,rampWidth=.84*w,rampTop=.47*h;
+ const xStart=rampLeft+r,xEnd=rampLeft+rampWidth-r;
+ const cx=xStart+(xEnd-xStart)*p;
+ // La biglia resta appoggiata al bordo superiore della rampa inclinata.
+ const surfaceY=rampTop+Math.tan(angle)*(cx-rampLeft);
+ $('ball').style.left=(cx-r)+'px';
+ $('ball').style.top=(surfaceY-2*r)+'px';
+ // I riferimenti sono allineati alla stessa linea inclinata della rampa.
+ [['.m50',.5],['.m100',1]].forEach(([sel,t])=>{
+   const mx=xStart+(xEnd-xStart)*t;
+   const my=rampTop+Math.tan(angle)*(mx-rampLeft);
+   const el=scene.querySelector(sel);
+   el.style.left=(mx-1.5)+'px';
+   el.style.top=(my-17)+'px';
+ });
+}
+function updateTable(){const tr=$('rows').querySelectorAll('tr');for(let i=0;i<done;i++){tr[i].children[1].textContent=fmt(data[i].a);tr[i].children[2].textContent=fmt(data[i].b)}if(done){$('avg1').textContent=fmt(data.slice(0,done).reduce((s,v)=>s+v.a,0)/done);$('avg2').textContent=fmt(data.slice(0,done).reduce((s,v)=>s+v.b,0)/done)}$('tableStatus').textContent=`Prove completate: ${done} di 3.`;if(done===3){const a=data.reduce((s,v)=>s+v.a,0)/3,b=data.reduce((s,v)=>s+v.b,0)/3;$('conclusion').textContent=`Tempo medio 0–50 cm: ${fmt(a)} s. Tempo medio 50–100 cm: ${fmt(b)} s. Il secondo tratto richiede meno tempo: la velocità della biglia aumenta durante la discesa.`}}
+$('start').addEventListener('click',()=>{if(busy||done>=3)return;busy=true;split=false;const d=data[done],begin=performance.now();$('start').disabled=true;$('t1').textContent='—';$('t2').textContent='—';$('clock').textContent='0,00 s';$('segment').textContent='0–50 cm';$('status').textContent=`Prova ${done+1}: la biglia viene lasciata partire.`;setBall(0);
+function step(now){const t=(now-begin)/4000,total=d.a+d.b;$('clock').textContent=fmt(Math.min(t,total))+' s';let p;if(t<d.a){p=.5*t/d.a;$('segment').textContent='0–50 cm'}else{if(!split){split=true;$('t1').textContent=fmt(d.a)+' s';$('status').textContent='Passaggio a 50 cm: primo tempo registrato.'}p=.5+.5*Math.min(1,(t-d.a)/d.b);$('segment').textContent='50–100 cm'}setBall(p);if(t>=total){busy=false;$('t2').textContent=fmt(d.b)+' s';$('segment').textContent='Arrivo · 100 cm';$('status').textContent=`Prova ${done+1} completata: ${fmt(d.a)} s nel primo tratto e ${fmt(d.b)} s nel secondo.`;done++;updateTable();$('start').disabled=done===3;$('start').textContent=done===3?'✓ Prove completate':'▶ Avvia prova successiva';return}raf=requestAnimationFrame(step)}raf=requestAnimationFrame(step)});
+$('reset').addEventListener('click',()=>{busy=false;cancelAnimationFrame(raf);done=0;split=false;setBall(0);$('clock').textContent='0,00 s';$('segment').textContent='—';$('t1').textContent='—';$('t2').textContent='—';$('status').textContent='Laboratorio azzerato. Pronto per la prima prova.';$('start').disabled=false;$('start').textContent='▶ Avvia prova';$('rows').innerHTML='<tr><td>1</td><td>—</td><td>—</td></tr><tr><td>2</td><td>—</td><td>—</td></tr><tr><td>3</td><td>—</td><td>—</td></tr><tr class="avg"><td>Media</td><td id="avg1">—</td><td id="avg2">—</td></tr>';$('tableStatus').textContent='Prove completate: 0 di 3.';$('conclusion').textContent='Dopo la terza prova apparirà qui il confronto tra i tempi medi.'});
+$('diaryToggle').addEventListener('click',()=>{const d=$('diaryContent'),open=d.hidden;d.hidden=!open;$('diaryToggle').setAttribute('aria-expanded',String(open));$('diaryToggle').textContent=open?'📓 Nascondi diario dell’esperimento':'📓 Mostra diario dell’esperimento'});
+setBall(0);
+let api=null;function findAPI(w){let n=0;while(w&&n<8){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++}return null}try{api=findAPI(window)||findAPI(window.opener);if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','incomplete');const obs=new MutationObserver(()=>{if(done===3){api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSSetValue('cmi.core.score.raw','100');api.LMSCommit('')}});obs.observe($('tableStatus'),{childList:true,subtree:true,characterData:true});window.addEventListener('beforeunload',()=>{api.LMSCommit('');api.LMSFinish('')})}}catch(e){}
+})();
+</script></body></html>
