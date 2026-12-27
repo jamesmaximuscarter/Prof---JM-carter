@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materia | Prof. James Maximus Carter Science Academy</title>
+
+<style>
+:root {
+  --night:#101827;
+  --blue:#17283C;
+  --gold:#D6AD61;
+  --ochre:#A87535;
+  --cream:#EEE1C5;
+  --muted:#B8B2A5;
+}
+
+* {box-sizing:border-box;}
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(39,70,100,.48),transparent 55%),
+    linear-gradient(180deg,#17283C 0%,#101827 42%,#090B12 100%);
+}
+
+header {
+  text-align:center;
+  padding:60px 20px 35px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+h1 {
+  color:var(--gold);
+  font-size:clamp(38px,5vw,56px);
+  font-weight:normal;
+  margin:18px 0;
+}
+
+.subtitle {
+  max-width:720px;
+  margin:auto;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+
+.container {
+  max-width:1100px;
+  margin:25px auto 70px;
+  padding:0 25px;
+}
+
+.section-title {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:normal;
+  margin:30px 0 12px;
+}
+
+.intro {
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.resources {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.resource {
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(145deg,#1B3048,#101827);
+  border:1px solid rgba(168,117,53,.65);
+  padding:28px;
+  min-height:235px;
+  transition:.25s;
+}
+
+.resource:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+
+.number {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.resource h2 {
+  color:var(--cream);
+  font-size:24px;
+  font-weight:normal;
+  margin:20px 0 12px;
+}
+
+.resource p {
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  margin:0 0 22px;
+}
+
+.resource a {
+  margin-top:auto;
+  display:inline-block;
+  color:var(--gold);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.resource a:hover {color:var(--cream);}
+
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:55px;
+}
+
+.navigation a {
+  color:var(--gold);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+footer {
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid rgba(168,117,53,.3);
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:700px) {
+  .resources {grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Fisica · Area 01</div>
+  <h1>Materia</h1>
+  <p class="subtitle">
+    La materia costituisce tutto ciò che ci circonda.
+    Osserviamola, misuriamola e scopriamo le sue proprietà
+    attraverso il metodo scientifico e l'esperienza.
+  </p>
+</header>
+
+<main class="container">
+
+  <h2 class="section-title">Lezioni e schede didattiche</h2>
+
+  <p class="intro">
+    Un percorso per imparare a osservare i fenomeni,
+    riconoscere le grandezze fisiche e misurare
+    le proprietà dei corpi.
+  </p>
+
+  <div class="resources">
+
+    <article class="resource">
+      <div class="number">01 / METODO SCIENTIFICO</div>
+      <h2>Il metodo scientifico di Galileo</h2>
+      <p>
+        Osservare un fenomeno, formulare domande e ipotesi,
+        progettare esperimenti e interpretare i risultati.
+      </p>
+      <a href="solaris_metodo_scientifico_galileo_interattivo.html">
+        APRI LA LEZIONE →
+      </a>
+    </article>
+
+    <article class="resource">
+      <div class="number">02 / MISURA</div>
+      <h2>Le grandezze fisiche</h2>
+      <p>
+        Che cosa significa misurare? Scopri le grandezze
+        fisiche, le unità di misura e gli strumenti.
+      </p>
+      <a href="solaris_grandezze_fisiche_misura_interattivo.html">
+        APRI LA LEZIONE →
+      </a>
+    </article>
+
+    <article class="resource">
+      <div class="number">03 / PROPRIETÀ DELLA MATERIA</div>
+      <h2>Volume, massa e densità</h2>
+      <p>
+        Scopri le proprietà dei corpi e come determinare
+        la densità di un materiale attraverso esperimenti.
+      </p>
+      <a href="solaris_volume_massa_densita_interattivo.html">
+        APRI IL LABORATORIO →
+      </a>
+    </article>
+
+  </div>
+
+  <div class="navigation">
+    <a href="fisica.html">← TORNA ALLA FISICA</a>
+    <a href="scienze.html">TORNA A SCIENZE</a>
+  </div>
+
+</main>
+
+<footer>
+  PROF. JAMES MAXIMUS CARTER SCIENCE ACADEMY
+  <br><br>
+  Esplorare · Osservare · Comprendere
+</footer>
+
+</body>
+</html>
