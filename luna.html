@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>La Luna | Prof. James Maximus Carter Science Academy</title>
+
+<style>
+:root {
+  --gold:#D6AD61;
+  --ochre:#A87535;
+  --cream:#EEE1C5;
+  --muted:#B8B2A5;
+}
+
+* {box-sizing:border-box;}
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(39,70,100,.48),transparent 55%),
+    linear-gradient(180deg,#17283C 0%,#101827 42%,#090B12 100%);
+}
+
+header {
+  text-align:center;
+  padding:60px 20px 40px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+h1 {
+  color:var(--gold);
+  font-size:clamp(38px,5vw,56px);
+  font-weight:normal;
+  margin:18px 0;
+}
+
+.subtitle {
+  max-width:750px;
+  margin:auto;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+
+.container {
+  max-width:1150px;
+  margin:25px auto 70px;
+  padding:0 25px;
+}
+
+.section-title {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:normal;
+  margin:25px 0 12px;
+}
+
+.intro {
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.card {
+  display:flex;
+  flex-direction:column;
+  min-height:250px;
+  padding:30px;
+  background:linear-gradient(145deg,#1B3048,#101827);
+  border:1px solid rgba(168,117,53,.65);
+  transition:.25s;
+}
+
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+
+.number {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+.card h2 {
+  color:var(--cream);
+  font-size:25px;
+  font-weight:normal;
+  margin:22px 0 12px;
+}
+
+.card p {
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  margin:0 0 20px;
+}
+
+.card a {
+  margin-top:auto;
+  display:inline-block;
+  color:var(--gold);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.card a:hover {color:var(--cream);}
+
+.back {
+  display:inline-block;
+  margin-top:45px;
+  color:var(--gold);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+footer {
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid rgba(168,117,53,.3);
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:700px) {
+  .cards {grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Esplorazione astronomica · 02</div>
+  <h1>La Luna</h1>
+  <p class="subtitle">
+    Il nostro satellite naturale: un mondo di crateri,
+    mari, montagne e paesaggi straordinari.
+    Esplora la sua superficie e scopri i segreti
+    della sua composizione.
+  </p>
+</header>
+
+<main class="container">
+
+  <h2 class="section-title">Alla scoperta del mondo lunare</h2>
+
+  <p class="intro">
+    Osserva la superficie della Luna, esplora i suoi
+    principali elementi geologici e scopri le caratteristiche
+    del nostro satellite naturale.
+  </p>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="number">01 / SUPERFICIE LUNARE</div>
+      <h2>Mineral Moon</h2>
+      <p>
+        Un viaggio interattivo sulla superficie lunare:
+        esplora i mari, i crateri e le principali
+        caratteristiche mineralogiche del nostro satellite.
+      </p>
+      <a href="Mineral_Moon.html">
+        ESPLORA MINERAL MOON →
+      </a>
+    </article>
+
+  </div>
+
+  <a class="back" href="index.html">← TORNA ALLA HOMEPAGE</a>
+
+</main>
+
+<footer>
+  PROF. JAMES MAXIMUS CARTER SCIENCE ACADEMY
+  <br><br>
+  Esplorare · Osservare · Comprendere
+</footer>
+
+</body>
+</html>
