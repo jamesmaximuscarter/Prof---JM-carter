@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio interattivo – Osmosi</title>
+<style>
+:root{--bg:#06182c;--panel:#0d2b49;--edge:#34708f;--cyan:#6bd8ef;--gold:#ffd36d;--text:#eef8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#17476a 0,#092642 48%,#041326 100%);color:var(--text);font:16px/1.45 Arial,sans-serif}
+header{padding:20px max(16px,calc((100% - 1180px)/2));background:linear-gradient(100deg,#0b304b,#164766,#09243f);border-bottom:1px solid #47728c}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a6e5ec;font-weight:bold}h1{margin:5px 0;font-size:clamp(25px,4vw,36px)}header p{margin:0;color:#c9dce8}
+main{max-width:1180px;margin:18px auto;padding:0 14px 35px}.intro,.panel{background:rgba(13,43,73,.96);border:1px solid var(--edge);border-radius:15px;padding:15px;box-shadow:0 10px 24px #00101c66}.intro{margin-bottom:15px}.intro b{color:#8fe8ef}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(255px,.75fr);gap:15px}.panel h2{margin:0 0 10px;color:#a6e5ec;font-size:20px}
+.scene{background:#061a30;border-radius:12px;overflow:hidden;border:1px solid #244e6b}svg{display:block;width:100%;height:auto}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}button{border:0;border-radius:9px;padding:11px 15px;background:#6bd3e2;color:#06233b;font-weight:bold;cursor:pointer}button.alt{background:#244c69;color:#eef8ff;border:1px solid #52758d}button:disabled{opacity:.45;cursor:not-allowed}
+.status{background:#153d5b;border-left:4px solid var(--gold);padding:11px 13px;border-radius:8px;margin-top:8px}
+.metric{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #294c66;color:#c8dce9}.metric b{color:white;text-align:right}
+.small{font-size:13px;color:#bdd2df}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:13px;color:#c9dce8;margin-top:9px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.diary{display:none;margin-top:15px}.diary.show{display:block}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#09223b;border:1px solid #315773;border-radius:11px;padding:13px}.card h3{margin:0 0 7px;color:#a6e5ec}.card p,.card li{font-size:14px;color:#d9e8f1}.card ul{padding-left:20px}
+footer{text-align:center;color:#8daabc;font-size:12px;padding:18px}
+@media(max-width:850px){.grid,.cols{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO VIRTUALE</div><h1>L’osmosi: aggiungi sale e osserva il passaggio di H₂O</h1><p>Simulazione interattiva con membrana semipermeabile e movimento delle molecole</p></header>
+<main>
+<section class="intro"><b>Come procedere:</b> premi “Aggiungi sale” per versare il sale nel recipiente A. Poi osserva le molecole H₂O che attraversano i pori della membrana da B (ipotonica) verso A (ipertonica). Il movimento netto rallenta fino all’equilibrio.</section>
+<div class="grid">
+<section class="panel">
+<h2>Esperimento</h2>
+<div class="scene">
+<svg id="sim" viewBox="0 0 820 560" role="img" aria-label="Due compartimenti liquidi separati da membrana semipermeabile">
+<defs>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#bdefff" stop-opacity=".07"/><stop offset="1" stop-color="#bdefff" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#24b8e9" stop-opacity=".86"/><stop offset="1" stop-color="#0875b3" stop-opacity=".9"/></linearGradient>
+ <pattern id="pores" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="4" y="2" width="4" height="10" rx="2" fill="#ffe39b"/></pattern>
+ <clipPath id="leftClip"><rect x="90" y="110" width="300" height="350" rx="5"/></clipPath>
+ <clipPath id="rightClip"><rect x="430" y="110" width="300" height="350" rx="5"/></clipPath>
+ <marker id="arrowLeft" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#fff1b8"/></marker>
+</defs>
+<text x="240" y="42" text-anchor="middle" fill="#f1fbff" font-size="22" font-weight="bold">A · SOLUZIONE CON SALE</text>
+<text x="580" y="42" text-anchor="middle" fill="#f1fbff" font-size="22" font-weight="bold">B · SOLUZIONE DILUITA</text>
+<text x="240" y="67" text-anchor="middle" fill="#ffdb83" font-size="15" id="stateA">inizialmente isotonica</text>
+<text x="580" y="67" text-anchor="middle" fill="#9fe7f3" font-size="15" id="stateB">inizialmente isotonica</text>
+<!-- beaker -->
+<path d="M80 100V465Q80 485 100 485H720Q740 485 740 465V100" fill="url(#glass)" stroke="#bfe7f4" stroke-width="4"/>
+<!-- liquids -->
+<rect id="waterLeft" x="90" y="265" width="300" height="195" fill="url(#water)" clip-path="url(#leftClip)"/>
+<rect id="waterRight" x="430" y="265" width="300" height="195" fill="url(#water)" clip-path="url(#rightClip)"/>
+<path id="surfaceLeft" d="M90 265H390" stroke="#a9f3ff" stroke-width="3"/>
+<path id="surfaceRight" d="M430 265H730" stroke="#a9f3ff" stroke-width="3"/>
+<!-- membrane with pores -->
+<rect x="395" y="100" width="30" height="385" rx="4" fill="#b87925" stroke="#ffdc8c" stroke-width="2"/>
+<rect x="403" y="105" width="14" height="375" fill="url(#pores)"/>
+<text x="410" y="520" text-anchor="middle" fill="#ffdc8c" font-size="15">MEMBRANA: passano H₂O, non il sale</text>
+<!-- levels -->
+<g fill="#eaf8ff" font-size="14"><text x="28" y="155">livello</text><text x="28" y="174">A</text><text x="748" y="155">livello</text><text x="748" y="174">B</text></g>
+<path id="levelGuideA" d="M55 265H90" stroke="#ffd36d" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="levelGuideB" d="M730 265H765" stroke="#ffd36d" stroke-width="2" stroke-dasharray="5 4"/>
+<!-- salt falling and dissolved -->
+<g id="fallingSalt" fill="#ffe080"></g><g id="dissolvedSalt" fill="#ffe080"></g>
+<!-- H2O molecules -->
+<g id="moleculesA"></g><g id="moleculesB"></g><g id="transit"></g>
+<!-- direction arrow -->
+<path id="netArrow" d="M475 185H345" stroke="#fff1b8" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowLeft)" opacity=".08"/>
+<text id="arrowLabel" x="410" y="155" text-anchor="middle" fill="#fff1b8" font-size="16" font-weight="bold">nessun flusso netto</text>
+<text x="240" y="450" text-anchor="middle" fill="#eaf8ff" font-size="16" id="captionA">H₂O</text>
+<text x="580" y="450" text-anchor="middle" fill="#eaf8ff" font-size="16" id="captionB">H₂O</text>
+</svg>
+</div>
+<div class="legend"><span><i class="dot" style="background:#f45b55"></i>ossigeno</span><span><i class="dot" style="background:#f3f8ff"></i>idrogeno</span><span><i class="dot" style="background:#ffe080"></i>sale disciolto</span><span><i class="dot" style="background:#b87925"></i>membrana</span></div>
+<div class="controls">
+<button id="addSalt">＋ Aggiungi sale in A</button>
+<button id="start" class="alt">▶ Avvia osmosi</button>
+<button id="pause" class="alt" disabled>Ⅱ Pausa</button>
+<button id="reset" class="alt">↻ Ricomincia</button>
+<button id="diaryBtn" class="alt">Mostra diario</button>
+</div>
+<div class="status" id="status" aria-live="polite">Le due soluzioni sono inizialmente uguali. Le molecole H₂O si muovono in entrambe le direzioni, senza flusso netto.</div>
+<p class="small">Le molecole sono rappresentate come modelli H₂O: un atomo di ossigeno rosso e due atomi di idrogeno chiari. Le particelle di sale restano nel compartimento A.</p>
+</section>
+<aside class="panel">
+<h2>Osserva i cambiamenti</h2>
+<div class="metric"><span>Sale aggiunto in A</span><b id="saltCount">0 dosi</b></div>
+<div class="metric"><span>Soluzione A</span><b id="tonA">isotonica</b></div>
+<div class="metric"><span>Soluzione B</span><b id="tonB">isotonica</b></div>
+<div class="metric"><span>Flusso netto di H₂O</span><b id="direction">nessuno</b></div>
+<div class="metric"><span>Livello dell’acqua</span><b id="levels">uguale</b></div>
+<div class="metric"><span>Stato</span><b id="phase">iniziale</b></div>
+<div class="status" id="explain"><b>Previsione:</b> che cosa succederà all’acqua quando A conterrà più sale?</div>
+<p class="small">Quando l’acqua entra in A, il livello di A aumenta e la soluzione si diluisce. Il modello si ferma quando il flusso netto si bilancia.</p>
+</aside>
+</div>
+<section class="panel diary" id="diary">
+<h2>Diario di laboratorio</h2>
+<div class="card" style="margin-bottom:12px">
+<h3>Animazione dell’osmosi</h3>
+<img src="osmosi_animata.gif" alt="Molecole H₂O che attraversano la membrana semipermeabile dalla soluzione ipotonica verso quella ipertonica" style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid #315773">
+<p class="small">Osserva il movimento delle molecole H₂O attraverso la membrana: dalla soluzione ipotonica verso quella ipertonica.</p>
+</div>
+<div class="cols">
+<div class="card"><h3>L’osmosi nelle radici delle piante</h3>
+
+<p>Le cellule dei peli radicali contengono soluti disciolti. Se la soluzione del terreno è più diluita rispetto al contenuto delle cellule, l’acqua entra nei peli radicali per osmosi. Poi passa da una cellula all’altra e raggiunge i vasi conduttori, contribuendo al trasporto della linfa grezza.</p><p>Un terreno troppo salino può diventare ipertonico rispetto alle cellule radicali: l’acqua viene assorbita con difficoltà e può uscire dalle cellule, causando appassimento.</p></div>
+<div class="card"><h3>Parole chiave</h3><ul><li><b>Ipotonica:</b> soluzione meno concentrata in soluti.</li><li><b>Ipertonica:</b> soluzione più concentrata in soluti.</li><li><b>Membrana semipermeabile:</b> lascia passare l’acqua, non il sale nel modello.</li><li><b>Equilibrio osmotico:</b> il flusso netto dell’acqua si annulla.</li></ul></div>
+<div class="card"><h3>Verifica</h3><p>Perché il livello di A aumenta?</p><p><b>Risposta:</b> perché le molecole H₂O attraversano la membrana da B verso A. L’acqua entra in A e ne aumenta il volume.</p></div>
+</div></section>
+</main><footer>Laboratorio virtuale di scienze · Osmosi</footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+let salt=0,running=false,raf=0,tick=0,levelA=265,levelB=265,progress=0;
+const maxSalt=3, moleculesA=[],moleculesB=[],transit=[];
+function svgEl(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function waterMolecule(x,y,scale=1){
+ const g=svgEl('g',{transform:`translate(${x} ${y}) scale(${scale})`});
+ g.append(svgEl('line',{x1:-4,y1:-2,x2:-10,y2:-9,stroke:'#eef8ff','stroke-width':3,'stroke-linecap':'round'}));
+ g.append(svgEl('line',{x1:4,y1:-2,x2:10,y2:-9,stroke:'#eef8ff','stroke-width':3,'stroke-linecap':'round'}));
+ g.append(svgEl('circle',{cx:0,cy:0,r:7,fill:'#f04f4b',stroke:'#ffd1cb','stroke-width':1}));
+ g.append(svgEl('circle',{cx:-11,cy:-10,r:4.5,fill:'#f7fbff',stroke:'#9db6c8','stroke-width':1}));
+ g.append(svgEl('circle',{cx:11,cy:-10,r:4.5,fill:'#f7fbff',stroke:'#9db6c8','stroke-width':1}));
+ const label=svgEl('text',{x:0,y:18,'font-size':9,'text-anchor':'middle',fill:'#eafaff'});label.textContent='H₂O';g.append(label);
+ return g;
+}
+function populate(){
+ $('moleculesA').innerHTML='';$('moleculesB').innerHTML='';
+ for(let i=0;i<18;i++){
+  const x=112+(i*53)%250,y=300+(i*37)%140;
+  const g=waterMolecule(x,y,.8);$('moleculesA').append(g);moleculesA.push({g,x,y,phase:i*.7});
+ }
+ for(let i=0;i<18;i++){
+  const x=450+(i*47)%250,y=300+(i*31)%140;
+  const g=waterMolecule(x,y,.8);$('moleculesB').append(g);moleculesB.push({g,x,y,phase:i*.83});
+ }
+}
+function pourSalt(){
+ let s='';
+ for(let i=0;i<15;i++){const x=214+(i*13)%50,y=90+(i*17)%40;s+=`<circle cx="${x}" cy="${y}" r="4.5"/>`;}
+ $('fallingSalt').innerHTML=s;$('fallingSalt').style.opacity=1;
+ let n=0;const fall=()=>{n++;$('fallingSalt').setAttribute('transform',`translate(0 ${n*12})`);if(n<14)setTimeout(fall,22);else{$('fallingSalt').style.opacity=0;drawSalt();}};
+ fall();
+}
+function drawSalt(){
+ let s='';for(let i=0;i<salt*10;i++){let x=115+(i*31)%250,y=levelA+20+(i*23)%Math.max(30,420-levelA);s+=`<circle cx="${x}" cy="${y}" r="4.5"/>`;}
+ $('dissolvedSalt').innerHTML=s;
+}
+function updateLevels(){
+ const targetA=265-salt*27+progress*2;
+ const targetB=265+salt*16-progress*2;
+ levelA+=(targetA-levelA)*.035;levelB+=(targetB-levelB)*.035;
+ $('waterLeft').setAttribute('y',levelA);$('waterLeft').setAttribute('height',460-levelA);
+ $('waterRight').setAttribute('y',levelB);$('waterRight').setAttribute('height',460-levelB);
+ $('surfaceLeft').setAttribute('d',`M90 ${levelA}H390`);$('surfaceRight').setAttribute('d',`M430 ${levelB}H730`);
+ $('levelGuideA').setAttribute('d',`M55 ${levelA}H90`);$('levelGuideB').setAttribute('d',`M730 ${levelB}H765`);
+}
+function animate(){
+ tick++;
+ // Gentle Brownian motion in both compartments; molecule groups remain inside the liquid volume.
+ for(const m of moleculesA){const x=m.x+Math.sin(tick*.045+m.phase)*3;const y=Math.min(440,Math.max(levelA+22,m.y+Math.cos(tick*.052+m.phase)*3));m.g.setAttribute('transform',`translate(${x} ${y}) scale(.8)`);}
+ for(const m of moleculesB){const x=m.x+Math.sin(tick*.05+m.phase)*3;const y=Math.min(440,Math.max(levelB+22,m.y+Math.cos(tick*.047+m.phase)*3));m.g.setAttribute('transform',`translate(${x} ${y}) scale(.8)`);}
+ if(running && salt>0){
+  progress=Math.min(1,progress+.0022);
+  // Several explicit H2O molecules travel from the B liquid, through membrane pores, into A.
+  let s='';
+  const active=Math.max(0,Math.ceil((1-progress)*8));
+  // La fascia liquida comune è sotto il livello più basso dei due compartimenti.
+  // Le molecole in transito restano sempre sotto la superficie dell'acqua e sopra il fondo.
+  const liquidTop=Math.max(levelA,levelB)+24;
+  const liquidBottom=442;
+  for(let i=0;i<active;i++){
+   const p=(progress*1.6+i*.13)%1;
+   const x=470-p*130; // B (destra) -> pori della membrana -> A (sinistra)
+   const usable=Math.max(20, liquidBottom-liquidTop-18);
+   const spacing=Math.min(31, usable/Math.max(1,active));
+   const y=Math.min(liquidBottom-10, liquidTop+spacing*(i+0.5)+Math.sin(tick*.12+i)*2);
+   const g=waterMolecule(x,y,.92);
+   s+=g.outerHTML;
+  }
+  $('transit').innerHTML=s;
+  updateLevels();
+  if(progress>=1){running=false;complete();$('transit').innerHTML='';$('pause').disabled=true;$('start').disabled=true;$('phase').textContent='equilibrio osmotico';$('direction').textContent='nessun flusso netto';$('levels').textContent='A aumentato · B diminuito';$('arrowLabel').textContent='equilibrio osmotico';$('netArrow').setAttribute('opacity','.08');$('status').textContent='Equilibrio osmotico raggiunto nel modello: il flusso netto di H₂O si è arrestato. Le molecole continuano a muoversi, ma non c’è più trasferimento netto.';$('explain').textContent='Il flusso netto si è bilanciato. L’acqua entrata in A ne ha aumentato il volume e diluito la soluzione.';}
+ }
+ raf=requestAnimationFrame(animate);
+}
+function refresh(){
+ $('saltCount').textContent=salt+' '+(salt===1?'dose':'dosi');
+ $('tonA').textContent=salt?'ipertonica':'isotonica';
+ $('tonB').textContent=salt?'ipotonica':'isotonica';
+ $('stateA').textContent=salt?'più concentrata · ipertonica':'inizialmente isotonica';
+ $('stateB').textContent=salt?'meno concentrata · ipotonica':'inizialmente isotonica';
+ $('direction').textContent=salt?(running?'B → A':'pronto al passaggio'):'nessuno';
+ $('levels').textContent=salt?'A sale · B scende':'uguale';
+ $('phase').textContent=salt?(running?'osmosi in corso':'sale aggiunto'):'iniziale';
+ $('arrowLabel').textContent=salt?'H₂O: B (ipotonica) → A (ipertonica)':'nessun flusso netto';
+ $('netArrow').setAttribute('opacity',salt?'.95':'.08');
+ $('captionA').textContent=salt?'entra H₂O · A si diluisce':'H₂O';
+ $('captionB').textContent=salt?'esce H₂O · B diminuisce':'H₂O';
+ if(!salt){$('status').textContent='Le due soluzioni sono inizialmente uguali. Le molecole H₂O si muovono in entrambe le direzioni, senza flusso netto.';$('explain').textContent='Previsione: che cosa succederà all’acqua quando A conterrà più sale?';}
+ else if(!running && progress===0){$('status').textContent='Il sale è stato aggiunto in A. A è ipertonica e B è ipotonica. Premi “Avvia osmosi” per osservare le molecole H₂O attraversare la membrana da B verso A.';$('explain').textContent='A è più concentrata in soluti: l’acqua si sposterà da B verso A.';}
+ $('addSalt').disabled=salt>=maxSalt;
+}
+$('addSalt').addEventListener('click',()=>{if(salt>=maxSalt||running)return;salt++;progress=0;pourSalt();drawSalt();refresh();$('start').disabled=false;});
+$('start').addEventListener('click',()=>{if(!salt){$('status').textContent='Prima aggiungi il sale nella soluzione A.';return;}if(progress>=1)return;running=true;$('pause').disabled=false;$('start').disabled=true;$('status').textContent='Osmosi in corso: osserva le molecole H₂O che passano dai pori della membrana da B verso A.';$('direction').textContent='B → A';});
+$('pause').addEventListener('click',()=>{running=false;$('pause').disabled=true;$('start').disabled=false;$('status').textContent='Simulazione in pausa. Premi “Avvia osmosi” per continuare.';});
+$('reset').addEventListener('click',()=>{salt=0;running=false;progress=0;levelA=265;levelB=265;$('transit').innerHTML='';$('dissolvedSalt').innerHTML='';$('fallingSalt').innerHTML='';$('fallingSalt').style.transform='';$('start').disabled=false;$('pause').disabled=true;updateLevels();refresh();});
+$('diaryBtn').addEventListener('click',()=>{const d=$('diary');d.classList.toggle('show');$('diaryBtn').textContent=d.classList.contains('show')?'Nascondi diario':'Mostra diario';if(d.classList.contains('show'))d.scrollIntoView({behavior:'smooth'});});
+populate();updateLevels();refresh();animate();
+function findAPI(w){let i=0;while(w&&i++<500){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;}return null;}
+let api=null;try{api=findAPI(window)||(window.opener&&findAPI(window.opener));if(api){api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','incomplete');api.LMSCommit('');}}catch(e){}
+function complete(){try{if(api){api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSCommit('');}}catch(e){}}
+const oldRefresh=refresh;
+$('start').addEventListener('click',()=>{if(progress>=1)complete();});
+window.addEventListener('beforeunload',()=>{try{if(api)api.LMSFinish('');}catch(e){}});
+})();
+</script></body></html>
