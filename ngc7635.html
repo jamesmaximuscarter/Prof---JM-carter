@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLARIS Observatory — Bubble Nebula NGC 7635</title>
+<style>
+:root{--gold:#d99a37;--gold2:#f0bd62;--navy:#071426;--muted:#a9b8c9}
+*{box-sizing:border-box} body{margin:0;color:#f5f1e9;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 0%,#183653 0%,#0a1b30 48%,#040b15 100%);min-height:100vh}
+header{height:112px;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(18px,4vw,54px);border-bottom:1px solid #d99a3745;background:#050d19b8;gap:20px}
+.brand{display:flex;align-items:center;gap:17px} .symbol{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;position:relative;flex:none}
+.symbol:after{content:"";position:absolute;width:72px;height:2px;background:var(--gold);left:-10px;top:26px;transform:rotate(-38deg)}
+.word{font-size:clamp(23px,3vw,34px);letter-spacing:.28em;color:var(--gold2);font-weight:300} .sub{font-size:11px;letter-spacing:.48em;color:#e8c58e;margin-top:3px}
+.observatory{width:clamp(130px,21vw,260px);height:78px;object-fit:cover;object-position:center;border:1px solid #bd842f88;border-radius:4px;opacity:.92}
+main{width:min(1220px,94vw);margin:28px auto 36px}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--gold2);margin-bottom:8px}
+h1{font:normal clamp(27px,3.5vw,40px)/1.15 Georgia,serif;color:#f4dfbd;margin:0}
+.lead{color:#cbd5e1;font-size:14px;line-height:1.75;max-width:1000px;margin:12px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
+.stat{background:linear-gradient(145deg,#102945,#09182a);border:1px solid #d99a374d;border-radius:9px;padding:13px 15px}
+.stat b{display:block;color:var(--gold2);font:normal 23px Georgia,serif;margin-bottom:5px}
+.stat span{font-size:10px;color:#b9c5d3;letter-spacing:.1em;text-transform:uppercase}
+.section-title{font:normal 23px Georgia,serif;color:#f4dfbd;margin:28px 0 10px}
+.study{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:24px}
+.study-card{background:#0b1c30;border:1px solid #d99a3744;border-radius:11px;padding:18px;color:#d0d8e2;font-size:13px;line-height:1.7}
+.study-card h3{color:var(--gold2);font-size:14px;letter-spacing:.12em;margin:0 0 8px}
+.study-card p{margin:0 0 10px} .study-card p:last-child{margin-bottom:0}
+.viewer-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:25px 0 14px}
+.viewer-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.legend{font-size:11px;color:#d4bd96;border:1px solid #bd842f66;padding:9px 13px;border-radius:30px}
+.viewer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.85fr);gap:17px;align-items:stretch}
+.nebula-panel{position:relative;background:#03050a;border:1px solid #b77c2c88;border-radius:13px;overflow:hidden;min-height:640px;display:flex;align-items:center;justify-content:center;padding:12px}
+.image-stage{position:relative;width:min(100%,500px)} .image-stage>img{width:100%;height:auto;display:block}
+.hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:26px;height:26px;border:1px solid #f6d28a;border-radius:50%;background:#d99a3730;box-shadow:0 0 0 5px #d99a371c,0 0 20px #f0bd62aa;cursor:pointer;transition:.2s;padding:0}
+.hotspot:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#f6c56a}
+.hotspot:hover,.hotspot.active{transform:translate(-50%,-50%) scale(1.3);background:#f0bd6270}
+.tip{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#081629eF;border:1px solid #d99a3766;color:#f4dfbd;border-radius:30px;padding:8px 14px;font-size:11px;white-space:nowrap;pointer-events:none}
+.info{background:linear-gradient(155deg,#112b47,#081629 70%);border:1px solid #d99a3766;border-radius:13px;padding:20px;display:flex;flex-direction:column;min-height:640px}
+.info-label{color:var(--gold2);font-size:10px;letter-spacing:.25em;margin-bottom:10px}
+.zoom-frame{height:260px;background:#02040a;border:1px solid #d99a3766;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:17px}
+.zoom-frame img{width:100%;height:100%;object-fit:cover}
+.placeholder{color:#a9b8c9;font:italic 16px/1.6 Georgia,serif;text-align:center;padding:20px}
+.info h2{font:normal 23px/1.2 Georgia,serif;color:#f4dfbd;margin:0 0 11px}
+.info p{font-size:13px;line-height:1.72;color:#d0d8e2;margin:0}
+.tag{margin-top:auto;padding-top:18px;color:var(--gold2);font-size:10px;letter-spacing:.2em}
+.note{background:#09182a;border:1px solid #d99a3744;border-radius:10px;padding:16px 19px;color:#cbd5e1;font-size:12px;line-height:1.65;margin-top:18px}
+.note strong{color:var(--gold2)}
+footer{display:flex;justify-content:space-between;gap:12px;color:#8395a9;font-size:10px;letter-spacing:.13em;margin-top:18px;flex-wrap:wrap}
+@media(max-width:850px){header{height:90px}.observatory{width:110px;height:60px}.stats{grid-template-columns:repeat(2,1fr)}.study,.viewer{grid-template-columns:1fr}.nebula-panel{min-height:520px}.info{min-height:0}}
+@media(max-width:480px){.nebula-panel{min-height:440px}.image-stage{width:min(100%,360px)}.tip{font-size:9px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="symbol"></div><div><div class="word">SOLARIS</div><div class="sub">OBSERVATORY</div></div></div>
+<img class="observatory" src="assets/solaris-observatory.jpg" alt="Solaris Observatory"></header>
+<main>
+<div class="kicker">DOSSIER DI OSSERVAZIONE · DEEP SKY</div>
+<h1>Bubble Nebula · NGC 7635</h1>
+<p class="lead"><strong>Un'enorme bolla cosmica scolpita da una stella.</strong> Questa fotografia, realizzata da <strong>Solaris Observatory</strong>, diventa il punto di partenza per esplorare una regione di gas e polveri nella costellazione di Cassiopea. La forma quasi sferica della nebulosa è il risultato dell'interazione tra una stella molto calda, il vento stellare che essa emette e il materiale interstellare che la circonda. Osservando l'immagine si distinguono la stella responsabile, il guscio luminoso, la cavità interna e le nubi circostanti.</p>
+<div class="stats">
+ <div class="stat"><b>7.100 a.l.</b><span>Distanza indicativa dalla Terra</span></div>
+ <div class="stat"><b>~7 a.l.</b><span>Diametro della bolla</span></div>
+ <div class="stat"><b>Cassiopea</b><span>Costellazione</span></div>
+ <div class="stat"><b>1787</b><span>Scoperta da William Herschel</span></div>
+</div>
+<h2 class="section-title">Conosciamo la nebulosa</h2>
+<div class="study">
+ <section class="study-card">
+  <h3>IL NOME E LA SUA IDENTITÀ</h3>
+  <p>Il nome <em>Bubble Nebula</em> significa letteralmente <strong>“Nebulosa Bolla”</strong>: deriva dall'aspetto di guscio quasi circolare che ricorda una bolla sospesa nello spazio. Il suo identificativo di catalogo è <strong>NGC 7635</strong>. È una nebulosa a emissione, cioè una nube di gas che brilla perché il suo materiale viene eccitato e ionizzato dalla radiazione di stelle calde.</p>
+  <p>Fu individuata dall'astronomo <strong>William Herschel nel 1787</strong>. Si trova nella costellazione di Cassiopea, in direzione del piano della Via Lattea, ed è inserita in una regione interstellare più ampia, indicata anche come S162.</p>
+ </section>
+ <section class="study-card">
+  <h3>DISTANZA E DIMENSIONI</h3>
+  <p>Le misure riportate nelle schede NASA collocano NGC 7635 a circa <strong>7.100 anni luce</strong> dalla Terra, equivalenti a circa 2.100 parsec. Il diametro della bolla è stimato intorno a <strong>7 anni luce</strong>; in alcune pubblicazioni si trovano valori differenti, perché il bordo della struttura è irregolare e la sua estensione dipende da come viene definita e misurata.</p>
+  <p>Un anno luce è la distanza percorsa dalla luce in un anno: circa 9.460 miliardi di chilometri. La luce che osserviamo oggi è quindi partita dalla nebulosa circa 7.100 anni fa.</p>
+ </section>
+ <section class="study-card">
+  <h3>CHI GENERA LA BOLLA?</h3>
+  <p>La principale responsabile è la stella <strong>BD+60°2522</strong>, una stella molto calda e massiccia di classe spettrale O. Le stime divulgative NASA le attribuiscono una massa di circa 40–45 volte quella del Sole. Emette radiazione ultravioletta intensa e un flusso continuo di particelle chiamato <strong>vento stellare</strong>.</p>
+  <p>Il vento può raggiungere velocità dell'ordine di migliaia di chilometri al secondo. Spingendo il gas circostante, lo raccoglie e lo comprime in un guscio: è così che prende forma la bolla.</p>
+ </section>
+ <section class="study-card">
+  <h3>PERCHÉ È TONDA, MA NON PERFETTA?</h3>
+  <p>La bolla si espande in un mezzo interstellare non uniforme. Dove incontra gas più denso avanza con maggiore difficoltà; dove il gas è meno denso può espandersi più facilmente. Per questo il guscio presenta ondulazioni e la stella non coincide esattamente con il centro geometrico della bolla.</p>
+  <p>La forma è quindi il risultato di una competizione tra la spinta del vento stellare, la pressione del gas caldo e la resistenza esercitata dalle nubi circostanti.</p>
+ </section>
+</div>
+<div class="viewer-head"><div><div class="kicker">ESPLORAZIONE INTERATTIVA DELLA FOTOGRAFIA</div><h2 class="section-title" style="margin:0">Entra nella Bubble Nebula</h2><p>Seleziona i punti ocra sulla fotografia Solaris per ingrandire le strutture e approfondirne la fisica.</p></div><div class="legend">● PUNTI ATTIVI · CLICCA PER ZOOM</div></div>
+<div class="viewer">
+<section class="nebula-panel"><div class="image-stage" id="imageStage"><img src="assets/bubble-nebula.jpg" alt="Fotografia della Bubble Nebula realizzata da Solaris Observatory"></div><div class="tip">Seleziona una regione della fotografia</div></section>
+<aside class="info" aria-live="polite"><div class="info-label">DETTAGLIO OSSERVATIVO · SOLARIS</div>
+<div class="zoom-frame"><div class="placeholder" id="placeholder">Il dettaglio ingrandito apparirà qui.<br>Fai clic su uno dei punti ocra.</div><img id="zoom" alt="Dettaglio ingrandito della Bubble Nebula" hidden></div>
+<h2 id="title">La bolla cosmica</h2>
+<p id="description">La struttura che osserviamo non è una bolla vuota né una sfera solida. È un guscio di gas ionizzato e compresso, modellato dall'energia della stella BD+60°2522. Scegli un punto sulla fotografia per entrare nei dettagli.</p>
+<div class="tag">SOLARIS · DEEP SKY EXPLORATION</div></aside>
+</div>
+<div class="note"><strong>Nota di lettura dell'immagine:</strong> la fotografia fornita da Solaris Observatory è il documento osservativo di partenza. I colori che vediamo possono dipendere dalla banda, dai filtri, dal sensore e dall'elaborazione: non corrispondono necessariamente ai colori che vedrebbe l'occhio umano. I punti di zoom sono dettagli selezionati della fotografia, mentre le spiegazioni scientifiche descrivono il modello fisico noto di NGC 7635.</div>
+<footer><span>OSSERVA · INGRANDISCI · INTERPRETA</span><span>NGC 7635 · CASSIOPEIA · SOLARIS OBSERVATORY</span></footer>
+</main>
+<script>
+const regions=[{"id": "stella-centrale", "name": "La stella BD+60°2522", "cx": 605, "cy": 790, "title": "BD+60°2522: il motore della Bubble Nebula", "desc": "La nebulosa è alimentata da BD+60°2522, una stella molto calda di tipo O, massiccia e luminosa. Le stime divulgative NASA indicano una massa dell’ordine di 40–45 masse solari. La radiazione ultravioletta ionizza il gas circostante; inoltre la stella perde continuamente materia attraverso un potente vento stellare. La stella appare spostata rispetto al centro geometrico della bolla: ciò dipende anche dalla diversa densità del materiale interstellare incontrato in direzioni differenti.", "x": 38.56, "y": 38.574}, {"id": "guscio-bolla", "name": "Il guscio della bolla", "cx": 555, "cy": 760, "title": "Il guscio: materia spinta e compressa", "desc": "La forma a bolla non è una superficie solida. È un guscio di gas, relativamente più denso, spinto dal vento stellare contro il materiale della nube circostante. Il fronte in espansione comprime il gas davanti a sé e può generare onde d'urto. Il bordo appare brillante perché il gas è riscaldato e ionizzato dalla stella. La parete non è perfettamente regolare: incontra regioni con densità differenti e assume un profilo ondulato.", "x": 35.373, "y": 37.109}, {"id": "cavita-interna", "name": "La cavità interna", "cx": 640, "cy": 835, "title": "Dentro la bolla: gas rarefatto e caldo", "desc": "All'interno del guscio si trova una cavità scavata dal vento della stella. Il flusso di particelle, molto veloce, spazza via parte del gas più tenue e crea una regione interna più rarefatta. Il vento può essere frenato in una zona di interazione con il guscio, convertendo energia cinetica in calore. La cavità non è un vuoto assoluto: contiene plasma e materiale diffuso.", "x": 40.79, "y": 40.771}, {"id": "nebulosa-rossa", "name": "La nube interstellare", "cx": 300, "cy": 640, "title": "La nube che circonda la bolla", "desc": "La Bubble Nebula si trova immersa in un ambiente ricco di gas e polveri, parte di una regione molto più estesa. La stella non crea materia dal nulla: illumina, ionizza e modella il materiale già presente nello spazio. Le zone più dense resistono maggiormente all'espansione, mentre quelle meno dense vengono attraversate più facilmente dal vento. Questa differenza contribuisce alla forma asimmetrica osservata.", "x": 19.12, "y": 31.25}, {"id": "stelle-campo", "name": "Le stelle sullo sfondo", "cx": 1030, "cy": 430, "title": "Il campo stellare e i raggi di diffrazione", "desc": "I punti luminosi sullo sfondo appartengono al campo stellare inquadrato: non tutti sono necessariamente associati fisicamente alla nebulosa. I raggi a croce delle stelle più brillanti sono spesso artefatti ottici prodotti da supporti, specchi o diaframmi del telescopio e dalla risposta del sistema di ripresa. Non sono getti o raggi emessi dalle stelle.", "x": 65.647, "y": 20.996}, {"id": "bordo-ionizzato", "name": "Il bordo illuminato", "cx": 720, "cy": 900, "title": "Il gas ionizzato: perché la nebulosa brilla", "desc": "La radiazione ultravioletta della stella strappa elettroni agli atomi, soprattutto all'idrogeno: il gas diventa ionizzato. Quando gli elettroni si ricombinano con i protoni, o quando gli atomi vengono eccitati e poi decadono, il gas emette luce a determinate lunghezze d'onda. È questo processo che rende visibile la nebulosa a emissione. I colori della fotografia dipendono anche dai filtri, dal sensore e dall'elaborazione usata da Solaris Observatory.", "x": 45.889, "y": 43.945}];
+const stage=document.getElementById('imageStage');
+regions.forEach((r,i)=>{
+ const b=document.createElement('button');b.className='hotspot';
+ b.style.setProperty('--x',r.x+'%');b.style.setProperty('--y',r.y+'%');
+ b.title=r.name;b.setAttribute('aria-label','Ingrandisci: '+r.name);
+ b.addEventListener('click',()=>selectRegion(i,b));stage.appendChild(b);
+});
+function selectRegion(i,button){
+ const r=regions[i];document.querySelectorAll('.hotspot').forEach(x=>x.classList.remove('active'));button.classList.add('active');
+ const z=document.getElementById('zoom');z.src='assets/'+r.id+'.jpg';z.hidden=false;
+ document.getElementById('placeholder').hidden=true;
+ document.getElementById('title').textContent=r.title;
+ document.getElementById('description').textContent=r.desc;
+}
+let API=null,initialized=false;
+function findAPI(win){let n=0;while(win&&n<500){if(win.API)return win.API;if(win.parent===win)break;win=win.parent;n++;}return null;}
+function initSCORM(){try{API=findAPI(window);if(!API&&window.opener)API=findAPI(window.opener);if(API){initialized=API.LMSInitialize('')==='true';if(initialized){API.LMSSetValue('cmi.core.lesson_status','incomplete');API.LMSCommit('');}}}catch(e){}}
+function finishSCORM(){if(initialized&&API){try{API.LMSSetValue('cmi.core.lesson_status','completed');API.LMSCommit('');API.LMSFinish('');}catch(e){}}}
+window.addEventListener('beforeunload',finishSCORM);initSCORM();
+</script></body></html>

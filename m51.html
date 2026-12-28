@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLARIS Observatory — M51 Galassia Vortice</title>
+<style>
+:root{--gold:#d99a37;--gold2:#f0bd62;--navy:#071426;--muted:#a9b8c9}
+*{box-sizing:border-box} body{margin:0;color:#f5f1e9;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 0%,#183653 0%,#0a1b30 48%,#040b15 100%);min-height:100vh}
+header{height:112px;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(18px,4vw,54px);border-bottom:1px solid #d99a3745;background:#050d19b8;gap:20px}
+.brand{display:flex;align-items:center;gap:17px} .symbol{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;position:relative;flex:none}
+.symbol:after{content:"";position:absolute;width:72px;height:2px;background:var(--gold);left:-10px;top:26px;transform:rotate(-38deg)}
+.word{font-size:clamp(23px,3vw,34px);letter-spacing:.28em;color:var(--gold2);font-weight:300} .sub{font-size:11px;letter-spacing:.48em;color:#e8c58e;margin-top:3px}
+.observatory{width:clamp(130px,21vw,260px);height:78px;object-fit:cover;object-position:center;border:1px solid #bd842f88;border-radius:4px;opacity:.92}
+main{width:min(1220px,94vw);margin:28px auto 36px}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--gold2);margin-bottom:8px}
+h1{font:normal clamp(27px,3.5vw,40px)/1.15 Georgia,serif;color:#f4dfbd;margin:0}
+.lead{color:#cbd5e1;font-size:14px;line-height:1.75;max-width:1000px;margin:12px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
+.stat{background:linear-gradient(145deg,#102945,#09182a);border:1px solid #d99a374d;border-radius:9px;padding:13px 15px}
+.stat b{display:block;color:var(--gold2);font:normal 23px Georgia,serif;margin-bottom:5px}
+.stat span{font-size:10px;color:#b9c5d3;letter-spacing:.1em;text-transform:uppercase}
+.section-title{font:normal 23px Georgia,serif;color:#f4dfbd;margin:28px 0 10px}
+.study{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:24px}
+.study-card{background:#0b1c30;border:1px solid #d99a3744;border-radius:11px;padding:18px;color:#d0d8e2;font-size:13px;line-height:1.7}
+.study-card h3{color:var(--gold2);font-size:14px;letter-spacing:.12em;margin:0 0 8px}
+.study-card p{margin:0 0 10px} .study-card p:last-child{margin-bottom:0}
+.viewer-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:25px 0 14px}
+.viewer-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.legend{font-size:11px;color:#d4bd96;border:1px solid #bd842f66;padding:9px 13px;border-radius:30px}
+.viewer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.85fr);gap:17px;align-items:stretch}
+.galaxy-panel{position:relative;background:#03050a;border:1px solid #b77c2c88;border-radius:13px;overflow:hidden;min-height:640px;display:flex;align-items:center;justify-content:center;padding:12px}
+.image-stage{position:relative;width:min(100%,570px)} .image-stage>img{width:100%;height:auto;display:block}
+.hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:26px;height:26px;border:1px solid #f6d28a;border-radius:50%;background:#d99a3730;box-shadow:0 0 0 5px #d99a371c,0 0 20px #f0bd62aa;cursor:pointer;transition:.2s;padding:0}
+.hotspot:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#f6c56a}
+.hotspot:hover,.hotspot.active{transform:translate(-50%,-50%) scale(1.3);background:#f0bd6270}
+.tip{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#081629ef;border:1px solid #d99a3766;color:#f4dfbd;border-radius:30px;padding:8px 14px;font-size:11px;white-space:nowrap;pointer-events:none}
+.info{background:linear-gradient(155deg,#112b47,#081629 70%);border:1px solid #d99a3766;border-radius:13px;padding:20px;display:flex;flex-direction:column;min-height:640px}
+.info-label{color:var(--gold2);font-size:10px;letter-spacing:.25em;margin-bottom:10px}
+.zoom-frame{height:260px;background:#02040a;border:1px solid #d99a3766;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:17px}
+.zoom-frame img{width:100%;height:100%;object-fit:cover}
+.placeholder{color:#a9b8c9;font:italic 16px/1.6 Georgia,serif;text-align:center;padding:20px}
+.info h2{font:normal 23px/1.2 Georgia,serif;color:#f4dfbd;margin:0 0 11px}
+.info p{font-size:13px;line-height:1.72;color:#d0d8e2;margin:0}
+.tag{margin-top:auto;padding-top:18px;color:var(--gold2);font-size:10px;letter-spacing:.2em}
+.note{background:#09182a;border:1px solid #d99a3744;border-radius:10px;padding:16px 19px;color:#cbd5e1;font-size:12px;line-height:1.65;margin-top:18px}
+.note strong{color:var(--gold2)}
+footer{display:flex;justify-content:space-between;gap:12px;color:#8395a9;font-size:10px;letter-spacing:.13em;margin-top:18px;flex-wrap:wrap}
+@media(max-width:850px){header{height:90px}.observatory{width:110px;height:60px}.stats{grid-template-columns:repeat(2,1fr)}.study,.viewer{grid-template-columns:1fr}.galaxy-panel{min-height:520px}.info{min-height:0}}
+@media(max-width:480px){.galaxy-panel{min-height:440px}.image-stage{width:min(100%,380px)}.tip{font-size:9px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="symbol"></div><div><div class="word">SOLARIS</div><div class="sub">OBSERVATORY</div></div></div>
+<img class="observatory" src="assets/solaris-observatory.jpg" alt="Solaris Observatory"></header>
+<main>
+<div class="kicker">DOSSIER DI OSSERVAZIONE · DEEP SKY</div>
+<h1>M51 · La Galassia Vortice</h1>
+<p class="lead"><strong>Due galassie legate da un incontro gravitazionale.</strong> Questa fotografia, acquisita da <strong>Solaris Observatory</strong>, mostra M51, una delle galassie a spirale più riconoscibili del cielo. I suoi bracci ben definiti avvolgono il nucleo e si estendono verso una galassia compagna, NGC 5195. L'interazione gravitazionale tra i due sistemi contribuisce a modellare i bracci e a stimolare la nascita di nuove stelle.</p>
+<div class="stats">
+ <div class="stat"><b>~31 milioni</b><span>Anni luce · distanza indicativa</span></div>
+ <div class="stat"><b>~87.000 a.l.</b><span>Diametro della galassia principale</span></div>
+ <div class="stat"><b>Cani da Caccia</b><span>Costellazione · Canes Venatici</span></div>
+ <div class="stat"><b>1773</b><span>Osservata da Charles Messier</span></div>
+</div>
+<h2 class="section-title">Conosciamo la Galassia Vortice</h2>
+<div class="study">
+ <section class="study-card">
+  <h3>IL NOME E LA SUA IDENTITÀ</h3>
+  <p>M51 è conosciuta come <strong>Galassia Vortice</strong> (Whirlpool Galaxy) per la forma dei suoi bracci a spirale, che ricordano un vortice. Il catalogo Messier la identifica come M51; il suo nome NGC è <strong>NGC 5194</strong>. La galassia compagna è NGC 5195. Insieme formano una coppia in interazione, spesso indicata come sistema M51.</p>
+  <p>Charles Messier osservò la galassia nel 1773. Fu una delle prime nebulose a spirale riconosciute come strutture distinte nel cielo; oggi sappiamo che è un sistema galattico esterno alla Via Lattea.</p>
+ </section>
+ <section class="study-card">
+  <h3>DISTANZA E DIMENSIONI</h3>
+  <p>M51 si trova a circa <strong>31 milioni di anni luce</strong> dalla Terra, nella costellazione dei Cani da Caccia. Le stime della distanza variano leggermente in base al metodo utilizzato. La galassia principale ha un'estensione dell'ordine di <strong>87.000 anni luce</strong>, quindi è più piccola della Via Lattea.</p>
+  <p>Un anno luce è la distanza percorsa dalla luce in un anno: circa 9.460 miliardi di chilometri. La luce raccolta nella fotografia è partita da M51 milioni di anni fa.</p>
+ </section>
+ <section class="study-card">
+  <h3>PERCHÉ HA BRACCI COSÌ EVIDENTI?</h3>
+  <p>I bracci a spirale sono regioni del disco in cui si addensano gas, polveri e stelle. Non sono strutture solide che ruotano come pale: sono schemi di maggiore densità che attraversano il disco galattico. Il passaggio delle nubi attraverso queste regioni può comprimerle e favorire la formazione di nuove stelle.</p>
+  <p>In M51 la gravità della compagna NGC 5195 ha contribuito a rafforzare e deformare la struttura a spirale, rendendola particolarmente evidente.</p>
+ </section>
+ <section class="study-card">
+  <h3>UNA COPPIA IN INTERAZIONE</h3>
+  <p>NGC 5195 è la galassia più compatta visibile in alto a destra della fotografia. La sua attrazione gravitazionale agisce sul disco di M51 e viceversa. Le forze di marea possono allungare le strutture, modificare le orbite e spostare grandi quantità di gas.</p>
+  <p>Le stelle sono così distanti tra loro che le collisioni stellari dirette sono estremamente improbabili. È soprattutto il gas diffuso a essere compresso e riorganizzato durante l'incontro.</p>
+ </section>
+</div>
+<div class="viewer-head"><div><div class="kicker">ESPLORAZIONE INTERATTIVA DELLA FOTOGRAFIA</div><h2 class="section-title" style="margin:0">Entra nella Galassia Vortice</h2><p>Seleziona i punti ocra sulla fotografia Solaris per ingrandire le strutture e approfondirne la fisica.</p></div><div class="legend">● PUNTI ATTIVI · CLICCA PER ZOOM</div></div>
+<div class="viewer">
+<section class="galaxy-panel"><div class="image-stage" id="imageStage"><img src="assets/m51-galassia-vortice.jpg" alt="Fotografia di M51 realizzata da Solaris Observatory"></div><div class="tip">Seleziona una regione della galassia</div></section>
+<aside class="info" aria-live="polite"><div class="info-label">DETTAGLIO OSSERVATIVO · SOLARIS</div>
+<div class="zoom-frame"><div class="placeholder" id="placeholder">Il dettaglio ingrandito apparirà qui.<br>Fai clic su uno dei punti ocra.</div><img id="zoom" alt="Dettaglio ingrandito di M51" hidden></div>
+<h2 id="title">La Galassia Vortice</h2>
+<p id="description">La fotografia mostra una grande galassia a spirale e la sua compagna NGC 5195. I bracci, le regioni di formazione stellare e le bande di polveri raccontano la storia di un sistema modellato dalla gravità. Scegli un punto sulla fotografia per esplorarne i dettagli.</p>
+<div class="tag">SOLARIS · DEEP SKY EXPLORATION</div></aside>
+</div>
+<div class="note"><strong>Nota di lettura dell'immagine:</strong> la fotografia fornita da Solaris Observatory è il documento osservativo di partenza. I colori e il contrasto possono dipendere dai filtri, dal sensore e dall'elaborazione; non corrispondono necessariamente a ciò che vedrebbe l'occhio umano osservando direttamente la galassia.</div>
+<footer><span>OSSERVA · INGRANDISCI · INTERPRETA</span><span>M51 · NGC 5194 / NGC 5195 · SOLARIS OBSERVATORY</span></footer>
+</main>
+<script>
+const regions=[{"id": "nucleo", "name": "Nucleo galattico", "cx": 705, "cy": 540, "title": "Il nucleo: la regione centrale", "desc": "Al centro di M51 si trova una regione molto luminosa e compatta, ricca di stelle concentrate. Nel nucleo della galassia è presente un buco nero supermassiccio, come in molte grandi galassie. Il gas che si avvicina alla regione centrale può essere riscaldato e contribuire all'emissione osservata. La luce giallo-bianca del bulbo centrale è dovuta soprattutto a una popolazione di stelle più vecchie rispetto a quelle blu dei bracci.", "x": 54.821, "y": 44.154}, {"id": "bracci-spirali", "name": "Bracci a spirale", "cx": 570, "cy": 430, "title": "I bracci a spirale", "desc": "I bracci di M51 sono strutture a spirale che avvolgono il disco galattico. Non sono braccia solide: sono regioni in cui gas, polveri e stelle si addensano. Quando le nubi di gas attraversano queste zone possono essere compresse e collassare, dando origine a nuove stelle. La disposizione dei bracci è particolarmente evidente grazie all'interazione gravitazionale con la galassia compagna NGC 5195.", "x": 44.323, "y": 35.159}, {"id": "stelle-giovani", "name": "Regioni di formazione stellare", "cx": 600, "cy": 650, "title": "Le regioni blu e rosate: stelle in formazione", "desc": "Lungo i bracci si notano zone blu e nodi rosati. Le tonalità blu sono associate a gruppi di stelle giovani, calde e massicce, che emettono molta luce. Le regioni rosate spesso corrispondono a nebulose di idrogeno ionizzato: la radiazione ultravioletta delle stelle neonate eccita il gas, che emette luce, in particolare nella riga H-alfa. Sono vere e proprie fucine di nuove stelle.", "x": 46.656, "y": 53.148}, {"id": "polveri", "name": "Bande scure di polveri", "cx": 800, "cy": 465, "title": "Le corsie scure: polveri interstellari", "desc": "Le strisce scure che attraversano i bracci sono nubi di polveri e gas che assorbono e diffondono la luce delle stelle retrostanti. Non sono vuoti nella galassia: sono regioni ricche di materiale interstellare. Le polveri, composte da minuscoli granelli solidi, schermano la luce visibile e possono essere importanti luoghi di accumulo di gas freddo da cui nasceranno nuove stelle.", "x": 62.208, "y": 38.021}, {"id": "compagna", "name": "Galassia compagna NGC 5195", "cx": 985, "cy": 380, "title": "NGC 5195: la galassia compagna", "desc": "La macchia luminosa più compatta in alto a destra è NGC 5195, una galassia più piccola che interagisce gravitazionalmente con M51. Le due galassie sono in incontro ravvicinato: la gravità reciproca deforma i loro dischi e contribuisce a modellare i bracci spettacolari della galassia principale. NGC 5195 è spesso descritta come galassia compagna o satellite in interazione.", "x": 76.594, "y": 31.071}, {"id": "ponte-maree", "name": "Regione di interazione", "cx": 870, "cy": 430, "title": "L'interazione gravitazionale", "desc": "Tra la galassia principale e la compagna si osservano strutture deformate e deboli ponti di materia. Le forze di marea gravitazionali agiscono in modo diverso sulle varie parti delle galassie, stirando gas e stelle e perturbando le orbite. L'incontro può comprimere il gas e stimolare la formazione stellare. Le galassie non si urtano come oggetti solidi: sono sistemi enormi, in cui le stelle sono molto distanti tra loro.", "x": 67.652, "y": 35.159}];
+const stage=document.getElementById('imageStage');
+regions.forEach((r,i)=>{
+ const b=document.createElement('button');b.className='hotspot';
+ b.style.setProperty('--x',r.x+'%');b.style.setProperty('--y',r.y+'%');
+ b.title=r.name;b.setAttribute('aria-label','Ingrandisci: '+r.name);
+ b.addEventListener('click',()=>selectRegion(i,b));stage.appendChild(b);
+});
+function selectRegion(i,button){
+ const r=regions[i];document.querySelectorAll('.hotspot').forEach(x=>x.classList.remove('active'));button.classList.add('active');
+ const z=document.getElementById('zoom');z.src='assets/'+r.id+'.jpg';z.hidden=false;
+ document.getElementById('placeholder').hidden=true;
+ document.getElementById('title').textContent=r.title;
+ document.getElementById('description').textContent=r.desc;
+}
+let API=null,initialized=false;
+function findAPI(win){let n=0;while(win&&n<500){if(win.API)return win.API;if(win.parent===win)break;win=win.parent;n++;}return null;}
+function initSCORM(){try{API=findAPI(window);if(!API&&window.opener)API=findAPI(window.opener);if(API){initialized=API.LMSInitialize('')==='true';if(initialized){API.LMSSetValue('cmi.core.lesson_status','incomplete');API.LMSCommit('');}}}catch(e){}}
+function finishSCORM(){if(initialized&&API){try{API.LMSSetValue('cmi.core.lesson_status','completed');API.LMSCommit('');API.LMSFinish('');}catch(e){}}}
+window.addEventListener('beforeunload',finishSCORM);initSCORM();
+</script></body></html>
