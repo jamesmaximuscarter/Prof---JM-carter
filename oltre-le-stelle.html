@@ -266,17 +266,17 @@ h1{
   display:block;
 }
 
-/* FUMETTO INGRANDITO */
+/* FUMETTO INGRANDITO A TUTTO SCHERMO */
 
 .comic-modal{
   display:none;
   position:fixed;
   inset:0;
-  z-index:9999;
-  background:rgba(0,0,0,.94);
+  z-index:99999;
+  background:rgba(0,0,0,.97);
   align-items:center;
   justify-content:center;
-  padding:25px;
+  padding:0;
   cursor:pointer;
 }
 
@@ -285,22 +285,23 @@ h1{
 }
 
 .comic-modal img{
-  max-width:95vw;
-  max-height:92vh;
-  width:auto;
-  height:auto;
+  width:100vw;
+  height:100vh;
+  max-width:100%;
+  max-height:100%;
   object-fit:contain;
-  border:1px solid var(--gold2);
-  box-shadow:0 10px 50px #000;
+  border:none;
+  box-shadow:none;
   cursor:default;
 }
 
 .comic-close{
   position:absolute;
-  top:18px;
+  top:15px;
   right:25px;
+  z-index:100000;
   color:var(--cream);
-  font:30px Arial,sans-serif;
+  font:36px Arial,sans-serif;
   cursor:pointer;
 }
 
@@ -503,6 +504,21 @@ footer{
           </div>
         </a>
 
+        <!-- MINIATURA FUMETTO BUBBLE NEBULA -->
+
+        <button
+          class="comic-thumb"
+          type="button"
+          onclick="openComic('comicBubble')"
+          aria-label="Ingrandisci il fumetto della Bubble Nebula">
+
+          <img
+            src="DEEP-SKY/ngc7635/assets/fumetto_bubble_nebula.png"
+            alt="Fumetto di Prof. Carter sulla Bubble Nebula"
+            loading="lazy">
+
+        </button>
+
       </div>
 
     </div>
@@ -513,7 +529,7 @@ footer{
     <strong>Osservare · Ingrandire · Interpretare</strong>
     <br>
     Clicca su una delle immagini per entrare nella pagina dedicata.
-    Clicca sul fumetto per leggerlo ingrandito.
+    Clicca sui fumetti per leggerli ingranditi.
   </div>
 
 </main>
@@ -537,6 +553,25 @@ footer{
   <img
     src="DEEP-SKY/m51/assets/fumetto_M51.png"
     alt="Fumetto completo di Prof. Carter sulla Galassia Vortice"
+    onclick="event.stopPropagation()">
+
+</div>
+
+<!-- VISUALIZZATORE FUMETTO BUBBLE NEBULA -->
+
+<div
+  class="comic-modal"
+  id="comicBubble"
+  onclick="closeComic('comicBubble')"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Fumetto di Prof. Carter dedicato alla Bubble Nebula">
+
+  <span class="comic-close" aria-label="Chiudi">×</span>
+
+  <img
+    src="DEEP-SKY/ngc7635/assets/fumetto_bubble_nebula.png"
+    alt="Fumetto completo di Prof. Carter sulla Bubble Nebula"
     onclick="event.stopPropagation()">
 
 </div>
