@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratori di Chimica · Prof. Carter Science Academy</title>
+  <style>
+    :root { --gold:#D6AD61; --cream:#EEE1C5; --muted:#B8B2A5; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--cream);
+      font-family:Georgia,"Times New Roman",serif;
+      background:
+        radial-gradient(ellipse at 50% 10%,rgba(39,70,100,.48),transparent 55%),
+        linear-gradient(180deg,#17283C 0%,#101827 42%,#090B12 100%);
+    }
+    header { text-align:center; padding:60px 20px 35px; }
+    .eyebrow {
+      color:var(--gold); font-family:Arial,sans-serif; font-size:12px;
+      font-weight:bold; letter-spacing:4px;
+    }
+    h1 { color:var(--gold); font-size:clamp(36px,5vw,54px); font-weight:normal; margin:18px 0; }
+    .subtitle { max-width:720px; margin:auto; color:var(--muted); font-size:17px; line-height:1.7; }
+    .container { max-width:1050px; margin:25px auto 70px; padding:0 25px; }
+    .section-title { color:var(--gold); font-size:25px; font-weight:normal; margin:30px 0 12px; }
+    .intro { color:var(--muted); font-family:Arial,sans-serif; line-height:1.7; margin-bottom:30px; }
+    .labs { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .lab {
+      display:flex; flex-direction:column;
+      background:linear-gradient(145deg,#1B3048,#101827);
+      border:1px solid rgba(168,117,53,.65);
+      padding:28px; min-height:225px; transition:.25s;
+    }
+    .lab:hover { border-color:var(--gold); transform:translateY(-4px); }
+    .number {
+      color:var(--gold); font-family:Arial,sans-serif; font-size:12px;
+      letter-spacing:3px; font-weight:bold;
+    }
+    .lab h2 { color:var(--cream); font-size:23px; font-weight:normal; margin:22px 0 12px; }
+    .lab p { color:var(--muted); font-family:Arial,sans-serif; font-size:14px; line-height:1.7; }
+    .lab a {
+      display:inline-block; margin-top:auto; padding-top:18px; color:var(--gold);
+      text-decoration:none; font-family:Arial,sans-serif; font-size:12px;
+      font-weight:bold; letter-spacing:1px;
+    }
+    .lab a:hover { color:var(--cream); }
+    .back {
+      display:inline-block; margin-top:45px; color:var(--gold);
+      text-decoration:none; font-family:Arial,sans-serif; font-size:13px; letter-spacing:1px;
+    }
+    footer {
+      text-align:center; padding:30px 15px;
+      border-top:1px solid rgba(168,117,53,.3); color:var(--muted); font-size:12px;
+    }
+    @media(max-width:700px) { .labs { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">SCIENCE ACADEMY · LABORATORI</div>
+    <h1>Chimica</h1>
+    <p class="subtitle">
+      Esperimenti e attività interattive per esplorare la materia,
+      la sua struttura e le trasformazioni che la caratterizzano.
+    </p>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">I nostri laboratori</h2>
+    <p class="intro">Esplorazione · Osservazione · Scoperta</p>
+
+    <div class="labs">
+      <div class="lab">
+        <div class="number">01 / STRUTTURA DELLA MATERIA</div>
+        <h2>Costruiamo un atomo</h2>
+        <p>
+          Scopri com'è organizzato un atomo e costruisci il suo modello
+          esplorando protoni, neutroni ed elettroni.
+        </p>
+        <a href="costruiamo_un_atomo.html">APRI IL LABORATORIO →</a>
+      </div>
+    </div>
+
+    <a class="back" href="index.html">← TORNA ALLA HOME</a>
+  </main>
+
+  <footer>Prof. Carter Science Academy · Chimica</footer>
+</body>
+</html>
