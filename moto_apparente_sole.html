@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il moto apparente del Sole – latitudine 45° N</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08131e;color:#edf4fa;font-family:Arial,Helvetica,sans-serif}
+header{text-align:center;padding:17px 14px 9px}h1{margin:0;color:#f0c66b;font-size:clamp(21px,3vw,30px)}header p{margin:7px auto 0;color:#bdcbd7;font-size:14px;max-width:900px;line-height:1.45}
+main{max-width:1160px;margin:auto;padding:8px 14px 22px}
+.intro{max-width:960px;margin:6px auto 12px;color:#d4e0e9;line-height:1.5;font-size:14px;text-align:center}
+.panel{background:linear-gradient(145deg,#13283a,#0c1a28);border:1px solid #2c465c;border-radius:14px;padding:12px;box-shadow:0 10px 28px #0005}
+.controls{display:flex;justify-content:center;align-items:end;gap:10px;flex-wrap:wrap;margin:5px 0 12px}
+.field{display:grid;gap:5px;color:#b9c9d7;font-size:12px}.field select{background:#102438;color:#fff;border:1px solid #526b80;border-radius:7px;padding:9px 11px;font-size:14px}
+button{border:0;border-radius:8px;padding:10px 15px;background:#e3b958;color:#14202b;font-weight:bold;cursor:pointer;font-size:13px}
+button.secondary{background:#263e53;color:#f1f6fa;border:1px solid #50677d}button.active{background:#f2d27e;outline:2px solid #fff4}
+.chartWrap{position:relative;background:radial-gradient(ellipse at 50% 75%,#1c3d53,#0a1724 70%);border:1px solid #2d4b62;border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1000/560}
+.readout{display:flex;justify-content:center;gap:clamp(12px,3vw,35px);flex-wrap:wrap;padding:10px 6px 2px;color:#dbe7ef;font-size:13px}
+.readout strong{color:#ffd36e;font-size:17px;display:block;margin-top:3px}
+.metric{text-align:center;min-width:105px}
+.range{display:flex;align-items:center;gap:10px;max-width:650px;margin:12px auto 0;color:#c5d3df;font-size:12px}
+.range input{flex:1;accent-color:#e8bc5c}
+.timeLabel{min-width:48px;color:#ffd36e;font-weight:bold;text-align:right}
+.key{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:11px 0 2px;color:#c7d5df;font-size:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.explain{margin:14px auto 0;max-width:1000px;background:#112437;border:1px solid #304b62;border-radius:12px;padding:14px 17px;line-height:1.5}
+.explain h2{margin:0 0 6px;color:#f0c66b;font-size:18px}.explain p{margin:6px 0;color:#dce7ef;font-size:14px}
+.smallnote{text-align:center;color:#8fa3b4;font-size:11px;margin:12px auto 0;line-height:1.4}
+@media(max-width:600px){main{padding:5px 8px 18px}.panel{padding:8px}.controls{gap:7px}.field select{padding:8px}button{padding:9px 11px}.readout{gap:8px}.metric{min-width:90px}}
+</style></head>
+<body>
+<header><h1>Il percorso apparente del Sole nel cielo</h1><p>Osservazione da latitudine 45° Nord · osservatore rivolto verso Sud</p></header>
+<main>
+<p class="intro">Scegli un mese o una data astronomica e osserva come cambiano il punto di levata, l’altezza del Sole a mezzogiorno e il punto del tramonto durante l’anno.</p>
+<section class="panel">
+<div class="controls">
+<label class="field">Mese
+<select id="month">
+<option value="0">Gennaio</option><option value="1">Febbraio</option><option value="2">Marzo</option><option value="3">Aprile</option><option value="4">Maggio</option><option value="5">Giugno</option><option value="6">Luglio</option><option value="7">Agosto</option><option value="8">Settembre</option><option value="9">Ottobre</option><option value="10">Novembre</option><option value="11">Dicembre</option>
+</select></label>
+<button id="first" class="active">1° del mese</button>
+<button id="march" class="secondary">Equinozio marzo</button>
+<button id="june" class="secondary">Solstizio giugno</button>
+<button id="sept" class="secondary">Equinozio settembre</button>
+<button id="dec" class="secondary">Solstizio dicembre</button>
+</div>
+<div class="chartWrap"><canvas id="sky" width="1000" height="560" aria-label="Volta celeste e percorso del Sole dall'alba al tramonto"></canvas></div>
+<div class="readout">
+<div class="metric">Altezza massima<strong id="maxAlt">—</strong></div>
+<div class="metric">Levata<strong id="rise">—</strong></div>
+<div class="metric">Tramonto<strong id="set">—</strong></div>
+<div class="metric">Durata del dì<strong id="length">—</strong></div>
+<div class="metric">Declinazione<strong id="decl">—</strong></div>
+</div>
+<div class="range"><span>Alba</span><input id="hour" type="range" min="0" max="1000" value="0"><span>Tramonto</span><span class="timeLabel" id="solarTime">—</span></div>
+<div class="controls" style="margin:9px 0 2px">
+<button id="play">▶ Avvia il Sole</button><button id="stop" class="secondary">■ Stop</button><button id="clearPaths" class="secondary">⌫ Cancella percorsi</button>
+</div>
+<div class="key"><span><i class="dot" style="background:#ffc94f"></i>Percorso selezionato</span><span><i class="dot" style="background:#a9c5d8"></i>Percorsi precedenti (restano visibili)</span><span><i class="dot" style="background:#65b5e8"></i>Orizzonte</span><span><i class="dot" style="background:#f08a55"></i>Sud (culminazione)</span></div>
+</section>
+<section class="explain">
+<h2 id="title">Il Sole nel cielo</h2>
+<p id="description">Durante il giorno il Sole sembra spostarsi da Est verso Ovest. La sua traiettoria cambia nel corso dell’anno perché l’asse terrestre è inclinato rispetto al piano dell’orbita e la Terra compie il moto di rivoluzione.</p>
+<p id="orientation"></p>
+</section>
+<p class="smallnote">Modello geometrico per latitudine 45° N. I percorsi già selezionati restano sovrapposti finché non premi “Cancella percorsi”. Gli orari sono riferiti al tempo solare locale, non all’ora civile italiana: non includono fuso orario, ora legale né correzione per la longitudine. Rifrazione atmosferica e diametro apparente del Sole sono trascurati.</p>
+</main>
+<script>
+const lat=45*Math.PI/180,canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+const monthNames=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+let selectedMonth=0,dayOfYear=1,playing=false,raf=0,last=0,progress=0;
+const savedPaths=[];
+const pathPalette=['#75c9e8','#e69b63','#a98be8','#77c98a','#e47da4','#d2b45e','#6d9ce8','#b2c879','#d38a59','#76c5b5','#b18bd2','#c6a36a'];
+const $=id=>document.getElementById(id);
+function declination(n){
+ // NOAA fractional-year approximation at local solar noon; accuracy better than ~0.3° for this teaching model.
+ const g=2*Math.PI/365*(n-1);
+ return 0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+}
+function solarData(n){
+ const d=declination(n),sd=Math.sin(d),cd=Math.cos(d);
+ const cosH=-Math.tan(lat)*Math.tan(d);
+ const H0=Math.acos(Math.max(-1,Math.min(1,cosH)));
+ const maxAlt=90-Math.abs(45-d*180/Math.PI);
+ const riseAz=Math.acos(Math.max(-1,Math.min(1,sd/Math.cos(lat))))*180/Math.PI;
+ const setAz=360-riseAz;
+ const dayHours=2*H0*12/Math.PI;
+ return {d,H0,maxAlt,riseAz,setAz,dayHours};
+}
+function dateLabel(n){const dt=new Date(2025,0,n);return `${dt.getDate()} ${monthNames[dt.getMonth()].toLowerCase()}`;}
+function azAlt(H,d){
+ const h=Math.asin(Math.sin(lat)*Math.sin(d)+Math.cos(lat)*Math.cos(d)*Math.cos(H));
+ let A=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(d)*Math.cos(lat))+Math.PI;
+ return {az:(A*180/Math.PI+360)%360,alt:h*180/Math.PI};
+}
+function formatHM(hours){let h=Math.floor(hours),m=Math.round((hours-h)*60);if(m===60){h++;m=0;}return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;}
+function pointFor(az,alt,data){
+ const W=canvas.width,H=canvas.height;
+ // Azimuth projected onto a south-facing panorama: east on viewer's left, west on viewer's right.
+ const x0=80,x1=W-80,base=H-90,top=55;
+ const fraction=(az-data.riseAz)/(data.setAz-data.riseAz);
+ const x=x0+Math.max(0,Math.min(1,fraction))*(x1-x0);
+ const y=base-(Math.max(0,alt)/90)*(base-top);
+ return {x,y};
+}
+function buildPath(n){
+ const data=solarData(n),pts=[];
+ for(let i=0;i<=400;i++){
+  const H=-data.H0+2*data.H0*i/400,p=azAlt(H,data.d),xy=pointFor(p.az,p.alt,data);
+  pts.push({...xy,alt:p.alt,az:p.az,H});
+ }
+ return {n,data,pts};
+}
+function rememberCurrentPath(){
+ if(savedPaths.some(item=>item.n===dayOfYear))return;
+ const month=new Date(2025,0,dayOfYear).getMonth();
+ savedPaths.push({n:dayOfYear,color:pathPalette[month%pathPalette.length]});
+}
+function drawSavedPaths(){
+ for(const item of savedPaths){
+  const path=buildPath(item.n);
+  ctx.save();ctx.beginPath();
+  path.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.strokeStyle=item.color;ctx.globalAlpha=.78;ctx.lineWidth=2.8;ctx.lineCap='round';
+  ctx.setLineDash([6,5]);ctx.stroke();ctx.restore();
+ }
+}
+function draw(){
+ const W=canvas.width,H=canvas.height,base=H-90,top=55;ctx.clearRect(0,0,W,H);
+ // sky gradient and horizon
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#102b45');sky.addColorStop(.72,'#244e68');sky.addColorStop(1,'#b17c4b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // landscape/horizon strip
+ ctx.fillStyle='#102536';ctx.beginPath();ctx.moveTo(0,base);ctx.lineTo(W,base);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+ ctx.strokeStyle='#7dc4e8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,base);ctx.lineTo(W,base);ctx.stroke();
+ // cardinal directions for south-facing observer
+ ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.fillStyle='#e6f0f7';
+ ctx.fillText('EST · LEVATA',100,base+32);ctx.fillText('SUD',W/2,base+32);ctx.fillText('OVEST · TRAMONTO',W-100,base+32);
+ ctx.fillStyle='#b9d1df';ctx.font='14px Arial';ctx.textAlign='left';ctx.fillText('ZENIT',W/2+13,top+7);
+ // vertical altitude guides
+ for(let a=15;a<=75;a+=15){let y=base-a/90*(base-top);ctx.strokeStyle='rgba(220,237,248,.14)';ctx.lineWidth=1;ctx.setLineDash([4,7]);ctx.beginPath();ctx.moveTo(55,y);ctx.lineTo(W-55,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#d5e4ed';ctx.font='12px Arial';ctx.textAlign='left';ctx.fillText(a+'°',18,y+4);}
+ const data=solarData(dayOfYear),current=buildPath(dayOfYear),pts=current.pts;
+ drawSavedPaths();
+ // Sun path
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#ffc94f';ctx.lineWidth=5;ctx.lineCap='round';ctx.shadowColor='#ffc94f';ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0;
+ // culmination vertical guide and marker
+ const mid=pts[Math.floor(pts.length/2)],rise=pts[0],set=pts[pts.length-1];
+ ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(240,150,90,.75)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(mid.x,mid.y);ctx.lineTo(mid.x,base);ctx.stroke();ctx.setLineDash([]);
+ // rise/set points
+ for(const p of [rise,set]){ctx.fillStyle='#e9f5fc';ctx.beginPath();ctx.arc(p.x,base,6,0,Math.PI*2);ctx.fill();}
+ // sun current position
+ const idx=Math.round(progress*400),sp=pts[Math.max(0,Math.min(400,idx))];
+ const sr=15;const sg=ctx.createRadialGradient(sp.x-4,sp.y-4,2,sp.x,sp.y,sr);sg.addColorStop(0,'#fffbd0');sg.addColorStop(.45,'#ffe05b');sg.addColorStop(1,'#e78d17');
+ ctx.save();ctx.shadowColor='#ffcb3d';ctx.shadowBlur=22;ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sp.x,sp.y,sr,0,Math.PI*2);ctx.fill();ctx.restore();
+ // annotation at culmination
+ ctx.fillStyle='#ffd36c';ctx.font='bold 15px Arial';ctx.textAlign='center';ctx.fillText('CULMINAZIONE',mid.x,Math.max(27,mid.y-24));
+ ctx.fillStyle='#f0f5f8';ctx.font='13px Arial';ctx.fillText(data.maxAlt.toFixed(1).replace('.',',')+'°',mid.x,Math.max(43,mid.y-7));
+ // time
+ const localSolar=(12+(-data.H0+2*data.H0*progress)*12/Math.PI);
+ $('solarTime').textContent=formatHM(localSolar);
+ $('hour').value=Math.round(progress*1000);
+}
+function update(){
+ const d=solarData(dayOfYear),month=new Date(2025,0,dayOfYear).getMonth();
+ $('month').value=month;$('maxAlt').textContent=d.maxAlt.toFixed(1).replace('.',',')+'°';
+ $('rise').textContent=d.riseAz.toFixed(1).replace('.',',')+'° da Nord';
+ $('set').textContent=d.setAz.toFixed(1).replace('.',',')+'° da Nord';
+ $('length').textContent=formatHM(d.dayHours)+' h';$('decl').textContent=(d.d*180/Math.PI>=0?'+':'')+(d.d*180/Math.PI).toFixed(1).replace('.',',')+'°';
+ const riseSide=d.riseAz<90?'a Nord dell’Est':d.riseAz>90?'a Sud dell’Est':'esattamente a Est';
+ const setSide=d.setAz<270?'a Nord dell’Ovest':d.setAz>270?'a Sud dell’Ovest':'esattamente a Ovest';
+ $('title').textContent=`${dateLabel(dayOfYear)} · latitudine 45° N`;
+ $('description').textContent=`Il Sole culmina a ${d.maxAlt.toFixed(1).replace('.',',')}° sopra l’orizzonte, verso Sud. Sorge ${riseSide} e tramonta ${setSide}. La durata teorica del dì è ${formatHM(d.dayHours)}.`;
+ $('orientation').textContent=`Punto di levata: azimut ${d.riseAz.toFixed(1).replace('.',',')}°; punto di tramonto: azimut ${d.setAz.toFixed(1).replace('.',',')}°. Gli azimut sono misurati da Nord in senso orario (Nord 0°, Est 90°, Sud 180°, Ovest 270°).`;
+ draw();
+}
+function selectDay(n,btn){
+ stop();if(n!==dayOfYear)rememberCurrentPath();dayOfYear=n;progress=0;document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');update();
+}
+function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;$('play').textContent='▶ Avvia il Sole';}
+function tick(t){if(!playing)return;if(!last)last=t;const dt=t-last;last=t;progress+=dt/15000;if(progress>=1){progress=1;draw();stop();return;}draw();raf=requestAnimationFrame(tick);}
+$('month').addEventListener('change',e=>{selectedMonth=Number(e.target.value);const starts=[1,32,60,91,121,152,182,213,244,274,305,335];selectDay(starts[selectedMonth],$('first'));});
+$('first').addEventListener('click',()=>{const m=Number($('month').value);const starts=[1,32,60,91,121,152,182,213,244,274,305,335];selectDay(starts[m],$('first'));});
+const special=[['march',80],['june',172],['sept',266],['dec',356]];
+special.forEach(([id,n])=>$(id).addEventListener('click',()=>selectDay(n,$(id))));
+$('play').addEventListener('click',()=>{if(playing){stop();return;}if(progress>=1)progress=0;playing=true;$('play').textContent='Ⅱ Pausa';last=0;raf=requestAnimationFrame(tick);});
+$('stop').addEventListener('click',()=>{stop();progress=0;draw();});
+$('clearPaths').addEventListener('click',()=>{savedPaths.length=0;draw();});
+$('hour').addEventListener('input',e=>{stop();progress=Number(e.target.value)/1000;draw();});
+$('month').value='0';selectDay(1,$('first'));
+</script></body></html>
