@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missione Eclissi · modello tridimensionale</title>
+<style>
+:root{--gold:#c18c50;--gold2:#e6bd83;--bg:#071321;--line:#29415a;--txt:#e8eef5;--muted:#a9bacb}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font:15px/1.5 system-ui;background:radial-gradient(ellipse at 50% 0,#1b3550,#091626 55%,#050c15)}
+header{padding:23px 4vw 17px;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold2)}h1{font:500 clamp(29px,4vw,42px) Georgia;margin:5px 0}header p{color:var(--muted);margin:0;max-width:900px}
+main{max-width:1250px;margin:auto;padding:20px 3vw 38px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.grid{display:grid;grid-template-columns:1.55fr .8fr;gap:15px}.panel{background:linear-gradient(145deg,#142940f5,#0b1a2bf5);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 15px 38px #0005}.head{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line)}.head strong{font:500 19px Georgia}.status{font-size:11px;color:var(--gold2);text-transform:uppercase;letter-spacing:.08em}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none;cursor:grab;background:#06111e}canvas:active{cursor:grabbing}.controls{padding:14px 16px;border-top:1px solid var(--line)}.control{display:flex;align-items:center;gap:12px;margin:9px 0}.control label{min-width:170px;color:var(--muted);font-size:13px}input[type=range]{accent-color:var(--gold);flex:1;min-width:100px}button{border:1px solid #465b70;background:#142941;color:var(--txt);padding:9px 13px;border-radius:8px;cursor:pointer;font:inherit}button:hover{border-color:var(--gold2)}button.active,.primary{background:#69482b;border-color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.side{padding:17px}.side h2{font:500 23px Georgia;margin:3px 0 8px}.side p{color:#c5d0dc}.call{background:#1b3044;border-left:3px solid var(--gold);padding:12px 14px;margin:13px 0;border-radius:0 8px 8px 0}.call b{color:var(--gold2)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.facts div{background:#0b1a2a;border:1px solid #263d54;padding:10px;border-radius:8px}.facts small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}.facts strong{font-size:13px}
+.lower{margin-top:15px;padding:17px}.lower h2{font:500 21px Georgia;margin:0 0 9px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.step{background:#0b1a2a;border:1px solid #263d54;border-radius:8px;padding:11px}.step b{display:block;color:var(--gold2)}.step span{font-size:13px;color:#c5d0dc}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#c5d0dc;margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.note{font-size:12px;color:#91a5b8;margin-top:10px}footer{text-align:center;color:#8295a8;font-size:11px;padding:17px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.control{flex-wrap:wrap}.control label{min-width:100%}}
+</style></head><body>
+<header><div class="eyebrow">SOLARIS · LABORATORIO DI ASTRONOMIA</div><h1>MISSIONE ECLISSI · SPAZIO 3D</h1><p>Ruota la scena per osservare davvero i due piani orbitali nello spazio. La Luna percorre un'orbita inclinata che interseca il piano dell'eclittica in due punti: i nodi.</p></header>
+<main>
+<div class="tabs"><button id="solarTab" class="active" onclick="setMode('solar')">Eclissi di Sole · novilunio</button><button id="lunarTab" onclick="setMode('lunar')">Eclissi di Luna · plenilunio</button></div>
+<div class="grid"><section class="panel"><div class="head"><strong>Modello tridimensionale dei piani orbitali</strong><span class="status" id="status">Ruota la scena</span></div>
+<canvas id="space" width="1100" height="620" aria-label="Modello 3D interattivo dei piani orbitali della Terra e della Luna"></canvas>
+<div class="controls">
+<div class="control"><label for="orbit">Posizione della Luna sull'orbita</label><input id="orbit" type="range" min="0" max="360" value="180"><b id="orbitVal">180°</b></div>
+<div class="control"><label for="inclination">Inclinazione reale dell'orbita</label><input id="inclination" type="range" min="0" max="10" step=".1" value="5.1"><b id="inclVal">5,1°</b></div>
+<div class="control"><label for="exaggeration">Amplificazione visiva dell'inclinazione</label><input id="exaggeration" type="range" min="1" max="8" step=".5" value="5"><b id="exVal">5×</b></div>
+<div class="actions"><button class="primary" id="play" onclick="togglePlay()">▶ Avvia rivoluzione</button><button onclick="goNode('sun')">Nodo lato Sole</button><button onclick="goNode('far')">Nodo opposto</button><button onclick="goBetween()">Tra i nodi</button><button onclick="resetCamera()">Vista iniziale</button></div>
+<div class="legend"><span><i class="dot" style="background:#4b91c5"></i>Piano dell'eclittica</span><span><i class="dot" style="background:#d29a5b"></i>Piano orbitale lunare</span><span><i class="dot" style="background:#f2c77f"></i>Linea dei nodi</span></div>
+<div class="note">Trascina per ruotare la visuale. La misura fisica è 5,145°; l'amplificazione serve soltanto a rendere leggibile l'inclinazione. Il modello non è in scala.</div>
+</div></section>
+<aside class="panel side"><div class="eyebrow">GEOMETRIA DELLE ECLISSI</div><h2 id="exTitle">Novilunio vicino al nodo</h2><p id="exText">Per un'eclissi di Sole la Luna deve essere in novilunio e trovarsi vicino a uno dei due punti in cui la sua orbita attraversa il piano dell'eclittica.</p>
+<div class="call"><b id="callTitle">Osserva l'intersezione</b><br><span id="callText">I due piani si tagliano lungo una retta: la linea dei nodi. I punti in cui questa retta incontra l'orbita lunare sono il nodo ascendente e quello discendente.</span></div>
+<div class="facts"><div><small>Fase lunare</small><strong id="phase">Novilunio 🌑</strong></div><div><small>Posizione</small><strong id="node">Vicino al nodo</strong></div><div><small>Allineamento</small><strong id="align">Sole-Luna-Terra</strong></div><div><small>Inclinazione</small><strong>5,145°</strong></div></div>
+<p class="note" id="extra">Il novilunio da solo non basta: se la Luna passa lontano dai nodi, la sua ombra manca la Terra.</p></aside></div>
+<section class="panel lower"><h2>Che cosa devi riconoscere nello spazio?</h2><div class="steps"><div class="step"><b>1 · Piano dell'eclittica</b><span>È il piano di riferimento dell'orbita terrestre attorno al Sole. Nel modello è il disco blu.</span></div><div class="step"><b>2 · Piano dell'orbita lunare</b><span>È inclinato rispetto all'eclittica. Il disco color ocra rappresenta il piano su cui si muove la Luna.</span></div><div class="step"><b>3 · Intersezione: i nodi</b><span>I due piani si intersecano lungo la linea dei nodi. La Luna attraversa l'eclittica soltanto nei due nodi.</span></div></div></section>
+</main><footer>Prof. Carter Science Academy · SOLARIS · SCORM 1.2</footer>
+<script>
+const cv=document.getElementById('space'),ctx=cv.getContext('2d'),orbit=document.getElementById('orbit'),incl=document.getElementById('inclination'),ex=document.getElementById('exaggeration');
+let mode='solar',u=180,inc=5.1,amp=5,yaw=-.62,pitch=.72,zoom=1,drag=false,lastX=0,lastY=0,timer=null,playing=false;
+const R=190;
+function vec(x,y,z){return [x,y,z]}
+function rotate(p){let [x,y,z]=p,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);let X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cp-Z*sp,Z2=y*sp+Z*cp;return [X,Y,Z2]}
+function project(p){let q=rotate(p),f=780/(780-q[2]);return [550+q[0]*f*zoom,310-q[1]*f*zoom,q[2]]}
+function pathPoints(fn,n=100){let a=[];for(let k=0;k<=n;k++)a.push(project(fn(k/n*Math.PI*2)));return a}
+function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}
+function line(points,color,width=2,dash=[]){ctx.beginPath();points.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+function sphere(p,r,color,glow=false){let [x,y]=p;if(glow){let g=ctx.createRadialGradient(x,y,1,x,y,r*3);g.addColorStop(0,color+'aa');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3,0,7);ctx.fill()}let g=ctx.createRadialGradient(x-r*.35,y-r*.4,2,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.18,color);g.addColorStop(1,'#09111d');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function lunarPoint(t){let a=(inc*amp)*Math.PI/180;return [R*Math.cos(t),R*Math.sin(t)*Math.cos(a),R*Math.sin(t)*Math.sin(a)]}
+function setMode(m){stop();mode=m;document.getElementById('solarTab').classList.toggle('active',m==='solar');document.getElementById('lunarTab').classList.toggle('active',m==='lunar');u=m==='solar'?180:0;orbit.value=u;update();draw()}
+function goNode(which){stop();u=which==='sun'?180:0;orbit.value=u;update();draw()}
+function goBetween(){stop();u=mode==='solar'?135:45;orbit.value=u;update();draw()}
+function resetCamera(){yaw=-.62;pitch=.72;zoom=1;draw()}
+function togglePlay(){if(playing){stop();return}playing=true;document.getElementById('play').textContent='Ⅱ Pausa';timer=setInterval(()=>{u=(u+1)%360;orbit.value=u;update();draw()},55)}
+function stop(){playing=false;clearInterval(timer);document.getElementById('play').textContent='▶ Avvia rivoluzione'}
+orbit.oninput=()=>{stop();u=+orbit.value;update();draw()};incl.oninput=()=>{inc=+incl.value;update();draw()};ex.oninput=()=>{amp=+ex.value;update();draw()};
+cv.addEventListener('pointerdown',e=>{drag=true;lastX=e.offsetX;lastY=e.offsetY;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.offsetX-lastX,dy=e.offsetY-lastY;lastX=e.offsetX;lastY=e.offsetY;yaw+=dx*.008;pitch=Math.max(-1.35,Math.min(1.35,pitch+dy*.008));draw()});cv.addEventListener('pointerup',()=>drag=false);cv.addEventListener('pointercancel',()=>drag=false);cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.65,zoom*(e.deltaY>0?.94:1.06)));draw()},{passive:false});
+function update(){let t=u*Math.PI/180,pt=lunarPoint(t),z=Math.abs(pt[2]),near=z<24;document.getElementById('orbitVal').textContent=Math.round(u)+'°';document.getElementById('inclVal').textContent=inc.toFixed(1).replace('.',',')+'°';document.getElementById('exVal').textContent=amp.toFixed(1).replace('.',',')+'×';document.getElementById('phase').textContent=mode==='solar'?'Novilunio 🌑':'Plenilunio 🌕';document.getElementById('node').textContent=near?'Attraversamento del piano':'Fuori dal piano';document.getElementById('align').textContent=mode==='solar'?'Sole-Luna-Terra':'Sole-Terra-Luna';document.getElementById('status').textContent=near?'Luna vicina all’eclittica':'Luna sopra o sotto l’eclittica';
+document.getElementById('exTitle').textContent=near?'La Luna attraversa il piano dell’eclittica':'La Luna è sopra o sotto l’eclittica';
+document.getElementById('exText').textContent=near?'In questa posizione la Luna passa vicino a uno dei due nodi: il punto in cui la sua orbita inclinata attraversa il piano dell’eclittica. Se coincide anche la fase corretta, può verificarsi un’eclissi.':'Qui la Luna si trova al di sopra o al di sotto del piano dell’eclittica. Anche se è novilunio o plenilunio, l’allineamento non è sufficiente: non si verifica un’eclissi.';
+document.getElementById('callTitle').textContent=near?'Questo è un nodo orbitale':'La Luna non è al nodo';document.getElementById('callText').textContent='I due piani si intersecano lungo la linea dei nodi, evidenziata in oro. I punti in cui la linea incontra l’orbita lunare sono i nodi ascendente e discendente.';document.getElementById('extra').textContent=mode==='solar'?'Eclissi solare: novilunio + Luna vicina a un nodo. La Luna si trova dalla parte del Sole rispetto alla Terra.':'Eclissi lunare: plenilunio + Luna vicina a un nodo. La Terra si trova tra il Sole e la Luna.'}
+function draw(){ctx.clearRect(0,0,1100,620);let bg=ctx.createRadialGradient(550,290,5,550,300,700);bg.addColorStop(0,'#17324c');bg.addColorStop(1,'#040c17');ctx.fillStyle=bg;ctx.fillRect(0,0,1100,620);for(let k=0;k<140;k++){ctx.fillStyle='rgba(220,230,240,.3)';ctx.fillRect((k*173)%1100,(k*97)%620,1.5,1.5)}
+// ecliptic plane: translucent square grid in z=0
+let extent=245,grid=[];for(let j=-2;j<=2;j++){let v=j*extent/2;grid.push([project([-extent,v,0]),project([extent,v,0])]);grid.push([project([v,-extent,0]),project([v,extent,0])])}
+let ep=[project([-extent,-extent,0]),project([extent,-extent,0]),project([extent,extent,0]),project([-extent,extent,0])];poly(ep,'rgba(55,130,190,.13)','#4b91c5');grid.forEach(g=>line(g,'rgba(93,157,205,.34)',1));
+// lunar plane: construct rotated square around x axis
+let a=inc*amp*Math.PI/180,rot=(x,y)=>[x,y*Math.cos(a),y*Math.sin(a)];let lp=[project(rot(-extent,-extent)),project(rot(extent,-extent)),project(rot(extent,extent)),project(rot(-extent,extent))];poly(lp,'rgba(190,133,73,.14)','#d29a5b');
+for(let j=-2;j<=2;j++){let v=j*extent/2;line([project(rot(-extent,v)),project(rot(extent,v))],'rgba(216,164,101,.36)',1);line([project(rot(v,-extent)),project(rot(v,extent))],'rgba(216,164,101,.36)',1)}
+// nodes intersection line (x axis)
+line([project([-260,0,0]),project([260,0,0])],'#f2c77f',3,[7,5]);
+let n1=project([-R,0,0]),n2=project([R,0,0]);[n1,n2].forEach((p,k)=>{ctx.fillStyle='#f2c77f';ctx.beginPath();ctx.arc(p[0],p[1],6,0,7);ctx.fill();ctx.fillStyle='#f2d39b';ctx.font='13px system-ui';ctx.fillText(k?'Nodo ascendente':'Nodo discendente',p[0]-53,p[1]-14)});
+// lunar orbit ring
+let ring=pathPoints(t=>lunarPoint(t),140);line(ring,'#e0a45f',3);
+// Sun and Earth, labels
+let sun=project([-320,0,0]),earth=project([0,0,0]);sphere(sun,31,'#e9a13f',true);ctx.fillStyle='#ffdda0';ctx.font='15px Georgia';ctx.fillText('SOLE',sun[0]-18,sun[1]+52);sphere(earth,30,'#4e9ac7');ctx.fillStyle='#d5e8f4';ctx.fillText('TERRA',earth[0]-22,earth[1]+49);
+// Moon
+let moon=project(lunarPoint(u*Math.PI/180));sphere(moon,16,'#c7cbd0');ctx.fillStyle='#f0f3f5';ctx.fillText('LUNA',moon[0]-19,moon[1]+31);
+// axis indicator and labels
+ctx.fillStyle='#b9c9d8';ctx.font='13px system-ui';ctx.fillText('PIANO BLU: ECLITTICA',24,35);ctx.fillStyle='#e3b47a';ctx.fillText('PIANO OCra: ORBITA LUNARE',24,56);ctx.fillStyle='#f2c77f';ctx.fillText('LINEA DEI NODI',24,77);
+ctx.fillStyle='#9fb1c3';ctx.font='12px system-ui';ctx.fillText('Trascina la scena per ruotare la camera · rotellina per zoom',24,590);
+}
+update();draw();
+</script>
+<script>
+(function(){let api=null;function find(w){let k=0;while(w&&k++<8){if(w.API)return w.API;if(w.parent===w)break;w=w.parent}return null}try{api=find(window)||find(window.opener)}catch(e){}if(api){try{api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','incomplete');api.LMSCommit('')}catch(e){}}function done(){if(api)try{api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSCommit('')}catch(e){}}document.addEventListener('click',done,{once:true});document.addEventListener('input',done,{once:true});window.addEventListener('beforeunload',()=>{if(api)try{api.LMSCommit('');api.LMSFinish('')}catch(e){}})})();
+</script></body></html>
