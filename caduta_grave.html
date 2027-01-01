@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio · La caduta di un grave</title>
+<style>
+:root{--bg:#0d3548;--panel:#14566b;--panel2:#17677b;--gold:#d8b15e;--cream:#f2f7f8;--muted:#c0d8df;--line:#3a8192;--blue:#75d2e8;--orange:#f2bd67;--green:#8bd5bc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#63b5c8 0,#287c91 38%,#115168 78%,#0b3c50 100%);color:var(--cream);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px clamp(16px,4vw,48px) 18px;border-bottom:1px solid #6ab0bd;background:#0d4358dd}
+.kicker{font-size:.72rem;letter-spacing:.18em;color:var(--gold);font-weight:800}.title{font:700 clamp(1.7rem,4vw,2.7rem)/1.1 Georgia,serif;margin:7px 0;color:#f5dfad}.subtitle{color:var(--muted);max-width:900px;margin:0}
+main{max-width:1250px;margin:auto;padding:22px clamp(12px,3vw,34px) 42px}.grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:18px}
+.panel{background:linear-gradient(145deg,#1b7185,#115168);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 30px #0003}
+h2{font:700 1.25rem Georgia,serif;color:#f0d18f;margin:0 0 12px}.small{color:var(--muted);font-size:.88rem}
+.stage{height:365px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#8ed4e2,#4c9eae 65%,#286b79);border:1px solid #a2d9e1}
+.skyline{position:absolute;bottom:0;left:0;right:0;height:32px;background:linear-gradient(90deg,#243d47,#52634d);border-top:2px solid #8a9b79}
+.tower{position:absolute;left:50%;transform:translateX(-50%);bottom:32px;width:92px;height:285px;border-left:3px solid #9db1c1;border-right:3px solid #9db1c1}
+.marks{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;color:#c5d3df;font-size:11px;padding:4px 8px}
+.marks span{border-top:1px dashed #7891a4;padding-top:1px}
+.object{position:absolute;left:50%;transform:translate(-50%,50%);bottom:32px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff3c8,#d9a13b 48%,#80551e 100%);box-shadow:0 0 18px #f4c66b88;z-index:3;transition:bottom .08s linear}
+.readout{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.metric{background:#0d4358;border:1px solid #5b9aaa;border-radius:10px;padding:8px 11px;min-width:100px;flex:1}
+.metric b{display:block;color:#f1d08b;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid #b98531;background:linear-gradient(#e0b65f,#b77d2b);color:#142033;font-weight:800;border-radius:9px;padding:10px 15px;cursor:pointer}
+button.secondary{background:#17324c;border-color:#41617b;color:#e6d8b8}button:disabled{opacity:.45;cursor:not-allowed}
+.tablewrap{overflow:auto;max-height:330px;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+th{position:sticky;top:0;background:#0d4358;color:#f2d394;text-align:right;padding:9px}td{padding:8px 9px;border-top:1px solid #29435c;text-align:right}td:first-child,th:first-child{text-align:center}
+tr.current{background:#23445e;color:#fff4d8}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.chartbox{background:#10485d;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.chartbox h3{margin:0 0 6px;font-size:.95rem;color:#e9c77f}.chartbox svg{width:100%;height:auto;display:block}
+.axis{stroke:#9cb1c2;stroke-width:1.3}.gridline{stroke:#29445d;stroke-width:1;stroke-dasharray:3 4}.curveS{fill:none;stroke:#57bce8;stroke-width:3}.curveV{fill:none;stroke:#f0a34a;stroke-width:3}.dot{fill:#fff0c5;stroke:#0a1c30;stroke-width:1.5}
+.diary{margin-top:18px}.diary button{width:100%;text-align:left}.diarybody{display:none;margin-top:10px;padding:16px;border-radius:12px;background:#10485d;border:1px solid #75b6c3}.diarybody.open{display:block}.formula{font:700 1.1rem Georgia,serif;color:#f5d38d;background:#132d46;border-radius:8px;padding:10px;margin:8px 0;display:inline-block}
+.note{border-left:3px solid var(--gold);padding:8px 12px;background:#172b3d;color:#d9e3eb;margin-top:12px}
+footer{padding:12px 0;color:#8096aa;font-size:.75rem}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.stage{height:330px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">PROF. CARTER SCIENCE ACADEMY · LABORATORIO INTERATTIVO</div>
+<h1 class="title">La caduta di un grave</h1><p class="subtitle">Osserva la caduta da 5 metri: a intervalli regolari si aggiornano la tabella dei dati e i grafici spazio-tempo e velocità-tempo.</p></header>
+<main>
+<div class="grid">
+<section class="panel">
+<h2>1 · Osserva la caduta</h2>
+<p class="small">L'oggetto parte da fermo da un'altezza di <b>10,0 m</b>. L'animazione mostra la distanza percorsa verso il basso.</p>
+<div class="stage" aria-label="Animazione della caduta da cinque metri">
+<div class="marks"><span>10,0 m · partenza</span><span>9,5 m</span><span>9,0 m</span><span>8,5 m</span><span>8,0 m</span><span>7,5 m</span><span>7,0 m</span><span>6,5 m</span><span>6,0 m</span><span>5,5 m</span><span>5,0 m</span><span>4,5 m</span><span>4,0 m</span><span>3,5 m</span><span>3,0 m</span><span>2,5 m</span><span>2,0 m</span><span>1,5 m</span><span>1,0 m</span><span>0,5 m</span><span>0 m · suolo</span></div>
+<div class="tower"></div><div class="object" id="object"></div><div class="skyline"></div>
+</div>
+<div class="readout">
+<div class="metric">Tempo<b id="time">0,00 s</b></div><div class="metric">Spazio percorso<b id="space">0,00 m</b></div><div class="metric">Velocità<b id="velocity">0,00 m/s</b></div>
+</div>
+<div class="controls"><button id="startReal">Caduta reale · g = 9,81 m/s²</button><button class="secondary" id="startSlow">Rallenta il moto · osserva i grafici</button><button class="secondary" id="reset">Ricomincia</button></div>
+<p class="small" id="modeInfo">Scegli la caduta reale oppure la riproduzione rallentata. La fisica resta identica: cambia soltanto la velocità dell’animazione.</p>
+</section>
+<section class="panel">
+<h2>2 · Tabella dei dati</h2><p class="small">I valori vengono registrati automaticamente durante la caduta. L'ultima riga corrisponde all'impatto al suolo.</p>
+<div class="tablewrap"><table><thead><tr><th>Misura</th><th>Tempo (s)</th><th>Spazio (m)</th><th>Velocità (m/s)</th></tr></thead><tbody id="data"><tr><td colspan="4" class="small" style="text-align:center">Premi «Avvia caduta» per raccogliere i dati.</td></tr></tbody></table></div>
+<div class="note"><b>Osserva:</b> gli intervalli di tempo sono uguali. Lo spazio percorso in ciascun intervallo aumenta? E la velocità?</div>
+</section>
+</div>
+<div class="charts">
+<section class="chartbox"><h3>Grafico spazio-tempo · s(t)</h3><svg id="chartS" viewBox="0 0 520 285" role="img" aria-label="Grafico spazio tempo"><text x="260" y="140" text-anchor="middle" fill="#9db1c2">In attesa dei dati…</text></svg></section>
+<section class="chartbox"><h3>Grafico velocità-tempo · v(t)</h3><svg id="chartV" viewBox="0 0 520 285" role="img" aria-label="Grafico velocità tempo"><text x="260" y="140" text-anchor="middle" fill="#9db1c2">In attesa dei dati…</text></svg></section>
+</div>
+<section class="panel diary">
+<button id="diaryBtn" class="secondary" aria-expanded="false">▣ Apri il diario · Che cosa ci insegna la caduta di un grave?</button>
+<div class="diarybody" id="diary">
+<h2>Il moto di caduta di un grave</h2>
+<p>Un corpo lasciato cadere da fermo, se trascuriamo la resistenza dell'aria, è soggetto all'accelerazione di gravità, indicata con <b>g</b>. Vicino alla superficie terrestre il suo valore è circa <b>9,81 m/s²</b>.</p>
+<div class="formula">s = ½ · g · t²</div> <div class="formula">v = g · t</div>
+<p>La prima relazione descrive lo spazio percorso a partire dall'istante del rilascio; la seconda descrive la velocità raggiunta. Poiché l'accelerazione è costante, la velocità aumenta in modo uniforme, mentre lo spazio percorso cresce proporzionalmente al quadrato del tempo.</p>
+<ul><li><b>Grafico spazio-tempo:</b> è una curva parabolica, sempre più ripida.</li><li><b>Grafico velocità-tempo:</b> è una retta crescente che parte da zero.</li><li><b>Tabella:</b> a intervalli di tempo uguali, il corpo percorre spazi via via maggiori.</li></ul>
+<p>Nel modello del laboratorio l'oggetto parte da 10 m e arriva al suolo dopo circa 1,43 s. Il calcolo è ideale: nella realtà la resistenza dell'aria può modificare il moto.</p>
+<div class="note"><b>Domande per il diario:</b> perché il grafico spazio-tempo non è una retta? Che cosa rappresenta la pendenza del grafico velocità-tempo?</div>
+</div></section>
+<footer>Modello ideale di caduta libera · g = 9,81 m/s² · altezza iniziale = 10,0 m</footer>
+</main>
+<script>
+(function(){
+const g=9.81,H=10,stepSpace=.5,tHit=Math.sqrt(2*H/g);
+const sampleSpaces=Array.from({length:20},(_,i)=>(i+1)*stepSpace);
+const sampleTimes=sampleSpaces.map(s=>Math.sqrt(2*s/g));
+const $=id=>document.getElementById(id);
+let rows=[{t:0,s:0,v:0}],running=false,startAt=0,raf=0,nextSample=0,playback=1;
+const fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
+function calc(t){let s=Math.min(H,.5*g*t*t),v=g*t;if(s>=H){s=H;v=g*tHit}return {s,v}}
+function setObject(s){const pct=Math.min(1,s/H);$('object').style.bottom=(32+(1-pct)*285)+'px'}
+function renderTable(active=-1){
+const body=$('data');body.innerHTML='';
+rows.forEach((r,i)=>{let tr=document.createElement('tr');if(i===active)tr.className='current';[String(i+1),fmt(r.t),fmt(r.s),fmt(r.v)].forEach(x=>{let td=document.createElement('td');td.textContent=x;tr.appendChild(td)});body.appendChild(tr)});
+if(!rows.length)body.innerHTML='<tr><td colspan="4" class="small" style="text-align:center">Premi uno dei pulsanti di caduta per raccogliere i dati.</td></tr>';
+}
+function chart(svgId,key,maxY,yLabel){
+const svg=$(svgId),W=520,L=52,R=18,T=16,plotW=W-L-R,plotH=225,maxT=tHit*1.04;maxY=maxY*1.08;
+let out='';
+for(let i=0;i<=4;i++){let y=T+plotH-i*plotH/4,val=maxY*i/4;out+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text x="${L-9}" y="${y+4}" text-anchor="end" fill="#d2e5e9" font-size="11">${val.toFixed(1)}</text>`}
+for(let i=0;i<=5;i++){let x=L+plotW*i/5,val=maxT*i/5;out+=`<line class="gridline" x1="${x}" y1="${T}" x2="${x}" y2="${T+plotH}"/><text x="${x}" y="${T+plotH+19}" text-anchor="middle" fill="#d2e5e9" font-size="11">${val.toFixed(1)}</text>`}
+out+=`<line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${T+plotH}"/><line class="axis" x1="${L}" y1="${T+plotH}" x2="${W-R}" y2="${T+plotH}"/>`;
+if(rows.length){let pts=rows.map(r=>`${L+r.t/maxT*plotW},${T+plotH-r[key]/maxY*plotH}`).join(' ');out+=`<polyline points="${pts}" class="${svgId==='chartS'?'curveS':'curveV'}"/>`;rows.forEach(r=>{let x=L+r.t/maxT*plotW,y=T+plotH-r[key]/maxY*plotH;out+=`<circle class="dot" cx="${x}" cy="${y}" r="4"/>`})}
+const originY=T+plotH;out+=`<circle cx="${L}" cy="${originY}" r="5" fill="#fff0c5" stroke="#0a1c30" stroke-width="1.5"/><text x="${L+8}" y="${originY-9}" fill="#fff0c5" font-size="11">(0; 0)</text>`;
+out+=`<text x="${L+plotW/2}" y="278" text-anchor="middle" fill="#e1eff1" font-size="12">Tempo (s)</text><text x="14" y="${T+plotH/2}" transform="rotate(-90 14 ${T+plotH/2})" text-anchor="middle" fill="#e1eff1" font-size="12">${yLabel}</text>`;
+svg.innerHTML=out;
+}
+function draw(){chart('chartS','s',H,'Spazio percorso (m)');chart('chartV','v',g*tHit,'Velocità (m/s)')}
+function update(t,final=false){
+let c=calc(t);$('time').textContent=fmt(t)+' s';$('space').textContent=fmt(c.s)+' m';$('velocity').textContent=fmt(c.v)+' m/s';setObject(c.s);
+let added=false;
+while(nextSample<sampleTimes.length && t>=sampleTimes[nextSample]-1e-8){
+ const sampleS=sampleSpaces[nextSample],sampleT=sampleTimes[nextSample],sampleV=g*sampleT;
+ rows.push({t:sampleT,s:sampleS,v:sampleV});nextSample++;added=true;
+}
+if(added){renderTable(rows.length-1);draw()}
+}
+function finish(){running=false;cancelAnimationFrame(raf);$('startReal').disabled=false;$('startSlow').disabled=false;$('time').textContent=fmt(tHit)+' s';$('space').textContent=fmt(H)+' m';$('velocity').textContent=fmt(g*tHit)+' m/s';setObject(H)}
+function tick(now){
+ if(!running)return;
+ const elapsed=(now-startAt)/1000*playback;
+ const t=Math.min(tHit,elapsed);
+ update(t,t>=tHit);
+ if(t>=tHit){
+   if(nextSample<sampleTimes.length)update(tHit,true);
+   finish();
+   return;
+ }
+ raf=requestAnimationFrame(tick);
+}
+function reset(){running=false;cancelAnimationFrame(raf);rows=[{t:0,s:0,v:0}];nextSample=0;$('startReal').disabled=false;$('startSlow').disabled=false;$('time').textContent='0,00 s';$('space').textContent='0,00 m';$('velocity').textContent='0,00 m/s';setObject(0);renderTable();draw()}
+function start(speed){reset();playback=speed;running=true;$('startReal').disabled=true;$('startSlow').disabled=true;$('modeInfo').textContent=speed===1?'Modalità reale: la simulazione scorre al tempo fisico della caduta.':'Modalità rallentata: la caduta è riprodotta 4 volte più lentamente; i valori e i grafici rispettano sempre g = 9,81 m/s².';startAt=performance.now();raf=requestAnimationFrame(tick)}
+$('startReal').addEventListener('click',()=>start(1));
+$('startSlow').addEventListener('click',()=>start(.25));
+$('reset').addEventListener('click',reset);
+$('diaryBtn').addEventListener('click',()=>{let open=$('diary').classList.toggle('open');$('diaryBtn').setAttribute('aria-expanded',open?'true':'false');$('diaryBtn').textContent=open?'▣ Chiudi il diario':'▣ Apri il diario · Che cosa ci insegna la caduta di un grave?'});
+setObject(0);renderTable();draw();
+})();
+</script>
+</body></html>
