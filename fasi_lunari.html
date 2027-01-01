@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le fasi lunari – laboratorio interattivo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07121d;color:#eef5fb;font-family:Arial,Helvetica,sans-serif}
+header{text-align:center;padding:18px 14px 10px}h1{margin:0;color:#f0c66b;font-size:clamp(22px,3vw,31px)}header p{margin:7px auto 0;color:#b9c9d7;font-size:14px;max-width:900px;line-height:1.45}
+main{max-width:1220px;margin:auto;padding:8px 14px 24px}
+.intro{text-align:center;color:#d4e0e9;line-height:1.5;font-size:14px;margin:6px auto 14px;max-width:970px}
+.panel{background:linear-gradient(145deg,#13283a,#0b1927);border:1px solid #2c465c;border-radius:15px;padding:13px;box-shadow:0 10px 28px #0005}
+.grid{display:grid;grid-template-columns:1.18fr .82fr;gap:13px;align-items:stretch}
+.view{position:relative;background:radial-gradient(ellipse at 50% 50%,#132e45,#07121e 76%);border:1px solid #2b465d;border-radius:12px;overflow:hidden;min-width:0}
+.view h2{margin:0;padding:11px 13px 0;color:#eac66f;font-size:16px}
+canvas{display:block;width:100%;height:auto}
+.phaseView canvas{aspect-ratio:1.15/1}
+.earthView canvas{aspect-ratio:1/1}
+.viewNote{padding:0 12px 10px;color:#aebfce;font-size:12px;line-height:1.4;text-align:center}
+.controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0 8px}
+button{border:0;border-radius:8px;padding:10px 15px;background:#e4b958;color:#15202a;font-size:13px;font-weight:bold;cursor:pointer}
+button.secondary{background:#263e53;color:#f1f6fa;border:1px solid #50677d}
+button:focus,select:focus,input:focus{outline:2px solid #f4d57f;outline-offset:2px}
+.range{display:flex;align-items:center;gap:12px;max-width:760px;margin:11px auto 0;color:#c8d6e0;font-size:12px}
+.range input{flex:1;accent-color:#e8bc5c}
+.readout{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:10px 0 0;text-align:center}
+.readout strong{display:block;color:#ffd36e;font-size:18px;margin-top:3px}
+.readout span{font-size:12px;color:#b9c9d7}
+.info{margin:14px auto 0;max-width:980px;background:#102437;border:1px solid #3a566d;border-radius:13px;padding:15px 18px;display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
+.phaseIcon{width:126px;height:126px;margin:auto;border-radius:50%;background:#03080d;box-shadow:0 0 24px #0008;overflow:hidden}
+.phaseIcon canvas{width:100%;height:100%}
+.info h2{margin:0 0 7px;color:#f0c66b;font-size:21px}.info p{margin:5px 0;color:#dce7ef;line-height:1.5;font-size:14px}
+.tag{display:inline-block;background:#253e53;color:#f6d582;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:bold;margin-bottom:7px}
+.fact{margin-top:8px!important;padding:8px 10px;border-left:3px solid #e6bd60;background:#1a3348;border-radius:5px}
+.phaseStrip{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:14px 0 0}
+.phaseBtn{padding:8px 5px;background:#13283a;border:1px solid #304a60;border-radius:9px;color:#dbe5ed;min-width:0}
+.phaseBtn canvas{width:48px;height:48px;margin:0 auto 4px}
+.phaseBtn span{display:block;font-size:11px;line-height:1.2}
+.phaseBtn.active{border:2px solid #eac66f;background:#24394a;color:#fff}
+.quiz{margin:15px auto 0;max-width:980px;background:#0d1e2d;border:1px solid #2d465b;border-radius:12px;padding:14px 16px}
+.quiz h2{font-size:17px;color:#f0c66b;margin:0 0 8px}.quiz p{font-size:14px;color:#dce7ef;line-height:1.5;margin:6px 0}
+.quiz button{margin:6px 5px 0 0}.answer{display:none;margin-top:9px;padding:10px 12px;background:#1b3448;border-radius:7px;color:#f1e4c4;line-height:1.45;font-size:13px}.answer.show{display:block}
+footer{text-align:center;color:#8195a6;font-size:11px;margin:14px 0 0;line-height:1.4}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.phaseStrip{grid-template-columns:repeat(4,1fr)}.info{grid-template-columns:95px 1fr;padding:12px}.phaseIcon{width:88px;height:88px}}
+@media(max-width:430px){.info{grid-template-columns:1fr;text-align:center}.phaseIcon{width:100px;height:100px}.phaseStrip{gap:5px}.phaseBtn span{font-size:10px}}
+</style></head>
+<body>
+<header><h1>Le fasi lunari</h1><p>Perché la Luna cambia aspetto? Segui il suo movimento intorno alla Terra e osserva ciò che vediamo dal nostro pianeta.</p></header>
+<main>
+<p class="intro">La Luna non produce luce propria: riflette quella del Sole. La metà rivolta verso il Sole è sempre illuminata. Durante il moto orbitale cambia la porzione illuminata che possiamo vedere dalla Terra.</p>
+<section class="panel">
+<div class="grid">
+<div class="view phaseView"><h2>1 · Vista dallo spazio</h2><canvas id="orbit" width="720" height="625" aria-label="Sole, Terra e Luna in orbita"></canvas><div class="viewNote">Trascina il cursore o scegli una fase: la Luna si sposta intorno alla Terra.</div></div>
+<div class="view earthView"><h2>2 · Vista dalla Terra</h2><canvas id="observed" width="520" height="520" aria-label="Aspetto della Luna visto dalla Terra"></canvas><div class="viewNote">La forma illuminata che osserviamo cambia durante il mese lunare.</div></div>
+</div>
+<div class="controls">
+<button id="play">▶ Avvia rivoluzione</button><button id="stop" class="secondary">■ Stop</button><button id="prev" class="secondary">← Indietro</button><button id="next" class="secondary">Avanti →</button>
+</div>
+<div class="range"><span>Luna nuova</span><input id="day" type="range" min="0" max="29.53" step="0.05" value="0"><span>Luna nuova</span></div>
+<div class="readout"><div><span>Giorno del ciclo</span><strong id="dayValue">0,0</strong></div><div><span>Fase</span><strong id="phaseValue">Luna nuova</strong></div><div><span>Illuminazione visibile</span><strong id="illum">0%</strong></div></div>
+<div class="info">
+<div class="phaseIcon"><canvas id="largeMoon" width="160" height="160"></canvas></div>
+<div><span class="tag" id="phaseTag">INIZIO DEL CICLO</span><h2 id="phaseTitle">Luna nuova</h2><p id="phaseText"></p><p class="fact" id="phaseFact"></p></div>
+</div>
+<div class="phaseStrip" id="phaseStrip"></div>
+</section>
+<section class="quiz">
+<h2>Metti alla prova la tua osservazione</h2>
+<p>Se la Luna è sempre illuminata per metà dal Sole, perché dalla Terra a volte la vediamo tutta luminosa e altre volte quasi per niente?</p>
+<button id="reveal">Mostra la spiegazione</button>
+<div class="answer" id="answer">Perché cambia la posizione della Luna rispetto alla Terra e al Sole. Noi vediamo porzioni diverse della sua metà illuminata. La Luna nuova è tra Terra e Sole: la metà illuminata è rivolta dalla parte opposta rispetto a noi. La Luna piena è dalla parte opposta del cielo rispetto al Sole: la sua metà illuminata è rivolta verso la Terra.</div>
+</section>
+<footer>Modello didattico semplificato: il ciclo delle fasi dura circa 29,53 giorni. Le distanze e le dimensioni non sono in scala. L’orbita lunare è inclinata di circa 5° rispetto al piano dell’orbita terrestre.</footer>
+</main>
+<script>
+const orbit=document.getElementById('orbit'),o=orbit.getContext('2d'),obs=document.getElementById('observed'),v=obs.getContext('2d'),large=document.getElementById('largeMoon'),lm=large.getContext('2d');
+const $=id=>document.getElementById(id);
+const synodic=29.53;
+const moonTexture=new Image();moonTexture.src='moon_texture.png';moonTexture.onload=()=>update();
+let day=0,playing=false,raf=0,last=0;
+const phases=[
+{name:'Luna nuova',tag:'INIZIO DEL CICLO',angle:0,text:'La Luna si trova approssimativamente tra la Terra e il Sole. La metà illuminata è rivolta verso il Sole, dalla parte opposta rispetto alla Terra: per questo dalla Terra la vediamo quasi completamente buia.',fact:'La Luna sorge e tramonta più o meno insieme al Sole. In cielo è difficile osservarla.'},
+{name:'Luna crescente',tag:'PRIMA FALCE',angle:45,text:'La Luna si è spostata rispetto al Sole e dalla Terra iniziamo a vedere una sottile falce illuminata. La parte luminosa aumenta notte dopo notte.',fact:'Nell’emisfero boreale la falce crescente appare illuminata sul lato destro.'},
+{name:'Primo quarto',tag:'PRIMO QUARTO',angle:90,text:'La Luna si trova a circa 90° rispetto alla direzione Terra-Sole. Vediamo illuminata circa metà della faccia rivolta verso di noi.',fact:'La Luna è circa a metà del tratto tra Luna nuova e Luna piena.'},
+{name:'Gibbosa crescente',tag:'VERSO LA LUNA PIENA',angle:135,text:'Più della metà della faccia visibile è illuminata. La porzione luminosa continua ad aumentare: la Luna è gibbosa crescente.',fact:'“Gibbosa” indica una forma più che semicircolare ma non ancora piena.'},
+{name:'Luna piena',tag:'METÀ DEL CICLO',angle:180,text:'La Terra si trova approssimativamente tra Sole e Luna. La faccia lunare rivolta verso la Terra è quasi tutta illuminata.',fact:'La Luna piena sorge intorno al tramonto e tramonta intorno all’alba.'},
+{name:'Gibbosa calante',tag:'DOPO LA LUNA PIENA',angle:225,text:'La Luna prosegue il suo moto orbitale. La parte illuminata visibile diminuisce: inizia la fase calante, ma vediamo ancora più di metà disco.',fact:'La luce visibile diminuisce notte dopo notte.'},
+{name:'Ultimo quarto',tag:'ULTIMO QUARTO',angle:270,text:'Vediamo illuminata circa metà della faccia lunare, ma sul lato opposto rispetto al primo quarto.',fact:'Nell’emisfero boreale l’illuminazione appare sul lato sinistro.'},
+{name:'Luna calante',tag:'ULTIMA FALCE',angle:315,text:'Rimane visibile una falce sottile. La porzione illuminata continua a diminuire fino alla Luna nuova successiva.',fact:'La falce calante si osserva soprattutto nelle ore che precedono l’alba.'}
+];
+function phaseIndex(){return Math.round(day/synodic*8)%8;}
+function phaseName(){
+ const f=day/synodic*360;
+ if(day<1.5||day>28.0)return 0;
+ if(f<80)return 1;if(f<100)return 2;if(f<170)return 3;if(f<190)return 4;if(f<260)return 5;if(f<280)return 6;return 7;
+}
+function illumination(){return (1-Math.cos(2*Math.PI*day/synodic))/2;}
+function drawMoon(c,x,y,r,phase,rotation=0){
+ c.save();c.translate(x,y);c.rotate(rotation);
+ // Disco lunare circolare con mari e crateri: la luce rivela gradualmente la superficie.
+ c.fillStyle='#10151b';c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
+ c.save();c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.clip();
+ if(moonTexture.complete && moonTexture.naturalWidth){
+   c.drawImage(moonTexture,-r,-r,2*r,2*r);
+   const a=2*Math.PI*phase/synodic;
+   const waxing=phase<=synodic/2;
+   const shift=(waxing?-1:1)*r*(1-Math.cos(a));
+   c.fillStyle='#05090e';c.beginPath();c.arc(shift,0,r,0,Math.PI*2);c.fill();
+ }else{
+   c.fillStyle='#cbd3da';c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
+ }
+ c.restore();
+ c.strokeStyle='#aebdca';c.lineWidth=Math.max(1,r*.025);c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
+ c.restore();
+}
+function drawSpaceMoon(c,x,y,r){
+ c.save();c.translate(x,y);
+ c.fillStyle='#10151b';c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
+ c.save();c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.clip();
+ if(moonTexture.complete && moonTexture.naturalWidth){
+   c.beginPath();c.rect(-r,-r,r,2*r);c.clip();
+   c.drawImage(moonTexture,-r,-r,2*r,2*r);
+ }
+ c.restore();c.strokeStyle='#aebdca';c.lineWidth=1;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();c.restore();
+}
+function drawOrbit(){
+ const W=orbit.width,H=orbit.height,cx=360,cy=315,rx=235,ry=220,ang=2*Math.PI*day/synodic-Math.PI/2;
+ o.clearRect(0,0,W,H);
+ // background stars
+ for(let i=0;i<42;i++){let x=(i*137+31)%W,y=(i*83+27)%H;o.fillStyle='rgba(190,215,235,.35)';o.fillRect(x,y,2,2);}
+ // Sun on left
+ let sg=o.createRadialGradient(65,315,4,65,315,52);sg.addColorStop(0,'#fffbd0');sg.addColorStop(.4,'#ffdc55');sg.addColorStop(1,'#e68c17');o.save();o.shadowColor='#ffc83d';o.shadowBlur=30;o.fillStyle=sg;o.beginPath();o.arc(65,315,43,0,Math.PI*2);o.fill();o.restore();
+ o.fillStyle='#f6d47f';o.font='bold 16px Arial';o.textAlign='center';o.fillText('SOLE',65,380);
+ // parallel sunlight rays
+ o.strokeStyle='rgba(255,215,100,.42)';o.lineWidth=2;for(let yy=235;yy<=395;yy+=35){o.beginPath();o.moveTo(112,yy);o.lineTo(220,yy);o.stroke();}
+ // Earth orbit
+ o.strokeStyle='#54758d';o.lineWidth=2;o.setLineDash([6,7]);o.beginPath();o.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);o.stroke();o.setLineDash([]);
+ // Earth
+ let eg=o.createRadialGradient(cx-12,cy-14,4,cx,cy,40);eg.addColorStop(0,'#7bd4ff');eg.addColorStop(.55,'#2587c1');eg.addColorStop(1,'#073b62');o.fillStyle=eg;o.beginPath();o.arc(cx,cy,40,0,Math.PI*2);o.fill();
+ o.fillStyle='#78b96a';o.beginPath();o.moveTo(cx-23,cy-18);o.quadraticCurveTo(cx-3,cy-34,cx+3,cy-10);o.lineTo(cx-6,cy+4);o.lineTo(cx-25,cy+7);o.closePath();o.fill();
+ o.fillStyle='#78b96a';o.beginPath();o.moveTo(cx+7,cy+4);o.quadraticCurveTo(cx+29,cy+4,cx+19,cy+24);o.lineTo(cx+7,cy+29);o.closePath();o.fill();
+ o.fillStyle='#e6f4fc';o.font='bold 15px Arial';o.fillText('TERRA',cx,cy+62);
+ // Moon position. angle 0 at new moon, on sunward side (left of Earth).
+ const theta=Math.PI+2*Math.PI*day/synodic,mx=cx+rx*Math.cos(theta),my=cy+ry*Math.sin(theta);
+ o.strokeStyle='#d4e2ed';o.lineWidth=1.5;o.beginPath();o.moveTo(cx,cy);o.lineTo(mx,my);o.stroke();
+ drawSpaceMoon(o,mx,my,17);
+ o.fillStyle='#f5f8fa';o.font='bold 13px Arial';o.fillText('LUNA',mx,my+31);
+ // direction marker
+ o.fillStyle='#aebfce';o.font='12px Arial';o.fillText('La metà illuminata è sempre rivolta verso il Sole',360,590);
+}
+function drawObserved(){
+ v.clearRect(0,0,obs.width,obs.height);
+ const W=obs.width,H=obs.height;
+ let g=v.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071522');g.addColorStop(1,'#132b40');v.fillStyle=g;v.fillRect(0,0,W,H);
+ // stars
+ for(let i=0;i<35;i++){v.fillStyle='rgba(210,225,240,.42)';v.beginPath();v.arc((i*71+25)%W,(i*113+30)%H,1.4,0,Math.PI*2);v.fill();}
+ v.fillStyle='#c8d6e0';v.font='14px Arial';v.textAlign='center';v.fillText('ASPETTO DELLA LUNA',W/2,54);
+ drawMoon(v,W/2,H*.49,Math.min(W,H)*.29,day);
+ v.fillStyle='#e8f0f6';v.font='bold 19px Arial';v.fillText(phases[phaseName()].name,W/2,H*.84);
+ v.fillStyle='#9fb3c3';v.font='13px Arial';v.fillText('vista dalla Terra',W/2,H*.89);
+}
+function update(){
+ const idx=phaseName(),p=phases[idx],illum=illumination()*100;
+ $('day').value=day;$('dayValue').textContent=day.toFixed(1).replace('.',',');
+ $('phaseValue').textContent=p.name;$('illum').textContent=Math.round(illum)+'%';
+ $('phaseTag').textContent=p.tag;$('phaseTitle').textContent=p.name;$('phaseText').textContent=p.text;$('phaseFact').textContent=p.fact;
+ drawOrbit();drawObserved();drawMoon(lm,80,80,73,day);
+ document.querySelectorAll('.phaseBtn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+}
+function selectPhase(i){stop();day=phases[i].angle/360*synodic;update();}
+function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;$('play').textContent='▶ Avvia rivoluzione';}
+function tick(t){if(!playing)return;if(!last)last=t;const dt=t-last;last=t;day+=dt/4500;if(day>=synodic)day-=synodic;update();raf=requestAnimationFrame(tick);}
+$('play').addEventListener('click',()=>{if(playing){stop();return;}playing=true;$('play').textContent='Ⅱ Pausa';last=0;raf=requestAnimationFrame(tick);});
+$('stop').addEventListener('click',()=>{stop();day=0;update();});
+$('prev').addEventListener('click',()=>{stop();day=(day- synodic/8+synodic)%synodic;update();});
+$('next').addEventListener('click',()=>{stop();day=(day+synodic/8)%synodic;update();});
+$('day').addEventListener('input',e=>{stop();day=Number(e.target.value);update();});
+$('reveal').addEventListener('click',()=>$('answer').classList.toggle('show'));
+const strip=$('phaseStrip');
+phases.forEach((p,i)=>{const b=document.createElement('button');b.className='phaseBtn';b.type='button';const c=document.createElement('canvas');c.width=80;c.height=80;drawMoon(c.getContext('2d'),40,40,34,p.angle/360*synodic);const s=document.createElement('span');s.textContent=p.name;b.append(c,s);b.addEventListener('click',()=>selectPhase(i));strip.appendChild(b);});
+update();
+</script></body></html>
