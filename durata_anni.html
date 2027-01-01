@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quanto dura un anno sui pianeti?</title>
+<style>
+:root{--bg:#071326;--panel:#10233d;--ink:#eef5ff;--muted:#a9bdd8;--gold:#ffc65b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061020,#102746);color:var(--ink);font-family:Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:22px}
+header{padding:20px 24px;border:1px solid #355477;border-radius:18px;background:#10233ddd;margin-bottom:16px}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}p{color:var(--muted);line-height:1.45;margin:6px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px}
+.panel{background:#0b1b31;border:1px solid #294666;border-radius:18px;padding:14px;box-shadow:0 10px 30px #0004}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:#030a18;touch-action:pan-y}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{border:1px solid #53749b;background:#183555;color:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.primary{background:#d99a32;color:#17120a;border-color:#ffc65b}
+button:focus,input:focus{outline:2px solid #ffc65b;outline-offset:2px}
+label{font-size:13px;color:var(--muted)}input[type=range]{accent-color:#ffc65b;min-width:120px;flex:1}
+.legend{font-size:12px;color:#a9bdd8;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.planet{padding:10px;border:1px solid #294666;border-radius:12px;background:#10233d;cursor:pointer}
+.planet.active{border-color:#ffc65b;background:#1a3452}
+.planet b{display:flex;align-items:center;gap:8px;font-size:14px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.num{font-size:20px;font-weight:800;color:#ffd27b;margin-top:6px}.small{font-size:11px;color:#a9bdd8}
+.info{margin-top:12px;padding:12px;border-radius:12px;background:#132b49;color:#dce9f8;line-height:1.5}
+.footer{font-size:12px;color:#93aac7;margin-top:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}main{padding:12px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main>
+<header><h1>Quanto dura un anno sugli altri pianeti?</h1>
+<p>Un anno è il tempo che un pianeta impiega per completare un'orbita intorno al Sole. Confronta le rivoluzioni: mentre la Terra compie un giro, quanti anni passano sugli altri pianeti?</p></header>
+<div class="layout">
+<section class="panel">
+<canvas id="sky" width="900" height="650" aria-label="Animazione del Sistema solare con i pianeti in orbita"></canvas>
+<div class="controls">
+<button class="primary" id="play">Ⅱ Pausa</button><button id="reset">↺ Azzera</button>
+<label for="speed">Velocità animazione</label><input id="speed" type="range" min=".2" max="5" step=".1" value="1"><span id="speedVal">1×</span>
+</div><div class="legend">Le orbite sono rappresentate in modo schematico e non in scala. Le velocità relative, invece, rispettano i periodi orbitali.</div>
+</section>
+<aside class="panel"><h2 style="margin:4px 0 12px">Anni trascorsi</h2><p>Numero di rivoluzioni completate da ciascun pianeta durante il tempo simulato.</p>
+<div class="grid" id="cards"></div>
+<div class="info" id="detail"><b>Terra</b><br>Un anno terrestre dura circa 365,25 giorni. Seleziona un pianeta per approfondire.</div>
+<div class="footer">I contatori indicano anni del singolo pianeta. Il tempo comune è espresso in anni terrestri.</div>
+</aside></div>
+</main>
+<script>
+const planets=[
+{name:"Mercurio",period:87.969,color:"#b9b8b2",r:58,size:5,desc:"È il pianeta più vicino al Sole. Completa un'orbita in circa 88 giorni terrestri: in un anno terrestre compie poco più di 4 rivoluzioni."},
+{name:"Venere",period:224.701,color:"#e8b66d",r:91,size:7,desc:"Venere impiega circa 225 giorni terrestri per orbitare intorno al Sole. In un anno terrestre compie circa 1,63 rivoluzioni."},
+{name:"Terra",period:365.256,color:"#4ca9ff",r:128,size:8,desc:"La Terra completa un'orbita in circa 365,25 giorni. Per definizione, un anno terrestre corrisponde a una sua rivoluzione."},
+{name:"Marte",period:686.98,color:"#e87952",r:166,size:6,desc:"Marte impiega circa 687 giorni terrestri per compiere un'orbita: il suo anno dura quasi 1,88 anni terrestri."},
+{name:"Giove",period:4332.59,color:"#d7b18b",r:211,size:13,desc:"Giove completa un'orbita in circa 11,86 anni terrestri. Durante un anno terrestre percorre solo una parte della sua orbita."},
+{name:"Saturno",period:10759.22,color:"#e7d19a",r:258,size:11,desc:"Saturno impiega circa 29,45 anni terrestri per completare un giro intorno al Sole."},
+{name:"Urano",period:30688.5,color:"#83d8df",r:302,size:9,desc:"Urano compie una rivoluzione in circa 84 anni terrestri."},
+{name:"Nettuno",period:60182,color:"#4b7cff",r:345,size:9,desc:"Nettuno è il pianeta più lontano dal Sole. Il suo anno dura circa 164,8 anni terrestri."}
+];
+let elapsed=0,playing=true,last=0,selected=2;
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+const cards=document.getElementById('cards');
+planets.forEach((p,i)=>{let el=document.createElement('div');el.className='planet'+(i===selected?' active':'');el.innerHTML=`<b><i class="dot" style="background:${p.color}"></i>${p.name}</b><div class="num" id="count${i}">0,00</div><div class="small">anni del pianeta</div>`;el.onclick=()=>select(i);cards.appendChild(el)});
+function select(i){selected=i;[...cards.children].forEach((e,j)=>e.classList.toggle('active',i===j));let p=planets[i];document.getElementById('detail').innerHTML=`<b>${p.name}</b><br>${p.desc}<br><br><b>Periodo orbitale:</b> ${p.period.toLocaleString('it-IT',{maximumFractionDigits:2})} giorni terrestri.`;draw()}
+function draw(){
+ const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2+8;ctx.clearRect(0,0,w,h);
+ // starfield deterministic
+ for(let i=0;i<115;i++){let x=(i*173+31)%w,y=(i*97+19)%h;ctx.fillStyle=`rgba(190,215,255,${.2+(i%5)*.12})`;ctx.fillRect(x,y,1.5,1.5)}
+ // orbital rings
+ planets.forEach((p,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,p.r,p.r*.57,0,0,Math.PI*2);ctx.strokeStyle=i===selected?'#ffd27b':'rgba(115,153,202,.28)';ctx.lineWidth=i===selected?2:1;ctx.stroke()});
+ let g=ctx.createRadialGradient(cx,cy,2,cx,cy,43);g.addColorStop(0,'#fff7b0');g.addColorStop(.18,'#ffc34f');g.addColorStop(1,'rgba(255,132,22,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,43,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffdc70';ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fill();
+ planets.forEach((p,i)=>{let angle=-Math.PI/2+2*Math.PI*elapsed*365.256/p.period;let x=cx+p.r*Math.cos(angle),y=cy+p.r*.57*Math.sin(angle);
+ if(i===5){ctx.strokeStyle='#cbb98b';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,17,5,angle,0,Math.PI*2);ctx.stroke()}
+ ctx.beginPath();ctx.arc(x,y,p.size+8,0,Math.PI*2);ctx.fillStyle=i===selected?'rgba(255,210,120,.2)':'rgba(255,255,255,.05)';ctx.fill();
+ ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();
+ if(i===selected){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,p.size+4,0,Math.PI*2);ctx.stroke()}
+ });
+ ctx.fillStyle='#dceaff';ctx.font='bold 18px Arial';ctx.textAlign='left';ctx.fillText('Tempo simulato',22,34);ctx.fillStyle='#ffd27b';ctx.font='bold 26px Arial';ctx.fillText(elapsed.toFixed(2).replace('.',',')+' anni terrestri',22,66);
+ ctx.font='13px Arial';ctx.fillStyle='#9fb7d5';ctx.fillText('Sole al centro · orbite schematiche',22,canvas.height-20);
+ planets.forEach((p,i)=>{let val=elapsed*365.256/p.period;document.getElementById('count'+i).textContent=val.toFixed(2).replace('.',',')});
+}
+function loop(t){if(last&&playing){let dt=Math.min((t-last)/1000,.05);elapsed+=dt*.10*Number(document.getElementById('speed').value)}last=t;draw();requestAnimationFrame(loop)}
+document.getElementById('play').onclick=()=>{playing=!playing;document.getElementById('play').textContent=playing?'Ⅱ Pausa':'▶ Avvia'};
+document.getElementById('reset').onclick=()=>{elapsed=0;draw()};
+document.getElementById('speed').oninput=e=>document.getElementById('speedVal').textContent=Number(e.target.value).toFixed(1)+'×';
+select(selected);requestAnimationFrame(loop);
+</script>
+<script>
+(function(){function findAPI(w){let n=0;while(w&&n<8){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++}return null}
+const api=findAPI(window);if(api){try{api.LMSInitialize('');api.LMSSetValue('cmi.core.lesson_status','completed');api.LMSCommit('')}catch(e){}}
+})();
+</script></body></html>
