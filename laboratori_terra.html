@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -8,236 +9,151 @@
 
 <style>
 :root {
-  --bg: #080b12;
-  --panel: #101827;
-  --gold: #d6ad61;
-  --gold-dark: #a87535;
-  --cream: #eee1c5;
-  --muted: #b8b2a5;
-  --line: rgba(214,173,97,.28);
+  --gold:#D6AD61;
+  --cream:#EEE1C5;
+  --muted:#B8B2A5;
 }
 
-* {
-  box-sizing: border-box;
-}
+* {box-sizing:border-box;}
 
 body {
-  margin: 0;
-  color: var(--cream);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0%, #17283c 0%, #080b12 68%);
-}
-
-.wrap {
-  width: min(1500px, calc(100% - 80px));
-  margin: auto;
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 10%,rgba(39,70,100,.48),transparent 55%),
+    linear-gradient(180deg,#17283C 0%,#101827 42%,#090B12 100%);
 }
 
 header {
-  border-bottom: 1px solid var(--line);
-  background: rgba(8,11,18,.72);
-}
-
-.top {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-
-.back {
-  color: var(--cream);
-  font-size: 12px;
-  text-decoration: none;
-  letter-spacing: .08em;
-}
-
-.back:hover {
-  color: var(--gold);
-}
-
-main {
-  padding: 72px 0 90px;
+  text-align:center;
+  padding:60px 20px 35px;
 }
 
 .eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  margin-bottom: 18px;
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:4px;
 }
 
 h1 {
-  font: normal clamp(38px, 6vw, 58px)/1.1 Georgia, serif;
-  margin: 0 0 20px;
-  color: var(--cream);
+  color:var(--gold);
+  font-size:clamp(36px,5vw,54px);
+  font-weight:normal;
+  margin:18px 0;
+}
+
+.subtitle {
+  max-width:720px;
+  margin:auto;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+
+.container {
+  max-width:1050px;
+  margin:25px auto 70px;
+  padding:0 25px;
+}
+
+.section-title {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:normal;
+  margin:30px 0 12px;
 }
 
 .intro {
-  max-width: 760px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.85;
-  margin: 0;
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  margin-bottom:30px;
 }
 
-.rule {
-  height: 1px;
-  background: linear-gradient(90deg, var(--gold-dark), transparent);
-  margin: 42px 0;
+.labs {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
 }
 
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
+.lab {
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(145deg,#1B3048,#101827);
+  border:1px solid rgba(168,117,53,.65);
+  padding:28px;
+  min-height:225px;
+  transition:.25s;
 }
 
-.section-head h2 {
-  font: normal 27px Georgia, serif;
-  color: var(--gold);
-  margin: 0;
+.lab:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
 }
 
-.section-head span {
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
+.number {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
 }
 
-/* GRIGLIA DEI LABORATORI */
-
-.lab-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 30px;
+.lab h2 {
+  color:var(--cream);
+  font-size:23px;
+  font-weight:normal;
+  margin:22px 0 12px;
 }
 
-/* CARD */
-
-.lab-card,
-.lab-card:visited {
-  display: block;
-  min-height: 360px;
-  padding: 42px;
-  background: linear-gradient(145deg, #17283c, #101827);
-  border: 1px solid rgba(214,173,97,.55);
-  color: var(--cream);
-  text-decoration: none;
-  transition: .3s ease;
+.lab p {
+  color:var(--muted);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.7;
 }
 
-.lab-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-3px);
+.lab a {
+  display:inline-block;
+  margin-top:auto;
+  padding-top:18px;
+  color:var(--gold);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
-.lab-number {
-  color: var(--gold);
-  font-size: 15px;
-  font-weight: bold;
-  letter-spacing: .22em;
-  margin-bottom: 30px;
+.lab a:hover {
+  color:var(--cream);
 }
 
-.lab-symbol {
-  color: var(--gold);
-  font-size: 32px;
-  margin-bottom: 18px;
-}
-
-.lab-card h3 {
-  color: var(--cream);
-  font-family: Georgia, serif;
-  font-size: 32px;
-  font-weight: normal;
-  margin: 0 0 22px;
-}
-
-.lab-card p {
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.8;
-  margin: 0 0 30px;
-}
-
-.lab-card .more {
-  display: inline-block;
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  text-decoration: none;
+.back {
+  display:inline-block;
+  margin-top:45px;
+  color:var(--gold);
+  text-decoration:none;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  letter-spacing:1px;
 }
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 24px 0;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid rgba(168,117,53,.3);
+  color:var(--muted);
+  font-size:12px;
 }
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-/* DISPOSITIVI MOBILI */
-
-@media (max-width: 700px) {
-  .wrap {
-    width: calc(100% - 36px);
-  }
-
-  .lab-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .lab-card {
-    min-height: 300px;
-    padding: 28px;
-  }
-
-  .lab-card h3 {
-    font-size: 26px;
-  }
-
-  .lab-card p {
-    font-size: 16px;
-  }
-
-  .top {
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
-    padding: 17px 0;
-  }
-
-  main {
-    padding: 48px 0 65px;
-  }
-
-  .section-head {
-    align-items: flex-start;
-    flex-direction: column;
+@media(max-width:700px) {
+  .labs {
+    grid-template-columns:1fr;
   }
 }
 </style>
@@ -246,59 +162,49 @@ footer {
 <body>
 
 <header>
-  <div class="wrap top">
-    <div class="brand">Prof. James Maximus Carter · Science Academy</div>
-    <a class="back" href="index.html">← Torna alla home</a>
-  </div>
+  <div class="eyebrow">SCIENCE ACADEMY · LABORATORI</div>
+  <h1>Scienze della Terra</h1>
+  <p class="subtitle">
+    Osserva, sperimenta e scopri il nostro pianeta.
+    Esplora i fenomeni geologici, i materiali che costituiscono
+    la Terra e i processi che modellano il paesaggio.
+  </p>
 </header>
 
-<main class="wrap">
+<main class="container">
 
-  <div class="eyebrow">Laboratori interattivi · 01</div>
-
-  <h1>Scienze della Terra</h1>
+  <h2 class="section-title">I nostri laboratori</h2>
 
   <p class="intro">
-    Osserva, sperimenta e scopri il nostro pianeta. Esplora i fenomeni
-    geologici, i materiali che costituiscono la Terra e i processi
-    che modellano il paesaggio attraverso attività e laboratori interattivi.
+    Esplorazione · Osservazione · Scoperta
   </p>
 
-  <div class="rule"></div>
+  <div class="labs">
 
-  <div class="section-head">
-    <h2>I nostri laboratori</h2>
-    <span>Esplorazione · Osservazione · Scoperta</span>
-  </div>
+    <div class="lab">
+      <div class="number">01 / SISTEMA SOLARE</div>
 
-  <div class="lab-grid">
-
-    <a href="durata_anni.html" class="lab-card">
-
-      <div class="lab-number">01 / SISTEMA SOLARE</div>
-
-      <div class="lab-symbol">◎</div>
-
-      <h3>La durata degli anni sui pianeti</h3>
+      <h2>La durata degli anni sui pianeti</h2>
 
       <p>
         Scopri quanto dura un anno su ciascun pianeta
         e confronta i tempi di rivoluzione intorno al Sole.
       </p>
 
-      <span class="more">ENTRA NEL LABORATORIO →</span>
-
-    </a>
+      <a href="durata_anni.html">
+        ENTRA NEL LABORATORIO →
+      </a>
+    </div>
 
   </div>
+
+  <a class="back" href="index.html">← TORNA ALLA HOME</a>
 
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <span>← Torna ai laboratori</span>
-    <span>Prof. James Maximus Carter Science Academy · Esplorare · Osservare · Comprendere</span>
-  </div>
+  Prof. James Maximus Carter Science Academy ·
+  Esplorare · Osservare · Comprendere
 </footer>
 
 </body>
