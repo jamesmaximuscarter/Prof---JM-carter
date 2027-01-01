@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L’atmosfera terrestre e le finestre dello spettro elettromagnetico</title>
+<style>
+:root{--bg:#071522;--panel:#10283a;--panel2:#15354b;--gold:#e8bd59;--text:#eef5fa;--muted:#b7c8d5;--line:#31536a}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#06111c,#0b2233 55%,#071522);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+main{max-width:1450px;margin:auto;padding:22px}
+header{padding:10px 4px 20px} h1{font-size:clamp(25px,3vw,40px);margin:0 0 8px;color:#f3cc70;letter-spacing:.2px}
+header p{margin:0;color:var(--muted);font-size:17px;line-height:1.45}
+section{background:rgba(13,34,49,.92);border:1px solid #29485d;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 12px 30px #0004}
+h2{font-size:clamp(21px,2.2vw,29px);margin:0 0 8px;color:#f2ca6c}
+.intro{color:var(--muted);line-height:1.5;margin:0 0 15px}
+.visual{position:relative;max-width:980px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid #49667a;background:#061522}
+.visual img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;width:23px;height:23px;border:3px solid #fff;border-radius:50%;background:#e8bd59;box-shadow:0 0 0 5px #e8bd5940,0 0 18px #f8d77d;transform:translate(-50%,-50%);cursor:pointer;padding:0}
+.hotspot:hover,.hotspot:focus{transform:translate(-50%,-50%) scale(1.25);outline:2px solid white;outline-offset:3px}
+.hotspot span{position:absolute;left:28px;top:-7px;white-space:nowrap;background:#092033eF;color:#fff;padding:6px 9px;border-radius:7px;font-size:13px;font-weight:bold;border:1px solid #e8bd59}
+.info{max-width:980px;margin:14px auto 0;background:#0a1c2a;border:1px solid #42627a;border-left:5px solid var(--gold);border-radius:12px;padding:15px 18px;min-height:110px}
+.info h3{margin:0 0 7px;color:#f3cf78;font-size:21px}.info p{margin:6px 0;line-height:1.5;color:#e3edf4}.tag{display:inline-block;background:#1d4056;border:1px solid #42677d;border-radius:20px;padding:4px 10px;margin:3px 5px 3px 0;color:#d9e8f2;font-size:13px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+button{border:1px solid #dcb75d;border-radius:9px;padding:11px 17px;background:#d9ae4c;color:#102334;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:#17384e;color:#eef5fa;border-color:#54758a}button:hover{filter:brightness(1.12)}button:focus{outline:3px solid #fff;outline-offset:2px}
+.spectrum-wrap{position:relative;max-width:1150px;margin:auto;border:1px solid #49667a;border-radius:12px;overflow:hidden}
+.spectrum-wrap img{display:block;width:100%;height:auto}
+.band{position:absolute;top:7%;height:68%;border:2px solid transparent;background:transparent;cursor:pointer;border-radius:8px}
+.band:hover,.band:focus{border-color:#fff;background:#ffffff16;outline:none}
+.band:after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff18}
+.particle-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:9px;height:9px;border-radius:50%;box-shadow:0 0 12px currentColor;animation:fall 1.9s linear forwards}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--travel));opacity:0}}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:12px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.notice{max-width:1150px;margin:10px auto 0;color:#b9cad6;font-size:13px;line-height:1.45}
+.footer{color:#91a9b8;font-size:12px;text-align:center;padding:8px}
+@media(max-width:650px){main{padding:10px}.visual .hotspot span{font-size:10px}.hotspot{width:18px;height:18px}.info{padding:12px}.band{top:8%;height:66%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>L’atmosfera terrestre</h1>
+<p>Uno scudo protettivo e un filtro selettivo: scopri i suoi strati e come lascia passare alcune radiazioni elettromagnetiche, mentre ne blocca altre.</p>
+</header>
+
+<section>
+<h2>1 · Gli strati dell’atmosfera</h2>
+<p class="intro">Seleziona i punti luminosi sull’immagine per esplorare i diversi strati. Le quote sono indicative: lo spessore degli strati varia con la latitudine e con le condizioni atmosferiche.</p>
+<div class="visual" id="atmoVisual">
+<img src="assets/atmosfera.png" alt="Illustrazione degli strati dell'atmosfera terrestre">
+<button class="hotspot" style="left:48%;top:91%" data-layer="troposfera" aria-label="Troposfera"><span>Troposfera</span></button>
+<button class="hotspot" style="left:48%;top:72%" data-layer="stratosfera" aria-label="Stratosfera"><span>Stratosfera</span></button>
+<button class="hotspot" style="left:48%;top:52%" data-layer="mesosfera" aria-label="Mesosfera"><span>Mesosfera</span></button>
+<button class="hotspot" style="left:48%;top:34%" data-layer=" termosfera" aria-label="Termosfera"><span>Termosfera</span></button>
+<button class="hotspot" style="left:48%;top:12%" data-layer="esosfera" aria-label="Esosfera"><span>Esosfera</span></button>
+</div>
+<div class="info" id="layerInfo" aria-live="polite">
+<h3>Seleziona uno strato</h3><p>Scoprirai quota, caratteristiche e fenomeni che avvengono in quella regione dell’atmosfera.</p>
+</div>
+</section>
+
+<section>
+<h2>2 · Le finestre dello spettro elettromagnetico</h2>
+<p class="intro">Premi “Avvia il viaggio delle radiazioni”: i punti colorati rappresentano radiazioni che attraversano l’atmosfera. Alcune raggiungono il suolo, altre vengono assorbite o fortemente attenuate. Poi seleziona una fascia verticale per approfondire.</p>
+<div class="controls"><button id="start">▶ Avvia il viaggio delle radiazioni</button><button class="secondary" id="clear">↺ Ripristina</button></div>
+<div class="spectrum-wrap" id="spectrum">
+<img src="assets/spettro.png" alt="Schema delle finestre atmosferiche dello spettro elettromagnetico">
+<div class="particle-layer" id="particles"></div>
+<button class="band" style="left:10.5%;width:9%; " data-band="radio" aria-label="Onde radio"></button>
+<button class="band" style="left:20.5%;width:12.5%" data-band="microonde" aria-label="Microonde"></button>
+<button class="band" style="left:33%;width:12.5%" data-band="infrarosso" aria-label="Infrarosso"></button>
+<button class="band" style="left:45.5%;width:9.5%" data-band="visibile" aria-label="Luce visibile"></button>
+<button class="band" style="left:55%;width:8.5%" data-band="uva" aria-label="Ultravioletto UVA"></button>
+<button class="band" style="left:63.5%;width:8.5%" data-band="uvb" aria-label="Ultravioletto UVB"></button>
+<button class="band" style="left:72%;width:8.5%" data-band="uvc" aria-label="Ultravioletto UVC"></button>
+<button class="band" style="left:80.5%;width:9.5%" data-band="x" aria-label="Raggi X"></button>
+<button class="band" style="left:90%;width:9.5%" data-band="gamma" aria-label="Raggi gamma"></button>
+</div>
+<div class="legend"><span><i class="dot" style="background:#38c9ff"></i>Onde radio / microonde</span><span><i class="dot" style="background:#ff725f"></i>Infrarosso</span><span><i class="dot" style="background:#ffe45c"></i>Visibile</span><span><i class="dot" style="background:#c78aff"></i>Ultravioletto</span><span><i class="dot" style="background:#e7f2ff"></i>Raggi X e gamma</span></div>
+<div class="info" id="bandInfo" aria-live="polite">
+<h3>Seleziona una fascia dello spettro</h3><p>Scoprirai quali radiazioni attraversano l’atmosfera, quali vengono assorbite e quali effetti hanno sulla vita e sulle osservazioni scientifiche.</p>
+</div>
+<p class="notice">Nota scientifica: lo schema è qualitativo. La trasmissione dipende dalla lunghezza d’onda, dalla quantità di vapore acqueo, dalle nubi, dai gas atmosferici e dalle condizioni dell’atmosfera. Le finestre non sono intervalli netti e uniformi.</p>
+</section>
+<div class="footer">Laboratorio digitale di Scienze · Atmosfera e radiazioni elettromagnetiche</div>
+</main>
+<script>
+const layers={
+troposfera:{title:"Troposfera",alt:"Dal suolo a circa 8–18 km (in media 0–12 km).",body:"È lo strato più basso e contiene la maggior parte dell’aria e quasi tutto il vapore acqueo. Qui si formano nuvole, piogge, venti e temporali: è lo strato in cui viviamo e respiriamo. La temperatura in genere diminuisce salendo.",tags:["Tempo atmosferico","Nuvole e precipitazioni","Aria per la vita"]},
+stratosfera:{title:"Stratosfera",alt:"Da circa 12 km fino a 50 km.",body:"L’aria è più stabile e la temperatura aumenta con la quota perché l’ozono assorbe parte della radiazione ultravioletta solare. Qui si trova lo strato di ozono, fondamentale per schermare gran parte degli UVB e quasi tutti gli UVC.",tags:["Strato di ozono","Assorbimento UV","Aria stabile"]},
+mesosfera:{title:"Mesosfera",alt:"Da circa 50 a 85 km.",body:"È una regione molto fredda. Molte meteore diventano visibili perché si riscaldano e si disgregano incontrando l’atmosfera. Nella parte alta si possono formare nubi nottilucenti.",tags:["Meteore","Temperature molto basse","Nubi nottilucenti"]},
+termosfera:{title:"Termosfera",alt:"Da circa 85 km a diverse centinaia di chilometri.",body:"Assorbe radiazioni solari molto energetiche, soprattutto raggi X e ultravioletti estremi. La temperatura cinetica può diventare molto elevata, ma l’aria è estremamente rarefatta. Qui si verificano molte aurore polari e orbitano alcuni satelliti e la Stazione Spaziale Internazionale.",tags:["Aurore polari","Gas ionizzati","Satelliti in orbita bassa"]},
+esosfera:{title:"Esosfera",alt:"Regione più esterna, che sfuma gradualmente nello spazio.",body:"È composta da gas estremamente rarefatti, soprattutto idrogeno ed elio. Le particelle possono percorrere grandi distanze senza urtarsi. Non esiste un confine netto: l’esosfera sfuma progressivamente nello spazio.",tags:["Gas rarissimi","Transizione verso lo spazio","Confine non netto"]}
+};
+document.querySelectorAll(".hotspot").forEach(b=>b.addEventListener("click",()=>{const d=layers[b.dataset.layer.trim()];document.getElementById("layerInfo").innerHTML=`<h3>${d.title}</h3><p><b>Quota indicativa:</b> ${d.alt}</p><p>${d.body}</p><div>${d.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>`;}));
+const bands={
+radio:{title:"Onde radio",range:"Lunghezze d’onda maggiori di circa 1 m (la banda radio è molto più ampia).",pass:"Molte onde radio attraversano l’atmosfera e raggiungono il suolo; alcune frequenze vengono riflesse o assorbite dalla ionosfera o attenuate da gas e pioggia.",good:"Permettono comunicazioni radio, navigazione e radioastronomia da Terra.",bad:"Le interferenze artificiali possono disturbare le osservazioni; non tutte le frequenze attraversano l’atmosfera allo stesso modo."},
+microonde:{title:"Microonde",range:"Circa 1 m – 1 mm nello schema.",pass:"Esistono finestre atmosferiche in cui le microonde passano abbastanza bene. Il vapore acqueo e l’ossigeno assorbono però specifiche bande.",good:"Sono utili per radar, telecomunicazioni, osservazioni meteorologiche e studio della radiazione cosmica di fondo.",bad:"L’assorbimento da parte del vapore acqueo può attenuare i segnali; per alcune osservazioni servono siti elevati e asciutti."},
+infrarosso:{title:"Infrarosso",range:"Circa 1 mm – 700 nm nello schema.",pass:"L’atmosfera assorbe molte lunghezze d’onda infrarosse, soprattutto per effetto del vapore acqueo e della CO₂. Esistono alcune finestre in cui una parte della radiazione passa.",good:"L’assorbimento infrarosso contribuisce a trattenere calore e a mantenere la Terra abitabile; alcune finestre permettono osservazioni astronomiche da terra.",bad:"L’effetto serra naturale è indispensabile, ma l’aumento dei gas serra intensifica il riscaldamento. Per molte bande IR occorrono telescopi in alta quota o nello spazio."},
+visibile:{title:"Luce visibile",range:"Circa 700–400 nm.",pass:"L’atmosfera è relativamente trasparente a gran parte della luce visibile: una buona parte della radiazione solare raggiunge la superficie.",good:"Fornisce energia per la fotosintesi e consente la visione; rende possibili le osservazioni con telescopi ottici da terra.",bad:"Nubi, aerosol e inquinamento diffondono o assorbono la luce e riducono la visibilità astronomica e terrestre."},
+uva:{title:"Ultravioletto UVA",range:"Circa 400–315 nm.",pass:"Una parte consistente degli UVA attraversa l’atmosfera e raggiunge la superficie.",good:"Piccole quantità di UV fanno parte dell’ambiente naturale e partecipano a processi biologici; gli UVA sono usati anche in applicazioni tecniche.",bad:"L’esposizione eccessiva contribuisce all’invecchiamento della pelle e aumenta il rischio di danni cutanei e oculari."},
+uvb:{title:"Ultravioletto UVB",range:"Circa 315–280 nm.",pass:"Gran parte degli UVB viene assorbita dall’ozono, ma una parte raggiunge il suolo; la quantità varia con ozono, Sole, quota e nuvolosità.",good:"Una quantità limitata di UVB permette alla pelle di produrre vitamina D.",bad:"L’eccesso provoca scottature e danni al DNA e aumenta il rischio di tumori della pelle e lesioni oculari."},
+uvc:{title:"Ultravioletto UVC",range:"Circa 280–100 nm nello schema.",pass:"È assorbito quasi completamente da ossigeno e ozono nell’atmosfera e normalmente non raggiunge la superficie terrestre.",good:"Le sorgenti UVC artificiali, se usate in modo controllato e schermato, possono disinfettare aria e superfici.",bad:"È molto dannoso per pelle e occhi: non bisogna esporsi direttamente a sorgenti UVC artificiali."},
+x:{title:"Raggi X",range:"Circa 10–0,01 nm nello schema.",pass:"L’atmosfera assorbe quasi completamente i raggi X provenienti dallo spazio; per osservarli servono strumenti su satelliti o palloni ad alta quota.",good:"In medicina, con dosi controllate, permettono di ottenere immagini dell’interno del corpo; in astronomia rivelano fenomeni molto energetici.",bad:"Sono radiazioni ionizzanti: esposizioni non necessarie possono danneggiare cellule e DNA."},
+gamma:{title:"Raggi gamma",range:"Lunghezze d’onda inferiori a circa 0,01 nm nello schema.",pass:"I raggi gamma cosmici vengono assorbiti nell’atmosfera. Per questo l’astronomia gamma richiede osservatori spaziali o tecniche indirette da terra.",good:"Sono utili in medicina nucleare e nella ricerca di fenomeni cosmici estremamente energetici.",bad:"Sono molto penetranti e ionizzanti; dosi elevate possono danneggiare i tessuti viventi."}
+};
+document.querySelectorAll(".band").forEach(b=>b.addEventListener("click",()=>{const d=bands[b.dataset.band];document.getElementById("bandInfo").innerHTML=`<h3>${d.title}</h3><p><b>Lunghezza d’onda:</b> ${d.range}</p><p><b>Che cosa fa l’atmosfera:</b> ${d.pass}</p><p><b>Vantaggi:</b> ${d.good}</p><p><b>Rischi o limiti:</b> ${d.bad}</p>`;}));
+const colors={radio:"#38c9ff",microonde:"#258eff",infrarosso:"#ff725f",visibile:"#ffe45c",uva:"#b982ff",uvb:"#d58bff",uvc:"#e5baff",x:"#e7f2ff",gamma:"#ffffff"};
+const passCounts={radio:7,microonde:4,infrarosso:3,visibile:9,uva:7,uvb:2,uvc:0,x:0,gamma:0};
+const ranges={radio:[10.5,19.5],microonde:[20.5,33],infrarosso:[33,45.5],visibile:[45.5,55],uva:[55,63.5],uvb:[63.5,72],uvc:[72,80.5],x:[80.5,90],gamma:[90,99]};
+let timers=[];
+function run(){clear();const layer=document.getElementById("particles");Object.keys(colors).forEach(key=>{const [x1,x2]=ranges[key];for(let i=0;i<9;i++){const p=document.createElement("i");p.className="particle";p.style.color=colors[key];p.style.background=colors[key];p.style.left=(x1+Math.random()*(x2-x1))+"%";p.style.top="19%";p.style.animationDelay=(Math.random()*.8)+"s";p.style.setProperty("--travel","58vh");if(i>=passCounts[key]){p.style.setProperty("--travel",(12+Math.random()*18)+"vh");p.style.animationDuration="1.2s";}layer.appendChild(p);}});document.getElementById("bandInfo").innerHTML="<h3>Osserva il risultato</h3><p>I punti che arrivano in basso rappresentano radiazioni che attraversano almeno in parte l’atmosfera. Quelli che si fermano rappresentano radiazioni assorbite o fortemente attenuate. La quantità mostrata è simbolica e non rappresenta una misura reale.</p>";}
+function clear(){document.getElementById("particles").innerHTML="";}
+document.getElementById("start").addEventListener("click",run);document.getElementById("clear").addEventListener("click",()=>{clear();document.getElementById("bandInfo").innerHTML="<h3>Seleziona una fascia dello spettro</h3><p>Premi una fascia verticale per conoscere la radiazione, la trasmissione atmosferica e gli effetti sulla vita.</p>";});
+</script>
+<script>
+(function(){var done=false;function scorm(){try{var w=window,api=null;while(w&&!api){if(w.API)api=w.API;else if(w.parent===w)break;else w=w.parent;}if(api){api.LMSInitialize("");api.LMSSetValue("cmi.core.lesson_status","completed");api.LMSCommit("");api.LMSFinish("");done=true;}}catch(e){}}window.addEventListener("beforeunload",function(){if(!done)scorm();});window.addEventListener("load",scorm);})();
+</script>
+</body></html>
