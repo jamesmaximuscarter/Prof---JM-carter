@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terremoto – viaggio delle onde sismiche</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07121d;color:#eef5fb;font-family:Arial,Helvetica,sans-serif}
+header{text-align:center;padding:17px 14px 9px}h1{margin:0;color:#f0c66b;font-size:clamp(22px,3vw,31px)}header p{margin:7px auto 0;color:#bdcbd7;font-size:14px;max-width:950px;line-height:1.45}
+main{max-width:1220px;margin:auto;padding:8px 14px 24px}.intro{max-width:1000px;margin:6px auto 13px;color:#d4e0e9;line-height:1.5;font-size:14px;text-align:center}
+.panel{background:linear-gradient(145deg,#13283a,#0b1927);border:1px solid #2c465c;border-radius:14px;padding:12px;box-shadow:0 10px 28px #0005}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.view{background:#081725;border:1px solid #304b62;border-radius:11px;overflow:hidden;min-width:0}.view h2{margin:0;padding:11px 13px 4px;color:#f0c66b;font-size:16px}
+canvas{display:block;width:100%;height:auto}.scene canvas{aspect-ratio:760/460}.seismo canvas{aspect-ratio:650/460}
+.caption{padding:5px 12px 10px;color:#afc0ce;font-size:12px;line-height:1.4;text-align:center}
+.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:13px 0 7px}
+button{border:0;border-radius:8px;padding:10px 15px;background:#e4b958;color:#15202a;font-size:13px;font-weight:bold;cursor:pointer}
+button.secondary{background:#263e53;color:#f1f6fa;border:1px solid #50677d}
+.range{display:flex;align-items:center;gap:10px;max-width:720px;margin:11px auto;color:#c8d6e0;font-size:12px}.range input{flex:1;accent-color:#e8bc5c}
+.status{max-width:950px;margin:10px auto 0;text-align:center;color:#f5d27d;font-weight:bold;font-size:14px;min-height:20px}
+.waveLegend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:8px 0;color:#c7d5df;font-size:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.card{background:#102437;border:1px solid #304b62;border-radius:11px;padding:12px;opacity:.62;transition:opacity .2s,border .2s}
+.card.active{opacity:1;border:2px solid #e8c36b;background:#1a3348}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:4px 0;color:#d6e2eb;font-size:13px;line-height:1.45}
+.card .motion{color:#f4d17c;font-weight:bold}
+.fact{margin:14px auto 0;max-width:1000px;padding:13px 16px;background:#102437;border-left:3px solid #e6bd60;border-radius:8px;color:#dce7ef;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#8da1b1;font-size:11px;line-height:1.4;margin:13px 0 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.card{padding:10px}.scene canvas,.seismo canvas{aspect-ratio:760/460}}
+</style></head>
+<body>
+<header><h1>Terremoto: il viaggio delle onde sismiche</h1><p>Dalla frattura in profondità al movimento del terreno: osserva come arrivano le onde P, S e di superficie e come le registra un sismografo.</p></header>
+<main>
+<p class="intro">Un terremoto libera energia nel <b>ipocentro</b>. Le onde si propagano in tutte le direzioni: le onde P arrivano per prime, poi le onde S; le onde di superficie si propagano lungo la superficie terrestre e spesso producono le oscillazioni più ampie.</p>
+<section class="panel">
+<div class="grid">
+<div class="view scene"><h2>1 · Dall'ipocentro alla superficie</h2><canvas id="scene" width="760" height="460"></canvas><div class="caption">P e S viaggiano nel sottosuolo; le onde superficiali corrono lungo il terreno fino alla casa. Movimenti amplificati.</div></div>
+<div class="view seismo"><h2>2 · Il sismogramma si costruisce</h2><canvas id="seismo" width="650" height="460"></canvas><div class="caption">Il sismografo registra il movimento del suolo nel tempo: le oscillazioni diventano progressivamente più ampie.</div></div>
+</div>
+<div class="waveLegend"><span><i class="dot" style="background:#57c6ed"></i>Onde P · longitudinali</span><span><i class="dot" style="background:#f0a34d"></i>Onde S · trasversali</span><span><i class="dot" style="background:#d77de0"></i>Onde superficiali</span></div>
+<div class="controls"><button id="play">▶ Avvia il terremoto</button><button id="pause" class="secondary">Ⅱ Pausa</button><button id="reset" class="secondary">↺ Ricomincia</button><button id="step" class="secondary">Avanza fase →</button></div>
+<div class="range"><span>Inizio</span><input id="progress" type="range" min="0" max="1000" value="0"><span>Fine</span><b id="time">0,0 s</b></div>
+<div class="status" id="status">Pronto: premi “Avvia il terremoto” per osservare l'arrivo delle onde.</div>
+<div class="cards">
+<div class="card" id="cardP"><h3 style="color:#57c6ed">1 · Onde P</h3><p class="motion">Arrivano per prime</p><p>Le particelle oscillano avanti e indietro nella stessa direzione in cui l'onda si propaga: il materiale si comprime e si dilata.</p><p><b>Effetto sulla casa:</b> piccoli sobbalzi e spinte rapide.</p></div>
+<div class="card" id="cardS"><h3 style="color:#f0a34d">2 · Onde S</h3><p class="motion">Arrivano dopo le P</p><p>Le particelle oscillano perpendicolarmente alla direzione di propagazione: il terreno viene scosso lateralmente o verticalmente.</p><p><b>Effetto sulla casa:</b> oscillazioni laterali e verticali più marcate.</p></div>
+<div class="card" id="cardSurf"><h3 style="color:#d77de0">3 · Onde di superficie</h3><p class="motion">Arrivano per ultime</p><p>Si propagano vicino alla superficie. Le onde di Rayleigh producono un movimento ondulatorio, mentre le Love scuotono lateralmente.</p><p><b>Effetto sulla casa:</b> oscillazioni ampie, ondulatorie e prolungate.</p></div>
+</div>
+<div class="fact"><b>Da ricordare:</b> P significa primarie perché sono le più veloci; S significa secondarie perché arrivano dopo. Le onde P e S attraversano l'interno della Terra. Quando l'energia raggiunge la superficie, genera onde superficiali che si propagano lungo il terreno verso gli edifici. Non tutti i terremoti producono lo stesso scuotimento: intensità e durata dipendono anche da distanza, terreno ed edificio.</div>
+</section>
+<footer>Animazione didattica schematica, non in scala. Le ampiezze e i tempi sono scelti per distinguere chiaramente le tre fasi; nella realtà i segnali si sovrappongono e le onde arrivano da più direzioni.</footer>
+</main>
+<script>
+const sc=document.getElementById('scene'),s=sc.getContext('2d'),wc=document.getElementById('seismo'),w=wc.getContext('2d');
+const $=id=>document.getElementById(id);
+let t=0,playing=false,raf=0,last=0;
+const duration=30;
+function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function pulse(x,center,width){return Math.exp(-Math.pow((x-center)/width,2))}
+function drawScene(){
+ const W=sc.width,H=sc.height,ground=190,focus={x:170,y:355},station={x:575,y:ground-7};
+ s.clearRect(0,0,W,H);
+ const bg=s.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#102b40');bg.addColorStop(.42,'#17364a');bg.addColorStop(.421,'#263f4c');bg.addColorStop(1,'#101d2a');s.fillStyle=bg;s.fillRect(0,0,W,H);
+ // ground and strata
+ s.fillStyle='#49604f';s.fillRect(0,ground,W,20);s.fillStyle='#493f36';s.fillRect(0,ground+20,W,H-ground-20);
+ s.strokeStyle='rgba(222,190,135,.22)';s.lineWidth=2;for(let y=245;y<440;y+=48){s.beginPath();s.moveTo(0,y);s.quadraticCurveTo(300,y-12,W,y+5);s.stroke();}
+ s.strokeStyle='#a7c7d4';s.lineWidth=2;s.beginPath();s.moveTo(0,ground);s.lineTo(W,ground);s.stroke();
+ s.fillStyle='#d9e8ef';s.font='13px Arial';s.fillText('SUPERFICIE TERRESTRE',15,ground-10);
+ // Fault line
+ s.strokeStyle='#e8a36a';s.lineWidth=3;s.beginPath();s.moveTo(145,ground+20);s.lineTo(188,ground+95);s.lineTo(150,ground+165);s.stroke();
+ // Focus / epicenter
+ s.fillStyle='#ffcf65';s.beginPath();s.arc(focus.x,focus.y,8,0,Math.PI*2);s.fill();s.strokeStyle='#ffcf65';s.lineWidth=1.5;s.beginPath();s.arc(focus.x,focus.y,15,0,Math.PI*2);s.stroke();
+ s.fillStyle='#fff0c3';s.font='bold 13px Arial';s.fillText('IPOCENTRO',focus.x-40,focus.y+30);
+ s.fillStyle='#fff0c3';s.fillText('EPICENTRO',focus.x-42,ground-16);s.beginPath();s.moveTo(focus.x,ground);s.lineTo(focus.x,focus.y-10);s.strokeStyle='#d7bd85';s.setLineDash([4,5]);s.stroke();s.setLineDash([]);
+ // Fronti delle onde P e S: visibili esclusivamente all'interno della Terra.
+ // Il clipping impedisce che i fronti attraversino il cielo sopra la superficie.
+ s.save();s.beginPath();s.rect(0,ground,W,H-ground);s.clip();
+ const pR=20+t*16, sR=Math.max(0,(t-5)*12);
+ if(t>0){s.strokeStyle='#57c6ed';s.lineWidth=3;s.beginPath();s.ellipse(focus.x,focus.y,pR,pR*.68,0,0,Math.PI*2);s.stroke();}
+ if(t>5){s.strokeStyle='#f0a34d';s.lineWidth=3;s.beginPath();s.ellipse(focus.x,focus.y,sR,sR*.68,0,0,Math.PI*2);s.stroke();}
+ s.restore();
+ // Le onde P e S attraversano il sottosuolo: i loro raggi non passano mai nel cielo.
+ s.save();s.beginPath();s.rect(0,ground,W,H-ground);s.clip();
+ s.lineWidth=3;
+ if(t>0){
+   s.strokeStyle='rgba(87,198,237,.9)';s.beginPath();s.moveTo(focus.x,focus.y);s.quadraticCurveTo(365,ground+80,station.x,ground+2);s.stroke();
+   const q=Math.min(1,t/11),px=focus.x+(station.x-focus.x)*q,py=focus.y+(ground+2-focus.y)*q+Math.sin(q*Math.PI)*42;
+   s.fillStyle='#57c6ed';s.beginPath();s.arc(px,py,6,0,Math.PI*2);s.fill();
+ }
+ if(t>5){
+   s.strokeStyle='rgba(240,163,77,.85)';s.setLineDash([7,5]);s.beginPath();s.moveTo(focus.x,focus.y);s.quadraticCurveTo(355,ground+145,station.x,ground+2);s.stroke();s.setLineDash([]);
+   const q=Math.min(1,(t-5)/14),px=focus.x+(station.x-focus.x)*q,py=focus.y+(ground+2-focus.y)*q+Math.sin(q*Math.PI)*85;
+   s.fillStyle='#f0a34d';s.beginPath();s.arc(px,py,6,0,Math.PI*2);s.fill();
+ }
+ s.restore();
+ // Le onde superficiali nascono alla superficie e corrono lungo il terreno verso la casa.
+ // Il fronte color magenta resta aderente alla superficie, mai nel sottosuolo o nel cielo.
+ if(t>13){
+   const q=Math.min(1,(t-13)/12),endX=focus.x+q*(station.x-focus.x);
+   s.strokeStyle='#d77de0';s.lineWidth=4;s.beginPath();s.moveTo(focus.x,ground-2);
+   for(let x=focus.x;x<=endX;x+=3){const envelope=Math.sin(Math.PI*(x-focus.x)/(station.x-focus.x));s.lineTo(x,ground-2-Math.sin((x-focus.x)/19)*5*envelope);}
+   s.lineTo(endX,ground-2);s.stroke();
+   s.fillStyle='#d77de0';s.beginPath();s.arc(endX,ground-2,5,0,Math.PI*2);s.fill();
+ }
+ // House/station building shaking based on phase arrival.
+ let shakeX=0,shakeY=0,rot=0;
+ if(t>=11&&t<19){const a=(t-11)/8;shakeX=Math.sin(t*8)*3*a;shakeY=Math.sin(t*11)*2*a;rot=Math.sin(t*8)*.008*a;}
+ if(t>=19&&t<25){const a=(t-19)/6;shakeX=Math.sin(t*7)*9*a;shakeY=Math.sin(t*10)*6*a;rot=Math.sin(t*7)*.025*a;}
+ if(t>=25){const a=Math.max(.2,1-(t-25)/16);shakeX=Math.sin(t*4)*16*a;shakeY=Math.sin(t*5)*10*a;rot=Math.sin(t*4)*.045*a;}
+ const bx=station.x+shakeX,by=ground+shakeY;
+ s.save();s.translate(bx,by);s.rotate(rot);
+ s.fillStyle='#d7dfe4';s.strokeStyle='#24384a';s.lineWidth=2;
+ s.beginPath();s.moveTo(-37,0);s.lineTo(-37,-67);s.lineTo(0,-95);s.lineTo(37,-67);s.lineTo(37,0);s.closePath();s.fill();s.stroke();
+ s.fillStyle='#7faac0';s.fillRect(-25,-57,16,19);s.fillRect(9,-57,16,19);s.fillStyle='#9b6b46';s.fillRect(-9,-32,18,32);
+ s.restore();
+ s.fillStyle='#e5edf2';s.font='bold 13px Arial';s.textAlign='center';s.fillText('EDIFICIO / STAZIONE',station.x,ground+47);s.textAlign='left';
+ // Phase labels
+ const label=t<11?'Le onde P si propagano più velocemente':t<19?'Arrivano le P: piccoli sobbalzi':t<25?'Arrivano le S: scuotimento laterale e verticale':t<28?'Arrivano le onde superficiali: moto ondulatorio':'Le oscillazioni si attenuano';
+ s.fillStyle='#f4d17c';s.font='bold 15px Arial';s.fillText(label,20,35);
+}
+function waveSignal(x){
+ let y=0;
+ if(x>=11){const u=x-11;y+=Math.sin(u*8.5)*Math.exp(-u/4)*.12;}
+ if(x>=19){const u=x-19;y+=Math.sin(u*7.2)*Math.exp(-u/10)*.30;}
+ if(x>=25){const u=x-25;y+=Math.sin(u*4.2)*Math.exp(-u/13)*.75 + Math.sin(u*2.7)*Math.exp(-u/15)*.25;}
+ return y;
+}
+function drawSeismo(){
+ const W=wc.width,H=wc.height,left=62,right=W-20,top=55,bottom=H-62;
+ w.clearRect(0,0,W,H);w.fillStyle='#081725';w.fillRect(0,0,W,H);
+ w.strokeStyle='rgba(180,205,222,.15)';w.lineWidth=1;
+ for(let i=0;i<=5;i++){let x=left+(right-left)*i/5;w.beginPath();w.moveTo(x,top);w.lineTo(x,bottom);w.stroke();w.fillStyle='#b9c9d7';w.font='12px Arial';w.textAlign='center';w.fillText((i*6)+' s',x,bottom+22);}
+ w.beginPath();w.moveTo(left,top);w.lineTo(left,bottom);w.lineTo(right,bottom);w.strokeStyle='#9db3c3';w.lineWidth=2;w.stroke();
+ const mid=(top+bottom)/2;w.strokeStyle='rgba(200,220,235,.35)';w.setLineDash([4,5]);w.beginPath();w.moveTo(left,mid);w.lineTo(right,mid);w.stroke();w.setLineDash([]);
+ w.fillStyle='#dce7ef';w.font='13px Arial';w.textAlign='left';w.fillText('Ampiezza del movimento',left,27);w.textAlign='center';w.fillText('TEMPO', (left+right)/2,H-12);
+ // Wave arrivals and progressive trace
+ const marks=[{x:11,c:'#57c6ed',l:'P'},{x:19,c:'#f0a34d',l:'S'},{x:25,c:'#d77de0',l:'Superficiali'}];
+ marks.forEach(m=>{let x=left+(right-left)*m.x/duration;w.strokeStyle=m.c;w.lineWidth=1.5;w.setLineDash([5,4]);w.beginPath();w.moveTo(x,top);w.lineTo(x,bottom);w.stroke();w.setLineDash([]);w.fillStyle=m.c;w.font='bold 13px Arial';w.textAlign='center';w.fillText(m.l,x,top-12);});
+ w.beginPath();let started=false;for(let i=0;i<=700;i++){let xTime=duration*i/700;if(xTime>t)break;let x=left+(right-left)*xTime/duration,y=mid-waveSignal(xTime)*(H*.37);if(!started){w.moveTo(x,y);started=true;}else w.lineTo(x,y);}
+ w.strokeStyle='#f2e9c9';w.lineWidth=2.6;w.lineJoin='round';w.stroke();
+ let cx=left+(right-left)*t/duration;w.strokeStyle='#fff';w.lineWidth=1;w.beginPath();w.moveTo(cx,top);w.lineTo(cx,bottom);w.stroke();
+ w.fillStyle='#f5d27d';w.font='bold 13px Arial';w.textAlign='left';w.fillText('Registrazione in corso…',left+7,bottom-12);
+}
+function update(){
+ drawScene();drawSeismo();$('time').textContent=t.toFixed(1).replace('.',',')+' s';$('progress').value=Math.round(t/duration*1000);
+ $('cardP').classList.toggle('active',t>=11);$('cardS').classList.toggle('active',t>=19);$('cardSurf').classList.toggle('active',t>=25);
+ $('status').textContent=t<11?'Le onde P stanno viaggiando all’interno della Terra.':t<19?'PRIMO ARRIVO – Onde P: il pallino blu raggiunge la casa e il sismogramma inizia a oscillare.':t<25?'SECONDO ARRIVO – Onde S: il pallino arancione raggiunge la casa e compare una nuova oscillazione.':t<28?'TERZO ARRIVO – Le onde superficiali raggiungono la casa e il sismogramma mostra oscillazioni più ampie.':'Le onde continuano a propagarsi; il movimento registrato si attenua.';
+}
+function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
+function tick(ts){if(!playing)return;if(!last)last=ts;let dt=(ts-last)/1000;last=ts;t=Math.min(duration,t+dt*1.5);update();if(t>=duration){stop();return;}raf=requestAnimationFrame(tick);}
+$('play').addEventListener('click',()=>{if(t>=duration)t=0;if(playing)return;playing=true;last=0;raf=requestAnimationFrame(tick);});
+$('pause').addEventListener('click',stop);
+$('reset').addEventListener('click',()=>{stop();t=0;update();});
+$('step').addEventListener('click',()=>{stop();t=t<7?7:t<13?13:t<20?20:duration;update();});
+$('progress').addEventListener('input',e=>{stop();t=Number(e.target.value)/1000*duration;update();});
+update();
+</script></body></html>
