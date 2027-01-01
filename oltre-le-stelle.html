@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -5,98 +6,568 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b12">
 <title>Oltre le stelle | Solaris Observatory</title>
+
 <style>
-:root{--bg:#080b12;--panel:#101827;--panel2:#142033;--gold:#d6ad61;--gold2:#a87535;--cream:#eee1c5;--muted:#b8b2a5;--line:rgba(214,173,97,.27)}
+:root{
+  --bg:#080b12;
+  --panel:#101827;
+  --panel2:#142033;
+  --gold:#d6ad61;
+  --gold2:#a87535;
+  --cream:#eee1c5;
+  --muted:#b8b2a5;
+  --line:rgba(214,173,97,.27);
+}
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#1b2b42 0%,#0b111c 42%,var(--bg) 78%)}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--cream);
+  font-family:Georgia,'Times New Roman',serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,#1b2b42 0%,#0b111c 42%,var(--bg) 78%);
+}
+
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-header{padding:30px 0 18px;border-bottom:1px solid var(--line)}
-.brand{font: bold 13px Arial,sans-serif;letter-spacing:.34em;color:var(--gold)}
-.brand span{display:block;margin-top:6px;color:var(--muted);font-size:9px;letter-spacing:.42em;font-weight:400}
-nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.back{font:10px Arial,sans-serif;letter-spacing:.18em;color:var(--muted);transition:.25s}
+
+.wrap{
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
+}
+
+.topline{
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+header{
+  padding:30px 0 18px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand{
+  font:bold 13px Arial,sans-serif;
+  letter-spacing:.34em;
+  color:var(--gold);
+}
+
+.brand span{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.42em;
+  font-weight:400;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.back{
+  font:10px Arial,sans-serif;
+  letter-spacing:.18em;
+  color:var(--muted);
+  transition:.25s;
+}
+
 .back:hover{color:var(--gold)}
-.hero{text-align:center;padding:76px 0 48px;position:relative}
-.kicker{font:10px Arial,sans-serif;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
-h1{font-size:clamp(38px,7vw,76px);font-weight:400;letter-spacing:.045em;margin:18px 0 12px;color:#f0dfbd}
-.subtitle{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
-.intro{max-width:680px;margin:25px auto 0;color:var(--muted);font-size:17px;line-height:1.75}
-.rule{width:90px;height:1px;background:var(--gold2);margin:30px auto 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:26px 0 22px}
-.section-head h2{font-size:25px;font-weight:400;margin:0;color:var(--cream)}
-.section-head p{font:9px Arial,sans-serif;letter-spacing:.2em;color:var(--muted);margin:0;text-transform:uppercase}
-.gallery{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:58px;max-width:760px;margin:0 auto}
-.card{display:flex;align-items:center;gap:22px;min-height:132px;padding:12px 18px;background:linear-gradient(110deg,rgba(24,39,59,.82),rgba(9,14,23,.96));border:1px solid var(--line);transition:transform .25s,border-color .25s,background .25s}
-.card:hover{transform:translateX(4px);border-color:rgba(214,173,97,.75);background:linear-gradient(110deg,rgba(34,49,68,.95),rgba(9,14,23,.98))}
-.photo{width:108px;height:108px;flex:0 0 108px;position:relative;overflow:hidden;background:#0c1421;border:1px solid rgba(214,173,97,.35)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.card:hover .photo img{transform:scale(1.06)}
-.card-body{flex:1;min-width:0;padding:4px 0}
-.number{font:9px Arial,sans-serif;letter-spacing:.22em;color:var(--gold2);text-transform:uppercase}
-.card h3{font-size:clamp(19px,3vw,25px);font-weight:400;margin:9px 0 0;color:#f0dfbd}
-.open{display:inline-block;margin-top:12px;font:9px Arial,sans-serif;letter-spacing:.18em;color:var(--gold)}
-.open span{font-size:14px;margin-left:7px}
-.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin-bottom:50px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
-.note strong{color:var(--gold);font-weight:400}
-footer{padding:24px 0 34px;text-align:center;color:#8f8a80;font:9px Arial,sans-serif;letter-spacing:.22em}
-@media(max-width:520px){.wrap{width:calc(100% - 28px)}.hero{padding:48px 0 34px}.intro{font-size:15px}.card{gap:14px;min-height:104px;padding:10px}.photo{width:82px;height:82px;flex-basis:82px}.card h3{font-size:18px}.number{font-size:8px}.open{font-size:8px;margin-top:9px}.section-head{display:block}.section-head p{margin-top:8px}}
+
+.hero{
+  text-align:center;
+  padding:76px 0 48px;
+  position:relative;
+}
+
+.kicker{
+  font:10px Arial,sans-serif;
+  letter-spacing:.34em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(38px,7vw,76px);
+  font-weight:400;
+  letter-spacing:.045em;
+  margin:18px 0 12px;
+  color:#f0dfbd;
+}
+
+.subtitle{
+  font:11px Arial,sans-serif;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--gold2);
+}
+
+.intro{
+  max-width:680px;
+  margin:25px auto 0;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.75;
+}
+
+.rule{
+  width:90px;
+  height:1px;
+  background:var(--gold2);
+  margin:30px auto 0;
+}
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin:26px 0 22px;
+}
+
+.section-head h2{
+  font-size:25px;
+  font-weight:400;
+  margin:0;
+  color:var(--cream);
+}
+
+.section-head p{
+  font:9px Arial,sans-serif;
+  letter-spacing:.2em;
+  color:var(--muted);
+  margin:0;
+  text-transform:uppercase;
+}
+
+/* COLLEZIONE */
+
+.gallery{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+  padding-bottom:58px;
+  max-width:920px;
+  margin:0 auto;
+}
+
+/* RIGA CON SCHEDA E FUMETTO */
+
+.entry{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 132px;
+  gap:14px;
+  align-items:stretch;
+}
+
+/* SCHEDA ASTRONOMICA */
+
+.card{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  min-height:132px;
+  padding:12px 18px;
+  background:linear-gradient(110deg,rgba(24,39,59,.82),rgba(9,14,23,.96));
+  border:1px solid var(--line);
+  transition:transform .25s,border-color .25s,background .25s;
+}
+
+.card:hover{
+  transform:translateX(4px);
+  border-color:rgba(214,173,97,.75);
+  background:linear-gradient(110deg,rgba(34,49,68,.95),rgba(9,14,23,.98));
+}
+
+.photo{
+  width:108px;
+  height:108px;
+  flex:0 0 108px;
+  position:relative;
+  overflow:hidden;
+  background:#0c1421;
+  border:1px solid rgba(214,173,97,.35);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
+}
+
+.card:hover .photo img{
+  transform:scale(1.06);
+}
+
+.card-body{
+  flex:1;
+  min-width:0;
+  padding:4px 0;
+}
+
+.number{
+  font:9px Arial,sans-serif;
+  letter-spacing:.22em;
+  color:var(--gold2);
+  text-transform:uppercase;
+}
+
+.card h3{
+  font-size:clamp(19px,3vw,25px);
+  font-weight:400;
+  margin:9px 0 0;
+  color:#f0dfbd;
+}
+
+.open{
+  display:inline-block;
+  margin-top:12px;
+  font:9px Arial,sans-serif;
+  letter-spacing:.18em;
+  color:var(--gold);
+}
+
+.open span{
+  font-size:14px;
+  margin-left:7px;
+}
+
+/* MINIATURA FUMETTO */
+
+.comic-thumb{
+  width:132px;
+  height:132px;
+  padding:0;
+  cursor:pointer;
+  overflow:hidden;
+  border:1px solid var(--gold2);
+  background:var(--panel);
+  transition:.25s;
+}
+
+.comic-thumb:hover{
+  border-color:var(--gold);
+  transform:scale(1.03);
+  box-shadow:0 0 18px rgba(214,173,97,.18);
+}
+
+.comic-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* FUMETTO INGRANDITO */
+
+.comic-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.94);
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  cursor:pointer;
+}
+
+.comic-modal.active{
+  display:flex;
+}
+
+.comic-modal img{
+  max-width:95vw;
+  max-height:92vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border:1px solid var(--gold2);
+  box-shadow:0 10px 50px #000;
+  cursor:default;
+}
+
+.comic-close{
+  position:absolute;
+  top:18px;
+  right:25px;
+  color:var(--cream);
+  font:30px Arial,sans-serif;
+  cursor:pointer;
+}
+
+/* NOTA E PIEDE PAGINA */
+
+.note{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:24px 0;
+  margin-bottom:50px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.note strong{
+  color:var(--gold);
+  font-weight:400;
+}
+
+footer{
+  padding:24px 0 34px;
+  text-align:center;
+  color:#8f8a80;
+  font:9px Arial,sans-serif;
+  letter-spacing:.22em;
+}
+
+/* VERSIONE MOBILE */
+
+@media(max-width:520px){
+
+  .wrap{width:calc(100% - 28px)}
+
+  .hero{padding:48px 0 34px}
+
+  .intro{font-size:15px}
+
+  .entry{
+    grid-template-columns:minmax(0,1fr) 90px;
+    gap:8px;
+  }
+
+  .card{
+    gap:10px;
+    min-height:104px;
+    padding:10px;
+  }
+
+  .photo{
+    width:72px;
+    height:82px;
+    flex-basis:72px;
+  }
+
+  .comic-thumb{
+    width:90px;
+    height:90px;
+  }
+
+  .card h3{font-size:17px}
+
+  .number{font-size:8px}
+
+  .open{
+    font-size:8px;
+    margin-top:9px;
+  }
+
+  .section-head{display:block}
+
+  .section-head p{margin-top:8px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="topline"></div>
-<header><div class="wrap"><nav>
-  <div class="brand">SOLARIS <span>OBSERVATORY</span></div>
-  <a class="back" href="index.html">← TORNA ALLA ACADEMY</a>
-</nav></div></header>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        SOLARIS
+        <span>OBSERVATORY</span>
+      </div>
+
+      <a class="back" href="index.html">
+        ← TORNA ALLA ACADEMY
+      </a>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
+
   <section class="hero">
-    <div class="kicker">Solaris Observatory · Deep Sky Collection</div>
+
+    <div class="kicker">
+      Solaris Observatory · Deep Sky Collection
+    </div>
+
     <h1>Oltre le stelle</h1>
-    <div class="subtitle">Le immagini dell'Universo</div>
-    <p class="intro">Una raccolta di immagini astronomiche realizzate da Solaris Observatory. Seleziona un oggetto per aprire la sua scheda di osservazione.</p>
+
+    <div class="subtitle">
+      Le immagini dell'Universo
+    </div>
+
+    <p class="intro">
+      Una raccolta di immagini astronomiche realizzate da
+      Solaris Observatory. Seleziona un oggetto per aprire
+      la sua scheda di osservazione.
+    </p>
+
     <div class="rule"></div>
+
   </section>
+
   <section aria-label="Collezione fotografica">
+
     <div class="section-head">
       <h2>La collezione</h2>
       <p>Fotografie e osservazioni · Solaris Observatory</p>
     </div>
+
     <div class="gallery">
 
-  <a class="card" href="DEEP-SKY/m51/m51.html"
-     aria-label="Apri il dossier interattivo di M51, Galassia Vortice">
-    <div class="photo">
-      <img src="DEEP-SKY/m51/assets/m51-galassia-vortice.jpg"
-           alt="M51, Galassia Vortice, fotografata da Solaris Observatory"
-           loading="lazy">
-    </div>
-    <div class="card-body">
-      <div class="number">01 · GALASSIA</div>
-      <h3>M51 · Galassia Vortice</h3>
-      <div class="open">APRI LA SCHEDA <span>→</span></div>
-    </div>
-  </a>
+      <!-- 01 · M51 GALASSIA VORTICE -->
 
-  <a class="card" href="DEEP-SKY/ngc7635/ngc7635.html"
-     aria-label="Apri il dossier interattivo della Bubble Nebula NGC 7635">
-    <div class="photo">
-      <img src="DEEP-SKY/ngc7635/assets/bubble-nebula.jpg"
-           alt="Nebulosa Bolla NGC 7635, fotografata da Solaris Observatory"
-           loading="lazy">
+      <div class="entry">
+
+        <a class="card"
+           href="DEEP-SKY/m51/m51.html"
+           aria-label="Apri il dossier interattivo di M51, Galassia Vortice">
+
+          <div class="photo">
+            <img
+              src="DEEP-SKY/m51/assets/m51-galassia-vortice.jpg"
+              alt="M51, Galassia Vortice, fotografata da Solaris Observatory"
+              loading="lazy">
+          </div>
+
+          <div class="card-body">
+
+            <div class="number">01 · GALASSIA</div>
+
+            <h3>M51 · Galassia Vortice</h3>
+
+            <div class="open">
+              APRI LA SCHEDA <span>→</span>
+            </div>
+
+          </div>
+        </a>
+
+        <!-- MINIATURA FUMETTO M51 -->
+
+        <button
+          class="comic-thumb"
+          type="button"
+          onclick="openComic('comicM51')"
+          aria-label="Ingrandisci il fumetto di M51">
+
+          <img
+            src="DEEP-SKY/m51/assets/fumetto_m51.png"
+            alt="Fumetto di Prof. Carter sulla Galassia Vortice"
+            loading="lazy">
+
+        </button>
+
+      </div>
+
+      <!-- 02 · NGC 7635 BUBBLE NEBULA -->
+
+      <div class="entry">
+
+        <a class="card"
+           href="DEEP-SKY/ngc7635/ngc7635.html"
+           aria-label="Apri il dossier interattivo della Bubble Nebula NGC 7635">
+
+          <div class="photo">
+            <img
+              src="DEEP-SKY/ngc7635/assets/bubble-nebula.jpg"
+              alt="Nebulosa Bolla NGC 7635, fotografata da Solaris Observatory"
+              loading="lazy">
+          </div>
+
+          <div class="card-body">
+
+            <div class="number">02 · NEBULOSA</div>
+
+            <h3>NGC 7635 · Bubble Nebula</h3>
+
+            <div class="open">
+              APRI LA SCHEDA <span>→</span>
+            </div>
+
+          </div>
+        </a>
+
+      </div>
+
     </div>
-    <div class="card-body">
-      <div class="number">02 · NEBULOSA</div>
-      <h3>NGC 7635 · Bubble Nebula</h3>
-      <div class="open">APRI LA SCHEDA <span>→</span></div>
-    </div>
-   </a>
-    </div>
+
   </section>
-  <div class="note"><strong>Osservare · Ingrandire · Interpretare</strong><br>Clicca su una delle immagini per entrare nella pagina dedicata.</div>
+
+  <div class="note">
+    <strong>Osservare · Ingrandire · Interpretare</strong>
+    <br>
+    Clicca su una delle immagini per entrare nella pagina dedicata.
+    Clicca sul fumetto per leggerlo ingrandito.
+  </div>
+
 </main>
-<footer>SOLARIS OBSERVATORY · DEEP SKY EXPLORATION</footer>
+
+<footer>
+  SOLARIS OBSERVATORY · DEEP SKY EXPLORATION
+</footer>
+
+<!-- VISUALIZZATORE FUMETTO M51 -->
+
+<div
+  class="comic-modal"
+  id="comicM51"
+  onclick="closeComic('comicM51')"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Fumetto di Prof. Carter dedicato a M51">
+
+  <span class="comic-close" aria-label="Chiudi">×</span>
+
+  <img
+    src="DEEP-SKY/m51/assets/fumetto_m51.png"
+    alt="Fumetto completo di Prof. Carter sulla Galassia Vortice"
+    onclick="event.stopPropagation()">
+
+</div>
+
+<script>
+
+function openComic(id){
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function closeComic(id){
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow='';
+}
+
+document.addEventListener('keydown',function(e){
+
+  if(e.key==='Escape'){
+
+    document.querySelectorAll('.comic-modal.active').forEach(modal=>{
+      modal.classList.remove('active');
+      document.body.style.overflow='';
+    });
+
+  }
+
+});
+
+</script>
+
 </body>
 </html>
+```
